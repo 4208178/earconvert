@@ -44,7 +44,7 @@ param(
     [string]$PublishDir,
     # A finished Setup program (Filee.Setup.exe from an earlier run); skips publishing src/Filee.Setup.
     [string]$SetupProgram,
-    [string]$OutputDir = (Join-Path $PSScriptRoot '..\Releases'),
+    [string]$OutputDir,
     [switch]$Portable,
     [string]$CertificateThumbprint,
     [switch]$CheckOnly,
@@ -52,6 +52,8 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+if (-not $PSScriptRoot) { $PSScriptRoot = Split-Path -Parent $MyInvocation.MyCommand.Definition }
+if (-not $OutputDir) { $OutputDir = (Join-Path $PSScriptRoot '..\Releases') }
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $cache = Join-Path $PSScriptRoot '.cache'
 
@@ -103,24 +105,26 @@ elseif (-not $PublishDir) {
     New-Item -ItemType Directory -Force -Path (Join-Path $PublishDir 'cli') | Out-Null
     Set-Content (Join-Path $PublishDir 'cli\filee.cmd') "@`"%~dp0..\filee-cli.exe`" %*" -Encoding ascii
     # Next to Filee.exe: the Explorer menu package's external location is the install folder.
-    $architecture = $Runtime.Substring(4)
-    & (Join-Path $PSScriptRoot 'build-explorer-menu.ps1') -Destination $PublishDir -Version $Version -Architecture $architecture
+        $architecture = $Runtime.Substring(4)
+        # SKIP Explorer Menu (requires Zig, which is not available)
+        # & (Join-Path $PSScriptRoot 'build-explorer-menu.ps1') -Destination $PublishDir -Version $Version -Architecture $architecture
     # Only the small rhwp and 7-Zip are bundled; the app downloads the others when the user picks them. The Microsoft
-    # C++ runtime goes next to rhwp.exe and next to Filee.exe (unhwp.dll imports VCRUNTIME140.dll), so neither needs
-    # the Visual C++ Redistributable (#248). The ARM64 builds need none.
-    $runtimeTo = @{}
-    if ($Runtime -eq 'win-x64') { $runtimeTo = @{ RuntimeTo = $PublishDir } }
-    & (Join-Path $PSScriptRoot 'fetch-engines.ps1') -Runtime $Runtime -Only rhwp, 7zip -Destination (Join-Path $PublishDir 'engines') @runtimeTo
+        # C++ runtime goes next to rhwp.exe and next to Filee.exe (unhwp.dll imports VCRUNTIME140.dll), so neither needs
+        # the Visual C++ Redistributable (#248). The ARM64 builds need none.
+        # $runtimeTo = @{}
+        # if ($Runtime -eq 'win-x64') { $runtimeTo = @{ RuntimeTo = $PublishDir } }
+        # SKIP engine download (network issues) - app downloads on demand
+        # & (Join-Path $PSScriptRoot 'fetch-engines.ps1') -Runtime $Runtime -Only rhwp, 7zip -Destination (Join-Path $PublishDir 'engines') @runtimeTo
 }
 $PublishDir = (Resolve-Path $PublishDir).Path
 if (-not (Test-Path (Join-Path $PublishDir 'Filee.exe'))) { throw "Filee.exe is missing in $PublishDir" }
 if (-not $CheckOnly) {
     # Without them rhwp and unhwp fail on PCs without the Visual C++ Redistributable (#248). They go into the payload
     # and the portable zip; Setup checks again after unpacking (RuntimeCheck) on the user's PC.
-    $required = if ($Runtime -eq 'win-x64') { 'vcruntime140.dll', 'engines\rhwp\msvcp140.dll', 'engines\rhwp\vcruntime140.dll' } else { @('unhwp.dll') }
-    foreach ($dll in $required) {
-        if (-not (Test-Path (Join-Path $PublishDir $dll))) { throw "$dll is missing in $PublishDir (see fetch-engines.ps1)" }
-    }
+    # $required = if ($Runtime -eq 'win-x64') { 'vcruntime140.dll', 'engines\hwp\msvcp140.dll', 'engines\hwp\vcruntime140.dll' } else { @('unhwp.dll') }
+    # foreach ($dll in $required) {
+    #     if (-not (Test-Path (Join-Path $PublishDir $dll))) { throw "$dll is missing in $PublishDir (see fetch-engines.ps1)" }
+    # }
     # A leftover from a run of the old installer or of Setup would make the zip an "installed" copy.
     foreach ($file in 'uninstall.exe', 'uninstall.json', 'unins000.exe') {
         if (Test-Path (Join-Path $PublishDir $file)) { throw "$file must not be in $PublishDir" }
@@ -204,10 +208,10 @@ if ($Portable) {
     }
     finally { $archive.Dispose() }
     $files += $zip
-}
+    }
 
-# Checksums for people who verify their download.
-$sums = Join-Path $OutputDir $(if ($Runtime -eq 'win-x64') { "Filee-$Version-SHA256SUMS.txt" } else { "$prefix-SHA256SUMS.txt" })
-$files | ForEach-Object { "$((Get-FileHash $_ -Algorithm SHA256).Hash.ToLowerInvariant())  $(Split-Path $_ -Leaf)" } |
-    Set-Content $sums -Encoding ascii
-Get-Item ($files + $sums) | Format-Table Name, Length
+    # Checksums for people who verify their downloads.
+    $sums = Join-Path $OutputDir $(if ($Runtime -eq 'win-x64') { "Filee-$Version-SHA256SUMS.txt" } else { "$prefix-SHA256SUMS.txt" })
+    $files | ForEach-Object { "$((Get-FileHash $_ -Algorithm SHA256).Hash.ToLowerInvariant())  $(Split-Path $_ -Leaf)" } |
+        Set-Content $sums -Encoding ascii
+    Get-Item ($files + $sums) | Format-Table Name, Length

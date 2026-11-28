@@ -25,14 +25,14 @@
           <SolidColorBrush x:Key="WarningBrush" Color="#9A5B0C" />
           <SolidColorBrush x:Key="WarningFaintBrush" Color="#1F9A5B0C" />
           <SolidColorBrush x:Key="StatusDangerFaintBrush" Color="#12C73A39" />
-          <BoxShadows x:Key="CardShadow">0 1 3 0 #12000000, 0 6 18 0 #0D000000</BoxShadows>
-          <SolidColorBrush x:Key="AccentBrush" Color="#7F77DD" />
-          <SolidColorBrush x:Key="AccentSoftBrush" Color="#2E7F77DD" />
-          <SolidColorBrush x:Key="AccentFaintBrush" Color="#177F77DD" />
-          <SolidColorBrush x:Key="AccentStrongBrush" Color="#5F59A6" />
-          <SolidColorBrush x:Key="OnAccentBrush" Color="#16141A" />
-          <!-- Plain buttons: the surface with a thin border, so only a disabled control is a flat grey (#524).
-               ThemeService gives them a theme's own surface (Material You, theme.json). -->
+                    <BoxShadows x:Key="CardShadow">0 1 3 0 #12000000, 0 6 18 0 #0D000000</BoxShadows>
+                    <SolidColorBrush x:Key="AccentBrush" Color="#E85D04" />
+                    <SolidColorBrush x:Key="AccentSoftBrush" Color="#2EE85D04" />
+                    <SolidColorBrush x:Key="AccentFaintBrush" Color="#17E85D04" />
+                    <SolidColorBrush x:Key="AccentStrongBrush" Color="#A84103" />
+                    <SolidColorBrush x:Key="OnAccentBrush" Color="#FFFFFF" />
+                    <!-- Plain buttons: the surface with a thin border, so only a disabled control is a flat grey (#524).
+                         ThemeService gives them a theme's own surface (Material You, theme.json). -->
 
           <SolidColorBrush x:Key="ButtonBackground" Color="#FFFFFF" />
           <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#EFEDE6" />
@@ -55,13 +55,13 @@
           <SolidColorBrush x:Key="WarningBrush" Color="#EF9F27" />
           <SolidColorBrush x:Key="WarningFaintBrush" Color="#26EF9F27" />
           <SolidColorBrush x:Key="StatusDangerFaintBrush" Color="#26F09595" />
-          <BoxShadows x:Key="CardShadow">0 1 3 0 #40000000, 0 8 24 0 #33000000</BoxShadows>
-          <SolidColorBrush x:Key="AccentBrush" Color="#7F77DD" />
-          <SolidColorBrush x:Key="AccentSoftBrush" Color="#2E7F77DD" />
-          <SolidColorBrush x:Key="AccentFaintBrush" Color="#177F77DD" />
-          <SolidColorBrush x:Key="AccentStrongBrush" Color="#5F59A6" />
-          <SolidColorBrush x:Key="OnAccentBrush" Color="#16141A" />
-          <SolidColorBrush x:Key="ButtonBackground" Color="#262624" />
+                    <BoxShadows x:Key="CardShadow">0 1 3 0 #40000000, 0 8 24 0 #33000000</BoxShadows>
+                    <SolidColorBrush x:Key="AccentBrush" Color="#FF8C00" />
+                    <SolidColorBrush x:Key="AccentSoftBrush" Color="#2EFF8C00" />
+                    <SolidColorBrush x:Key="AccentFaintBrush" Color="#17FF8C00" />
+                    <SolidColorBrush x:Key="AccentStrongBrush" Color="#CC7000" />
+                    <SolidColorBrush x:Key="OnAccentBrush" Color="#1B1B19" />
+                    <SolidColorBrush x:Key="ButtonBackground" Color="#262624" />
           <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#31312E" />
           <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#3A3A36" />
           <SolidColorBrush x:Key="ButtonBorderBrush" Color="#38FFFFFF" />
