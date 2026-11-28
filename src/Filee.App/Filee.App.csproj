@@ -5,6 +5,7 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <AssemblyName>Filee</AssemblyName>
+    <AssemblyTitle>EarConvert</AssemblyTitle>
     <RootNamespace>Filee.App</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets\Icons\filee.ico</ApplicationIcon>
