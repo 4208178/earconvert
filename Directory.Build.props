@@ -32,8 +32,11 @@
                  from another authority, ship a release that lists both issuers ("|" between them).
                  EarConvertExpectedSignerKeys: optionally the SHA-256s of the certificate public keys allowed, "|" between them. -->
             <EarConvertUpdatePublicKey>nYbLsKu7jemiCDQpdg0Fq4Z1NlSEpK05KSJo/cFUJms=</EarConvertUpdatePublicKey>
-            <EarConvertExpectedPublisher>CN=大耳朵</EarConvertExpectedPublisher>
-            <EarConvertExpectedIssuer>CN=大耳朵</EarConvertExpectedIssuer>
+            <!-- No Authenticode certificate (individual developer): leave publisher/issuer empty so the updater falls
+                 back to "the signed SHA256SUMS + its SHA-256" verification. A signed build can set these to the exact
+                 certificate subject and issuer to additionally pin the installer's Windows signature. -->
+            <EarConvertExpectedPublisher></EarConvertExpectedPublisher>
+            <EarConvertExpectedIssuer></EarConvertExpectedIssuer>
             <EarConvertExpectedSignerKeys></EarConvertExpectedSignerKeys>
     </PropertyGroup>
 
