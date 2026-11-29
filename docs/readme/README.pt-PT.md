@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://filee.sh"><img src="../../docs/media/banner-en.jpg" alt="Filee: Arrasta. Larga. Convertido." width="100%"></a>
+  <a href="https://earconvert.sh"><img src="../../docs/media/banner-en.jpg" alt="EarConvert: Arrasta. Larga. Convertido." width="100%"></a>
 </p>
 
 <p align="center">
@@ -8,18 +8,18 @@
 </p>
 
 <p align="center">
-  <a href="https://filee.sh"><b>Site</b></a> ·
-  <a href="https://github.com/KnifeLemon/Filee/releases/latest"><b>Descarregar</b></a> ·
-  <a href="https://www.linkedin.com/company/filee-sh/"><b>LinkedIn</b></a> ·
+  <a href="https://earconvert.sh"><b>Site</b></a> ·
+  <a href="https://github.com/KnifeLemon/EarConvert/releases/latest"><b>Descarregar</b></a> ·
+  <a href="https://www.linkedin.com/company/earconvert-sh/"><b>LinkedIn</b></a> ·
   <a href="#instalação">Instalação</a> ·
   <a href="#linha-de-comandos">Linha de comandos</a> ·
   <a href="#desenvolvimento">Desenvolvimento</a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/KnifeLemon/Filee/actions/workflows/ci.yml"><img src="https://github.com/KnifeLemon/Filee/actions/workflows/ci.yml/badge.svg" alt="Integração contínua"></a>
-  <a href="https://github.com/KnifeLemon/Filee/releases/latest"><img src="https://img.shields.io/github/v/release/KnifeLemon/Filee?color=7F77DD&label=release" alt="Versão mais recente"></a>
-  <a href="https://github.com/KnifeLemon/Filee/releases"><img src="https://img.shields.io/github/downloads/KnifeLemon/Filee/total?color=1D9E75" alt="Descargas"></a>
+  <a href="https://github.com/KnifeLemon/EarConvert/actions/workflows/ci.yml"><img src="https://github.com/KnifeLemon/EarConvert/actions/workflows/ci.yml/badge.svg" alt="Integração contínua"></a>
+  <a href="https://github.com/KnifeLemon/EarConvert/releases/latest"><img src="https://img.shields.io/github/v/release/KnifeLemon/EarConvert?color=7F77DD&label=release" alt="Versão mais recente"></a>
+  <a href="https://github.com/KnifeLemon/EarConvert/releases"><img src="https://img.shields.io/github/downloads/KnifeLemon/EarConvert/total?color=1D9E75" alt="Descargas"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-3C3489" alt="Windows 10 | 11">
   <img src="https://img.shields.io/badge/Linux-x64%20%7C%20ARM64-3C3489" alt="Linux x64 | ARM64">
   <img src="https://img.shields.io/badge/macOS-preview-534AB7" alt="macOS: versão de pré-visualização">
@@ -27,9 +27,9 @@
 </p>
 
 <p align="center">
-  <a href="https://trendshift.io/repositories/276987"><img src="https://trendshift.io/api/badge/trendshift/repositories/276987/weekly?language=C%23&v=2" alt="Filee: repositório C# da semana em primeiro lugar no Trendshift" width="250" height="55"></a>
-  <a href="https://trendshift.io/repositories/276987"><img src="https://trendshift.io/api/badge/trendshift/repositories/276987/daily?language=C%23&v=2" alt="Filee: repositório C# do dia em primeiro lugar no Trendshift" width="250" height="55"></a>
-  <a href="https://hellogithub.com/repository/KnifeLemon/Filee" target="_blank"><img src="https://abroad.hellogithub.com/v1/widgets/recommend.svg?rid=0847caedd5bd4077a70b90f83afdf83c&claim_uid=jAlIvVMhn0kcEsU" alt="Featured｜HelloGitHub" width="250" height="54" /></a>
+  <a href="https://trendshift.io/repositories/276987"><img src="https://trendshift.io/api/badge/trendshift/repositories/276987/weekly?language=C%23&v=2" alt="EarConvert: repositório C# da semana em primeiro lugar no Trendshift" width="250" height="55"></a>
+  <a href="https://trendshift.io/repositories/276987"><img src="https://trendshift.io/api/badge/trendshift/repositories/276987/daily?language=C%23&v=2" alt="EarConvert: repositório C# do dia em primeiro lugar no Trendshift" width="250" height="55"></a>
+  <a href="https://hellogithub.com/repository/KnifeLemon/EarConvert" target="_blank"><img src="https://abroad.hellogithub.com/v1/widgets/recommend.svg?rid=0847caedd5bd4077a70b90f83afdf83c&claim_uid=jAlIvVMhn0kcEsU" alt="Featured｜HelloGitHub" width="250" height="54" /></a>
 </p>
 
 <p align="center">
@@ -68,7 +68,7 @@
     <td width="33%" valign="top">
       <b>Tudo fica no teu computador</b><br>
       Nada é enviado para a Internet.
-      O Filee funciona sem ligação e guarda o resultado junto ao original.
+      O EarConvert funciona sem ligação e guarda o resultado junto ao original.
     </td>
   </tr>
 </table>
@@ -76,51 +76,51 @@
 ## Vê como funciona
 
 <p align="center">
-  <a href="https://filee.sh"><img src="../../docs/media/demo-en.webp" alt="Ao arrastar trip.jpg com Ctrl premido, abre-se uma barra circular de formatos junto ao cursor. O ficheiro é largado em PNG, o anel de progresso completa-se e surge trip.png" width="820"></a><br>
-  <sub>Vê o vídeo de 27 segundos e experimenta a demonstração interativa em <a href="https://filee.sh">filee.sh</a></sub>
+  <a href="https://earconvert.sh"><img src="../../docs/media/demo-en.webp" alt="Ao arrastar trip.jpg com Ctrl premido, abre-se uma barra circular de formatos junto ao cursor. O ficheiro é largado em PNG, o anel de progresso completa-se e surge trip.png" width="820"></a><br>
+  <sub>Vê o vídeo de 27 segundos e experimenta a demonstração interativa em <a href="https://earconvert.sh">earconvert.sh</a></sub>
 </p>
 
 ## Instalação
 
-Descarrega o Filee da [página de versões](https://github.com/KnifeLemon/Filee/releases/latest).
+Descarrega o EarConvert da [página de versões](https://github.com/KnifeLemon/EarConvert/releases/latest).
 
 <a href="https://apps.microsoft.com/detail/XPDCN05L89WS0C?referrer=appbadge&cid=github&mode=full"><img src="https://get.microsoft.com/images/pt-pt%20dark.svg" alt="Microsoft Store" width="200"></a>
 
 Ou pelo WinGet:
 
 ```powershell
-winget install KnifeLemon.Filee
+winget install KnifeLemon.EarConvert
 ```
 
-- **Windows 10/11**: executa `Filee-<version>-win-Setup.exe` ou extrai o `win-Portable.zip` e executa `Filee.exe`.
+- **Windows 10/11**: executa `EarConvert-<version>-win-Setup.exe` ou extrai o `win-Portable.zip` e executa `EarConvert.exe`.
   - Num PC com Windows on ARM (Definições → Sistema → Acerca de indica "processador baseado em ARM"), usa `win-arm64-Setup.exe` ou `win-arm64-Portable.zip`: corre de forma nativa, sem emulação x64.
-  - O Filee tem um instalador próprio, disponível nos idiomas da aplicação, que não precisa de mais nada no computador.
-  - Permite adicionar o menu do Explorador, o arranque ao iniciar sessão, o comando `filee` e motores opcionais.
+  - O EarConvert tem um instalador próprio, disponível nos idiomas da aplicação, que não precisa de mais nada no computador.
+  - Permite adicionar o menu do Explorador, o arranque ao iniciar sessão, o comando `earconvert` e motores opcionais.
   - As instalações silenciosas aceitam as opções do Inno Setup (`/VERYSILENT /SUPPRESSMSGBOXES`).
 - **macOS 13+** (versão de pré-visualização): extrai o pacote `osx-arm64` ou `osx-x64` e executa `./install.sh`.
-  - Também podes abrir o `.dmg` e arrastar o Filee para Aplicações (o comando `filee` é instalado pelo `install.sh`).
+  - Também podes abrir o `.dmg` e arrastar o EarConvert para Aplicações (o comando `earconvert` é instalado pelo `install.sh`).
   - A aplicação ainda não foi notarizada pela Apple. Autoriza o primeiro arranque em Definições do Sistema → Privacidade e Segurança → **Abrir mesmo assim**.
 - **Linux x64/ARM64** (Ubuntu 22.04+): extrai o pacote e executa `./install.sh` (não precisa de acesso de administrador; requer Python 3).
   - Os gestos de arrastar são suportados em X11.
     Em Wayland, usa a zona de largada e o menu de contexto do gestor de ficheiros, ou consulta as integrações experimentais para GNOME, KDE Plasma e Hyprland no [guia de instalação para Linux](../../installer/linux/INSTALL.txt).
 
-O Filee mostra as novas versões no menu e atualiza-se, mantendo as tuas definições e motores.
+O EarConvert mostra as novas versões no menu e atualiza-se, mantendo as tuas definições e motores.
 Depois de uma atualização, algumas páginas apresentam as novidades.
 
-**Windows: o Filee não abre, sem janela nem mensagem de erro?**
+**Windows: o EarConvert não abre, sem janela nem mensagem de erro?**
 Isto pode acontecer num Windows 10 que não é atualizado há muito tempo, num computador cujo processador suporta a proteção de pilha imposta por hardware (CET).
-O Windows ativa essa proteção, mas falta-lhe um componente de que o .NET precisa, pelo que o Filee e o instalador terminam de imediato.
+O Windows ativa essa proteção, mas falta-lhe um componente de que o .NET precisa, pelo que o EarConvert e o instalador terminam de imediato.
 
 - **Recomendado:** instala as atualizações disponíveis do Windows (a atualização cumulativa mais recente).
-- **Se não puderes atualizar:** desativar a proteção apenas para o Filee costuma resolver o problema.
+- **Se não puderes atualizar:** desativar a proteção apenas para o EarConvert costuma resolver o problema.
   Executa estes comandos no PowerShell como administrador:
 
 ```powershell
-Set-ProcessMitigation -Name Filee.exe -Disable UserShadowStack
-Set-ProcessMitigation -Name filee-cli.exe -Disable UserShadowStack
+Set-ProcessMitigation -Name EarConvert.exe -Disable UserShadowStack
+Set-ProcessMitigation -Name earconvert-cli.exe -Disable UserShadowStack
 ```
 
-Faz o mesmo para o nome do ficheiro do instalador (por exemplo, `Filee-<version>-win-Setup.exe`) ou usa o ZIP portátil, que precisa apenas destas duas linhas.
+Faz o mesmo para o nome do ficheiro do instalador (por exemplo, `EarConvert-<version>-win-Setup.exe`) ou usa o ZIP portátil, que precisa apenas destas duas linhas.
 Para reverter a alteração, remove as entradas em Segurança do Windows → Controlo de aplicações e browser → Definições de proteção contra exploits → Definições do programa.
 
 ## Funcionalidades
@@ -128,7 +128,7 @@ Para reverter a alteração, remove as entradas em Segurança do Windows → Con
 - **Uma barra circular junto ao cursor**: mantém uma tecla premida, arrasta ficheiros e larga-os num formato.
   Só aparecem formatos compatíveis com os ficheiros.
 - **Diretamente do navegador**: arrasta uma imagem, uma ligação para um ficheiro ou uma transferência do Chrome, Edge, Firefox ou Safari da mesma forma.
-  - O Filee guarda o ficheiro na pasta Transferências (ou mantém apenas o ficheiro convertido) e converte-o.
+  - O EarConvert guarda o ficheiro na pasta Transferências (ou mantém apenas o ficheiro convertido) e converte-o.
   - Os ficheiros das ligações são descarregados sem usar a sessão iniciada no navegador.
 - **Uma barra por tipo de ficheiro**, organizada por arrastar e largar, com predefinições de:
   - qualidade, tamanho e DPI
@@ -142,7 +142,7 @@ Para reverter a alteração, remove as entradas em Segurança do Windows → Con
   Os percursos com várias etapas (HWP → HWPX → DOCX) são encontrados automaticamente.
 - **Pastas monitorizadas** convertem todos os ficheiros que nelas entram.
 - **Conversões recentes** na Página inicial, cada uma com uma miniatura: abre o resultado ou escolhe outra aplicação para o abrir.
-- **Outras formas de converter**: o menu de contexto, um atalho de teclado, a zona de largada e o [comando `filee`](#linha-de-comandos).
+- **Outras formas de converter**: o menu de contexto, um atalho de teclado, a zona de largada e o [comando `earconvert`](#linha-de-comandos).
 - Temas claro e escuro, com a tua cor de destaque e a opacidade da barra circular à tua escolha, em English, Español, 日本語, 한국어, 简体中文, 繁體中文, Polski, हिन्दी, Русский, العربية (da direita para a esquerda), Português (Brasil), Français, नेपाली, ไทย, Türkçe, Português (Portugal), Deutsch, Italiano, Bahasa Indonesia, Tiếng Việt, বাংলা, فارسی e Монгол.
 
 ## Capturas de ecrã
@@ -186,79 +186,79 @@ Os formatos marcados precisam de um motor opcional, transferido apenas quando ne
 
 ## Linha de comandos
 
-O comando `filee` usa os mesmos motores e predefinições da aplicação (é adicionado pelo instalador ou pelo `install.sh`).
+O comando `earconvert` usa os mesmos motores e predefinições da aplicação (é adicionado pelo instalador ou pelo `install.sh`).
 
 ```
-filee convert photo.heic --to jpg
-filee convert *.png --to webp --quality 80 -o converted
-filee watch D:\Inbox --to pdf --move-originals
+earconvert convert photo.heic --to jpg
+earconvert convert *.png --to webp --quality 80 -o converted
+earconvert watch D:\Inbox --to pdf --move-originals
 ```
 
-Todos os comandos e opções: [filee.sh/cli](https://filee.sh/cli/) ou `filee help`.
+Todos os comandos e opções: [earconvert.sh/cli](https://earconvert.sh/cli/) ou `earconvert help`.
 
 ## Desenvolvimento
 
 Compila com o SDK do .NET 10 em Windows, macOS ou Linux:
 
 ```bash
-git clone https://github.com/KnifeLemon/Filee.git
-cd Filee
+git clone https://github.com/KnifeLemon/EarConvert.git
+cd EarConvert
 pwsh build/fetch-engines.ps1 -Only rhwp,pandoc   # motores opcionais
-dotnet run --project src/Filee.App
+dotnet run --project src/EarConvert.App
 dotnet test
 ```
 
 [Arquitetura](../../docs/ARCHITECTURE.md) · [Motores](../../docs/ENGINES.md) · [Adicionar um conversor](../../docs/ADDING-A-CONVERTER.md) · [Adicionar um idioma](../../docs/ADDING-A-LANGUAGE.md) · [Contribuir](../../CONTRIBUTING.md)
 
 Os pull requests são bem-vindos.
-Se o Filee te poupa alguns cliques, uma ⭐ ajuda outras pessoas a descobri-lo.
+Se o EarConvert te poupa alguns cliques, uma ⭐ ajuda outras pessoas a descobri-lo.
 
 ## Política de assinatura de código
 
-O Filee é desenvolvido e publicado por **Myeonggu Kim** ([KnifeLemon](https://github.com/KnifeLemon)).
+O EarConvert é desenvolvido e publicado por **Myeonggu Kim** ([KnifeLemon](https://github.com/KnifeLemon)).
 
 - As versões para Windows são assinadas com um certificado [Certum](https://www.certum.eu/) de assinatura de código para projetos de código aberto, emitido a Myeonggu Kim ("Open Source Developer MYEONGGU KIM").
   - As versões anteriores, até à 2.0.0 inclusive, não estão assinadas.
   - O SmartScreen pode continuar a mostrar um aviso sobre uma versão nova até que esta tenha sido descarregada vezes suficientes ("Mais informações" → "Executar mesmo assim").
 - Os pacotes para macOS têm uma assinatura ad hoc e não foram notarizados pela Apple.
 - Só são assinados ficheiros compilados pelo fluxo de publicação do GitHub Actions deste repositório, e cada versão é assinada e aprovada manualmente.
-  - As bibliotecas e os programas assinados pelos respetivos autores (.NET, SkiaSharp, ImageMagick, o runtime do Microsoft C++…) mantêm as suas assinaturas; os componentes incluídos sem assinatura (rhwp, 7-Zip e a maioria das bibliotecas) são assinados com o certificado do Filee, como parte do Filee.
+  - As bibliotecas e os programas assinados pelos respetivos autores (.NET, SkiaSharp, ImageMagick, o runtime do Microsoft C++…) mantêm as suas assinaturas; os componentes incluídos sem assinatura (rhwp, 7-Zip e a maioria das bibliotecas) são assinados com o certificado do EarConvert, como parte do EarConvert.
 
 ### Política de privacidade
 
-O Filee converte os ficheiros no teu computador e nunca os envia para a Internet.
+O EarConvert converte os ficheiros no teu computador e nunca os envia para a Internet.
 Não recolhe dados de utilização nem envia telemetria.
 Só se liga à Internet:
 
 - para perguntar ao GitHub (`api.github.com`) se existe uma versão mais recente, pouco depois do arranque e, depois, a cada poucas horas.
   Podes desativar esta opção em Definições → Acerca de ("Procurar atualizações automaticamente").
-- para descarregar os motores de conversão que escolheres instalar, a partir dos endereços oficiais fixados em [`engines.json`](../../src/Filee.Engines/Infrastructure/engines.json), e os idiomas de reconhecimento de texto (OCR) usados por uma predefinição, fixados em [`ocr-languages.json`](../../src/Filee.Engines/Infrastructure/ocr-languages.json).
+- para descarregar os motores de conversão que escolheres instalar, a partir dos endereços oficiais fixados em [`engines.json`](../../src/EarConvert.Engines/Infrastructure/engines.json), e os idiomas de reconhecimento de texto (OCR) usados por uma predefinição, fixados em [`ocr-languages.json`](../../src/EarConvert.Engines/Infrastructure/ocr-languages.json).
 - quando clicas numa ligação, que abre o navegador.
 
 ## Apoiar
 
-O Filee é gratuito e continuará a sê-lo.
-Se quiseres apoiar o projeto, escolhe a forma que preferires ([Fairy](https://fairy.hada.io/@filee) aceita cartões coreanos e pagamentos simplificados).
+O EarConvert é gratuito e continuará a sê-lo.
+Se quiseres apoiar o projeto, escolhe a forma que preferires ([Fairy](https://fairy.hada.io/@earconvert) aceita cartões coreanos e pagamentos simplificados).
 
 **O teu nome ou logótipo aqui.**
-Quem contribui mensalmente é mencionado aqui pelo nome, e os patrocinadores têm o seu logótipo aqui e na página Acerca de do Filee.
+Quem contribui mensalmente é mencionado aqui pelo nome, e os patrocinadores têm o seu logótipo aqui e na página Acerca de do EarConvert.
 Quem faz uma contribuição pontual também pode pedir para ser mencionado.
 
-<!-- sponsors: src/Filee.App/Assets/Sponsors/sponsors.json -->
+<!-- sponsors: src/EarConvert.App/Assets/Sponsors/sponsors.json -->
 
 <p align="center">
   <a href="https://github.com/sponsors/KnifeLemon"><img src="https://img.shields.io/badge/GitHub%20Sponsors-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="GitHub Sponsors"></a>
   <a href="https://patreon.com/KnifeLemon"><img src="https://img.shields.io/badge/Patreon-000000?style=for-the-badge&logo=patreon&logoColor=white" alt="Patreon"></a>
   <a href="https://ko-fi.com/knifelemon"><img src="https://img.shields.io/badge/Ko--fi-FF6433?style=for-the-badge&logo=kofi&logoColor=white" alt="Ko-fi"></a>
   <a href="https://paypal.me/knifelemon"><img src="https://img.shields.io/badge/PayPal-002991?style=for-the-badge&logo=paypal&logoColor=white" alt="PayPal"></a>
-  <a href="https://fairy.hada.io/@filee"><img src="https://img.shields.io/badge/Fairy-2E9E6B?style=for-the-badge" alt="Fairy"></a>
+  <a href="https://fairy.hada.io/@earconvert"><img src="https://img.shields.io/badge/Fairy-2E9E6B?style=for-the-badge" alt="Fairy"></a>
 </p>
 
 ## Licença
 
-MIT, © 2026 Myeonggu Kim (KnifeLemon) e colaboradores do Filee.
+MIT, © 2026 Myeonggu Kim (KnifeLemon) e colaboradores do EarConvert.
 Os componentes de terceiros incluídos mantêm as suas licenças, indicadas em [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md).
 
 <p align="center">
-  <a href="https://star-history.com/#KnifeLemon/Filee&Date"><img src="https://api.star-history.com/svg?repos=KnifeLemon/Filee&type=Date" alt="Histórico de estrelas" width="600"></a>
+  <a href="https://star-history.com/#KnifeLemon/EarConvert&Date"><img src="https://api.star-history.com/svg?repos=KnifeLemon/EarConvert&type=Date" alt="Histórico de estrelas" width="600"></a>
 </p>

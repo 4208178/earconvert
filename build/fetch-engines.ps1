@@ -1,10 +1,10 @@
 <#
 .SYNOPSIS
   Downloads and prepares conversion engines for development and for the installer (which bundles rhwp and 7-Zip
-  only; the app downloads the large engines on demand, see src/Filee.Engines/Infrastructure/EngineInstaller.cs).
+  only; the app downloads the large engines on demand, see src/EarConvert.Engines/Infrastructure/EngineInstaller.cs).
 
 .DESCRIPTION
-  Produces this layout (next to Filee.exe in a published build, or in the repo root for development):
+  Produces this layout (next to EarConvert.exe in a published build, or in the repo root for development):
 
     engines/
       libreoffice/   LibreOffice (MPL-2.0), extracted from the official MSI via an administrative install
@@ -25,18 +25,18 @@
       weasyprint/    WeasyPrint (BSD-3-Clause, separate program), its Windows "onedir" build: weasyprint.exe with
                      its _internal/ folder (Python, Pango, HarfBuzz, ...) and LICENSE, HTML -> PDF
 
-  Every download is pinned to a version and verified with SHA-256 (src/Filee.Engines/Infrastructure/engines.json,
+  Every download is pinned to a version and verified with SHA-256 (src/EarConvert.Engines/Infrastructure/engines.json,
   shared with the app). Downloads are cached in build/.cache.
 
   The Microsoft C++ runtime (the "vcruntime" component: MSVCP140.dll, VCRUNTIME140.dll, ...) is copied next to the
   programs built with Visual C++ that do not ship it themselves (rhwp.exe, gswin64c.exe; LibreOffice's own copy goes
   into its program folder), so they also run on PCs without the Visual C++ Redistributable. -RuntimeTo copies it into
-  more folders (build-installer.ps1: next to Filee.exe, for unhwp.dll).
+  more folders (build-installer.ps1: next to EarConvert.exe, for unhwp.dll).
 
   Windows on ARM64 (-Runtime win-arm64): rhwp and 7-Zip are ARM64 builds, and "unhwp" is Unhwp's ARM64 library
   (unhwp\unhwp.dll; the build passes it to dotnet with -p:UnhwpNativeLibrary, see build-installer.ps1). rhwp and Unhwp
   have no ARM64 release: .github/workflows/windows-arm64-native.yml builds them from the pinned sources
-  (build/build-native.py), the files are hosted on dl.filee.sh and pinned below ($arm64Pins). Both link the C runtime
+  (build/build-native.py), the files are hosted on dl.earconvert.sh and pinned below ($arm64Pins). Both link the C runtime
   statically, so nothing gets the Microsoft C++ runtime DLLs. Every other engine is the x64 download, which Windows 11
   on ARM runs under emulation.
 
@@ -75,7 +75,7 @@ $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue' # Invoke-WebRequest is ~10x faster without the progress bar
 
 # Versions, URLs and hashes come from the same list the app uses for on-demand downloads.
-$manifest = Get-Content (Join-Path $PSScriptRoot '..\src\Filee.Engines\Infrastructure\engines.json') -Raw | ConvertFrom-Json
+$manifest = Get-Content (Join-Path $PSScriptRoot '..\src\EarConvert.Engines\Infrastructure\engines.json') -Raw | ConvertFrom-Json
 $engines = [ordered]@{}
 foreach ($component in $manifest.components.PSObject.Properties) {
     $engines[$component.Name] = @{ Url = $component.Value.url; Sha256 = $component.Value.sha256 }
@@ -88,12 +88,12 @@ foreach ($component in $manifest.components.PSObject.Properties) {
 $arm64Pins = [ordered]@{
     rhwp = @{
         Version = '0.8.7'
-        Url = 'https://dl.filee.sh/engines/rhwp/0.8.7/rhwp-v0.8.7-windows-aarch64.zip'
+        Url = 'https://dl.earconvert.sh/engines/rhwp/0.8.7/rhwp-v0.8.7-windows-aarch64.zip'
         Sha256 = 'EAC4F747115AA061208FB20E2727E67C8A8AE6AAA60D74F139A9DD6BCBA83172'
     }
     unhwp = @{
         Version = '0.13.0'
-        Url = 'https://dl.filee.sh/engines/unhwp/0.13.0/unhwp-0.13.0-win-arm64.dll'
+        Url = 'https://dl.earconvert.sh/engines/unhwp/0.13.0/unhwp-0.13.0-win-arm64.dll'
         Sha256 = '2D9760720F281E49B5D472437849E7C66704F8DF0330F378CE350D1561F16621'
     }
     # The official ARM64 installer, a 7z self-extracting archive; it is unpacked, never run.
@@ -147,13 +147,13 @@ function Get-Engine([string]$name, [switch]$X64) {
         Write-Host "ok   $name (cached)"
         return $file
     }
-    # Filee's own copy (EngineDownloads.MirrorUrl), for when the pinned URL is gone, e.g. a retired LibreOffice (#1474).
-    $mirror = 'https://dl.filee.sh/engines/' + $info.Sha256.ToLowerInvariant() + '/' + [Uri]::EscapeDataString([Uri]::UnescapeDataString(($info.Url -split '/')[-1]))
+    # EarConvert's own copy (EngineDownloads.MirrorUrl), for when the pinned URL is gone, e.g. a retired LibreOffice (#1474).
+    $mirror = 'https://dl.earconvert.sh/engines/' + $info.Sha256.ToLowerInvariant() + '/' + [Uri]::EscapeDataString([Uri]::UnescapeDataString(($info.Url -split '/')[-1]))
     foreach ($url in @($info.Url, $mirror)) {
         Write-Host "get  $name  $url"
         try {
             # GitHub's release downloads answer 504 for minutes at a time, which stopped whole CI runs: try again a few times.
-            Invoke-WebRequest -Uri $url -OutFile $file -UseBasicParsing -UserAgent 'Filee-build' -MaximumRetryCount 5 -RetryIntervalSec 20
+            Invoke-WebRequest -Uri $url -OutFile $file -UseBasicParsing -UserAgent 'EarConvert-build' -MaximumRetryCount 5 -RetryIntervalSec 20
         }
         catch {
             Write-Warning "$name could not be downloaded from $url ($($_.Exception.Message))"

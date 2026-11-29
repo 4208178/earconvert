@@ -1,10 +1,10 @@
 # Builds the Windows installer and publishes it to GitHub Releases.
 # Trigger: push a tag like v1.0.0  (git tag v1.0.0 && git push origin v1.0.0)
 #
-# Output (build/build-installer.ps1): Filee-<version>-win-Setup.exe (Filee's own installer, src/Filee.Setup),
-# Filee-<version>-win-Portable.zip and Filee-<version>-SHA256SUMS.txt for x64, and for Windows on ARM64 (#236), built
-# and tested on an ARM64 runner, Filee-<version>-win-arm64-Setup.exe and -win-arm64-Portable.zip. Their hashes go into
-# the same Filee-<version>-SHA256SUMS.txt (sign-release.ps1): Filee 2.4.0 and older take the last Windows-looking
+# Output (build/build-installer.ps1): EarConvert-<version>-win-Setup.exe (EarConvert's own installer, src/EarConvert.Setup),
+# EarConvert-<version>-win-Portable.zip and EarConvert-<version>-SHA256SUMS.txt for x64, and for Windows on ARM64 (#236), built
+# and tested on an ARM64 runner, EarConvert-<version>-win-arm64-Setup.exe and -win-arm64-Portable.zip. Their hashes go into
+# the same EarConvert-<version>-SHA256SUMS.txt (sign-release.ps1): EarConvert 2.4.0 and older take the last Windows-looking
 # SHA256SUMS file of a release, so a separate ARM64 one would break their updates.
 # The release is a draft with the Linux and macOS packages: the Windows files are signed on a PC signed in to Certum's
 # SimplySign cloud (its key needs a phone token), so this run keeps the tested, unsigned builds as the artifacts
@@ -13,7 +13,7 @@
 # The SHA256SUMS files are signed there too, with the update key that never leaves that PC: it uploads a .sig next to
 # every SHA256SUMS file of the release (the Linux and macOS ones drafted here as well), and official builds refuse an
 # update without one.
-# Release notes: the version's section of CHANGELOG.md (what changed, for people using Filee), then the list GitHub
+# Release notes: the version's section of CHANGELOG.md (what changed, for people using EarConvert), then the list GitHub
 # generates from the pull requests merged since the previous release, grouped by label (.github/release.yml), with
 # their authors and new contributors.
 # Large engines are not in the installer; its engine page (or the app, on first run and in Settings > Engines)
@@ -60,8 +60,8 @@ jobs:
           path: build/.cache/zig-x86_64-windows-0.16.0
           key: zig-0.16.0-x86_64-windows
 
-      # Windows 11 top-level Explorer menu: FileeExplorerMenu.dll (C, built with a pinned Zig toolchain) and the
-      # unsigned sparse package FileeExplorerMenu.msix. Built before the tests so they check the real files.
+      # Windows 11 top-level Explorer menu: EarConvertExplorerMenu.dll (C, built with a pinned Zig toolchain) and the
+      # unsigned sparse package EarConvertExplorerMenu.msix. Built before the tests so they check the real files.
       - name: Build Explorer menu extension
         shell: pwsh
         run: ./build/build-explorer-menu.ps1 -Version ${{ steps.version.outputs.value }}
@@ -74,13 +74,13 @@ jobs:
       # Built first and tested like CI: the UI tests on their own with crash and hang blame (a crash names the
       # running test and leaves a dump in TestResults), then the rest.
       - name: Build
-        run: dotnet build Filee.slnx -c Release
+        run: dotnet build EarConvert.slnx -c Release
 
       - name: Test UI on its own
-        run: dotnet test tests/Filee.App.Tests --no-build -c Release --blame-crash --blame-hang-timeout 5m --logger "console;verbosity=normal" --results-directory TestResults/app
+        run: dotnet test tests/EarConvert.App.Tests --no-build -c Release --blame-crash --blame-hang-timeout 5m --logger "console;verbosity=normal" --results-directory TestResults/app
 
       - name: Test
-        run: dotnet test Filee.slnx --no-build -c Release --filter "FullyQualifiedName!~Filee.App.Tests"
+        run: dotnet test EarConvert.slnx --no-build -c Release --filter "FullyQualifiedName!~EarConvert.App.Tests"
 
       - name: Upload test results
         if: failure()
@@ -104,7 +104,7 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force -Path unsigned | Out-Null
           Move-Item publish/win-x64 unsigned/app
-          Copy-Item build/.cache/setup/Filee.Setup.exe unsigned/
+          Copy-Item build/.cache/setup/EarConvert.Setup.exe unsigned/
 
       - uses: actions/upload-artifact@v7
         with:
@@ -150,7 +150,7 @@ jobs:
 
       - name: Build
         run: |
-          dotnet build Filee.slnx -c Release "-p:UnhwpNativeLibrary=$((Resolve-Path engines/unhwp/unhwp.dll).Path)"
+          dotnet build EarConvert.slnx -c Release "-p:UnhwpNativeLibrary=$((Resolve-Path engines/unhwp/unhwp.dll).Path)"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       # The x64 Zig toolchain CI's build job saves; it cross-compiles the ARM64 DLL under x64 emulation.
@@ -165,10 +165,10 @@ jobs:
         run: ./build/build-explorer-menu.ps1 -Architecture arm64 -Version ${{ steps.version.outputs.value }}
 
       - name: Test UI on its own
-        run: dotnet test tests/Filee.App.Tests --no-build -c Release --blame-crash --blame-hang-timeout 5m --logger "console;verbosity=normal" --results-directory TestResults/app
+        run: dotnet test tests/EarConvert.App.Tests --no-build -c Release --blame-crash --blame-hang-timeout 5m --logger "console;verbosity=normal" --results-directory TestResults/app
 
       - name: Test
-        run: dotnet test Filee.slnx --no-build -c Release --filter "FullyQualifiedName!~Filee.App.Tests" --logger "trx" --results-directory TestResults
+        run: dotnet test EarConvert.slnx --no-build -c Release --filter "FullyQualifiedName!~EarConvert.App.Tests" --logger "trx" --results-directory TestResults
 
       # Setup around a stub app, installed, updated and uninstalled in a sandbox: the PC that signs the release is
       # x64 and can't run the ARM64 Setup.
@@ -191,7 +191,7 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force -Path unsigned | Out-Null
           Move-Item publish/win-arm64 unsigned/app
-          Copy-Item build/.cache/setup/Filee.Setup.exe unsigned/
+          Copy-Item build/.cache/setup/EarConvert.Setup.exe unsigned/
 
       - uses: actions/upload-artifact@v7
         with:
@@ -227,10 +227,10 @@ jobs:
         run: |
           $version = '${{ steps.version.outputs.value }}'
           # Linux and macOS only: build/sign-release.ps1 adds the signed Windows files. The ARM64 build's own sums file
-          # never ships (its hashes go into Filee-<version>-SHA256SUMS.txt).
-          $windows = "Filee-$version-win-Setup.exe", "Filee-$version-win-Portable.zip", "Filee-$version-SHA256SUMS.txt",
-            "Filee-$version-win-arm64-Setup.exe", "Filee-$version-win-arm64-Portable.zip", "Filee-$version-win-arm64-SHA256SUMS.txt"
-          $files = Get-ChildItem Releases -File -Filter "Filee-$version-*" | Where-Object Name -notin $windows | ForEach-Object FullName
+          # never ships (its hashes go into EarConvert-<version>-SHA256SUMS.txt).
+          $windows = "EarConvert-$version-win-Setup.exe", "EarConvert-$version-win-Portable.zip", "EarConvert-$version-SHA256SUMS.txt",
+            "EarConvert-$version-win-arm64-Setup.exe", "EarConvert-$version-win-arm64-Portable.zip", "EarConvert-$version-win-arm64-SHA256SUMS.txt"
+          $files = Get-ChildItem Releases -File -Filter "EarConvert-$version-*" | Where-Object Name -notin $windows | ForEach-Object FullName
           # "## 1.4.0" up to the next "## " heading of CHANGELOG.md, without the heading itself.
           $changes = ''
           $changelog = Get-Content CHANGELOG.md -Raw -Encoding utf8
@@ -256,4 +256,4 @@ jobs:
           if ($tail) { $parts += $tail }
           $notesFile = Join-Path $env:RUNNER_TEMP 'notes.md'
           Set-Content $notesFile ($parts -join "`n`n") -Encoding utf8
-          gh release create '${{ github.ref_name }}' --draft --title "Filee $version" --notes-file $notesFile --verify-tag @files
+          gh release create '${{ github.ref_name }}' --draft --title "EarConvert $version" --notes-file $notesFile --verify-tag @files

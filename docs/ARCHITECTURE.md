@@ -1,7 +1,7 @@
 # Architecture
 
 ```
-            ┌──────────────────────────── Filee.App (Avalonia) ─────────────────────────────┐
+            ┌──────────────────────────── EarConvert.App (Avalonia) ─────────────────────────────┐
  global     │ TriggerService ──► GestureDetector ──► RadialController ──► RadialWindow/DonutMenu │
  mouse/keys │   (SharpHook)        (pure state         (drag / click       (transparent,          │
  ─────────► │                       machine)            mode)               topmost window)       │
@@ -10,15 +10,15 @@
  context    │ Home drop zone ─────────────────────────────┘                                      │
  menu       │                                              ▼                                      │
             │                                    ConversionService ──► ToastWindow (progress)     │
-            │ MainWindow (settings pages) ◄──► UserDataStore (JSON in %APPDATA%\Filee)            │
+            │ MainWindow (settings pages) ◄──► UserDataStore (JSON in %APPDATA%\EarConvert)            │
             └──────────────────────────────────────────────┬──────────────────────────────────────┘
                                                            ▼
-            ┌──────────────────────────── Filee.Core ───────────────────────────────────────────┐
+            ┌──────────────────────────── EarConvert.Core ───────────────────────────────────────────┐
             │ JobQueue ──► RoutePlanner (Dijkstra over converter edges) ──► IConverter steps    │
             │ FormatRegistry · Preset · OutputPathResolver · ToolbarProfile · ProfileSelector   │
             └──────────────────────────────────────────────┬──────────────────────────────────────┘
                                                            ▼
-            ┌──────────────────────────── Filee.Engines ────────────────────────────────────────┐
+            ┌──────────────────────────── EarConvert.Engines ────────────────────────────────────────┐
             │ Built in: Magick (images, RAW) · PdfSharp · Pdfium · PdfPig · Svg.Skia · ICNS      │
             │ HwpxWriter + DocxWriter over DocumentReaders (DOCX, XLSX, XLS, ODS, PPTX,          │
             │   PDF, HTML, EPUB, MOBI, FB2, HWPX, Markdown) · Spreadsheets · OOXML variants      │
@@ -47,8 +47,8 @@
    it: its engine (`IEnvelopeOpener`) names that file's format, and the route opens it first, then goes on from there
    (`RoutePlanner.PlanThrough`: P7M → PDF → PNG).
 5. **Run** – `JobQueue` runs steps with per-engine concurrency limits. Intermediate files live in a work folder only
-   the user can open (`WorkFolders.Root`: `%TEMP%\Filee` on Windows; `~/.cache/filee` on Linux and
-   `~/Library/Caches/Filee` on macOS, mode 700, because `/tmp` is shared by every user); final outputs are named by `OutputPathResolver` (pattern, folder, conflict policy; the source is never overwritten).
+   the user can open (`WorkFolders.Root`: `%TEMP%\EarConvert` on Windows; `~/.cache/earconvert` on Linux and
+   `~/Library/Caches/EarConvert` on macOS, mode 700, because `/tmp` is shared by every user); final outputs are named by `OutputPathResolver` (pattern, folder, conflict policy; the source is never overwritten).
    Each name stays reserved while a conversion holds it. A conversion that fails or is cancelled deletes what it began
    writing, but only at a path that was its alone: nothing was there before and no other conversion was handed the
    same name ("Overwrite"). It frees its names and removes an output folder it made if that is left empty.
@@ -88,7 +88,7 @@ covers it; click and key gestures don't, as they read the file manager's selecti
 `DraggedFiles.Read` asks `BrowserDrags` (App, reads Avalonia's drag data) first; `BrowserDrag` (Core, pure rules)
 decides what in the drag is a file:
 
-| Source | What the drag carries | What Filee takes |
+| Source | What the drag carries | What EarConvert takes |
 | --- | --- | --- |
 | Chrome / Edge, Windows | the picture as a virtual file (`FileGroupDescriptorW` + `FileContents`, which Avalonia 12 gives as a storage item without a local path), a `.url` virtual file for links, `UniformResourceLocatorW`, `text/x-moz-url`, `HTML Format` | the picture's own bytes; for a link, its address |
 | Firefox, Windows | the picture written to `%TEMP%` (`CF_HDROP`), `text/x-moz-url`, file promise formats | the temporary copy (a local file in the temp folder *and* a web address on the drag) |
@@ -97,10 +97,10 @@ decides what in the drag is a file:
 
 Rules, in order: files handed over with their bytes (never `.url` shortcuts or programs); a picture (an HTML fragment
 that is one `<img>` and no text, or a Firefox file promise); a `DownloadURL` a page sets; links only when the address
-ends in an extension Filee converts and isn't a web page (`.html`, `.php`, none); last, picture pixels for a `blob:`
+ends in an extension EarConvert converts and isn't a web page (`.html`, `.php`, none); last, picture pixels for a `blob:`
 picture. Plain text is never read. `data:` addresses are decoded.
 
-Until the conversion runs, the files stand as **placeholders** (`WebDrop`): paths in `%TEMP%\Filee\web\<drop>\drop\<n>\`
+Until the conversion runs, the files stand as **placeholders** (`WebDrop`): paths in `%TEMP%\EarConvert\web\<drop>\drop\<n>\`
 (`web/` in the work root on Linux and macOS) named like the file will be, so the donut picks the profile by extension without touching the network. No HEAD request
 is made: a picture without an extension stands as `.jpg` and a link without one isn't offered. `ConversionService.Start`
 gives the job a `WebDropFetcher` (`ISourceFetcher`): `JobQueue` saves every source first (half of its progress), then
@@ -171,7 +171,7 @@ while another app holds Secure Input (Terminal with Secure Keyboard Entry can ke
 only to the key window and app in front. The hook's copy of a press is ignored while the window has the keyboard (`HookFlipsKey`, one flip
 per press, following `IsActive`); key window status is explicitly released once a conversion starts or the donut closes
 (`IPlatformServices.ReleaseKeyWindow` / `ReturnFocus`), returning typing to the previous app (unless the user clicked elsewhere meanwhile) while the progress ring finishes, and stays
-with Filee when the drop opens a window of its own (a tool, the merge order, the save dialog). Not on Windows, where taking the keyboard
+with EarConvert when the drop opens a window of its own (a tool, the merge order, the save dialog). Not on Windows, where taking the keyboard
 during a drag breaks Explorer's.
 The editor's Front / Back switch (`ToolbarPageViewModel.EditingBack`) edits either list with the same drag and drop.
 Each gesture says which face the donut opens on (`TriggerGesture.Face`, the front unless set to the back in Settings →
@@ -270,10 +270,10 @@ without touching the file's content.
   `MetadataEdits`), so the toast, History, cancelling and the output rules (where the copy goes, its name
   `{name}_metadata`, a name already taken, "Replace the original" sending the original to the Recycle Bin / Trash)
   work as for any other file. "Replace the original" is the tool's own output rule, kept on disk. History offers no
-  Retry for it: a Filee from before it would re-encode the file without the changes.
+  Retry for it: a EarConvert from before it would re-encode the file without the changes.
 - Only an engine that writes metadata and nothing else takes such a conversion: `ConversionEdge.Metadata`, never part
   of an ordinary route, and with `RoutePlanner.Plan(metadata: true)` the whole route or none. Without one the file
-  fails (`error.no_route`, with the route asked for, so `filee` can name the package), never re-encoded instead.
+  fails (`error.no_route`, with the route asked for, so `earconvert` can name the package), never re-encoded instead.
 - Remove location takes what ExifTool can write. What it can't reach is said, not hidden: a place kept whole with a
   block (a camera's maker notes, a C2PA manifest; `ExifTool.LocationOutOfReach`) is named in the window, and a video
   always says its tracks can hold location (an action camera's or a drone's route), which ExifTool can't remove.
@@ -301,7 +301,7 @@ without touching the file's content.
   hint says so. A file that holds more than its picture (`ExifTool.HoldsMore`: a Motion Photo's video, an MPF second
   picture, a gain map, a Samsung trailer) doesn't offer it, and the window says why: it would orphan what's there and
   leave that metadata, which no field shows. Camera RAW and DNG don't offer it either.
-- Without ExifTool the window reads nothing and offers Settings → Engines: a metadata library inside Filee can be made
+- Without ExifTool the window reads nothing and offers Settings → Engines: a metadata library inside EarConvert can be made
   to hang or fill the memory by a small file, and can't be stopped, while ExifTool runs apart under limits of time,
   memory and output: a small file can make it hold and print gigabytes of text, and a file over them goes to the summary
   as holding too much past the output or memory limit, as unreadable past the time limit, or with more than 3,000
@@ -455,7 +455,7 @@ hidden and Save starts the M4R conversion of that part (`AskedRingtone.Apply`).
   sound, A2 music). Both are custom-drawn controls; their pictures and loudness are taken again only when the clip's
   ends rest.
 - Space plays the clip as it will be written: `Engines/Media/ClipPreview` runs the same filter graph as the output,
-  the pictures as raw BGRA frames over a pipe and the sound through `ffplay` (when it sits next to Filee's FFmpeg;
+  the pictures as raw BGRA frames over a pipe and the sound through `ffplay` (when it sits next to EarConvert's FFmpeg;
   without it the preview is silent). FFmpeg for the window runs below normal priority.
 - Save calls `ClipTool.ConversionOf`, which carries the `ClipEdit` in `MediaOptions.Clip`, so the toast, cancel, the
   output rules (`{name}_clip` next to the video) and the history work as for any conversion. `FfmpegConverter`
@@ -479,7 +479,7 @@ hidden and Save starts the M4R conversion of that part (`AskedRingtone.Apply`).
   of its own (`App/Services/MarkedFrames`) and opens it in Annotate (`WindowService.AnnotateFrame`), or adds it there
   as the next picture. Annotate saves it where it saves "next to the source", with the video's folder as the source's,
   and never replaces or trashes the frame; the frame goes once its marked copy is saved, cancelled or skipped, when
-  Annotate closes with it unsaved, and when Filee quits. Annotate sits above the clip window, which stays on top, while
+  Annotate closes with it unsaved, and when EarConvert quits. Annotate sits above the clip window, which stays on top, while
   frames from it wait. The time beside Play is the time of the frame in the picture.
 
 ## Crop video
@@ -515,7 +515,7 @@ hidden rows and manual breaks, then see the PDF that those settings will produce
   path; export then joins the region PDFs in the chosen order with PDFsharp, or, with **One PDF per sheet**, writes
   each region as `<chosen name>_<sheet>.pdf` (`PerSheetPaths` cleans the names, adds `_2` for repeats, and applies the tool preset's conflict policy to files
   already there). The ordinary XLSX → PDF donut conversion
-  can still differ because route planning may select Filee's built-in spreadsheet reader instead of LibreOffice.
+  can still differ because route planning may select EarConvert's built-in spreadsheet reader instead of LibreOffice.
 - `PdfPreviewDocument` caches a PDF's bytes and page geometry. The studio asks PDFium/PDFtoImage for small thumbnails
   and only one large selected page, all decoded away from the UI thread; exporting never performs preview rendering.
   Cancellation closes LibreOffice and the temporary job folder is removed on success, error or window close.
@@ -523,7 +523,7 @@ hidden rows and manual breaks, then see the PDF that those settings will produce
 ## Settings and data
 
 `PortableMode.Initialize` runs in both entry points before logging, settings or engine discovery. A
-`filee.portable` marker selects the adjacent `data` directory through `FILEE_DATA_DIR`; an explicit override
+`earconvert.portable` marker selects the adjacent `data` directory through `EARCONVERT_DATA_DIR`; an explicit override
 keeps precedence. macOS stores the marker/data outside `.app` to preserve the signed bundle. Startup validates
 write/delete access and reports failure without loading the normal user profile. Portable settings turn off
 login and file-manager integration; the existing separate-data guard prevents registration and unregistration.
@@ -551,8 +551,8 @@ Bump `AppSettings.CurrentSchemaVersion` and add a step to `SettingsMigrations` w
   stay left to right. Light/dark surface colours are theme dictionaries in `Styles/Soft.axaml`; a user's
   `theme.json` (`CustomTheme`, see [CUSTOM-THEMES.md](CUSTOM-THEMES.md)) overrides them with theme dictionaries in
   application resources, which are searched first.
-- The UI font is one chain (`SoftPalette.FontFamilies`): the embedded Noto fonts (`FileeFontCollection`,
-  `fonts:Filee#…`), with the UI language's CJK font first so Han takes that region's shapes. Theme → *Use the system
+- The UI font is one chain (`SoftPalette.FontFamilies`): the embedded Noto fonts (`EarConvertFontCollection`,
+  `fonts:EarConvert#…`), with the UI language's CJK font first so Han takes that region's shapes. Theme → *Use the system
   font* puts the system's UI fonts ahead of them (Segoe UI and Windows' script fonts, San Francisco on macOS,
   fontconfig's default on Linux), named `fonts:System#…` (`SystemUiFontCollection`): Avalonia's own system collection
   answers any letter with the platform's fallback font, whatever family is asked, so a plain name would draw every
@@ -578,7 +578,7 @@ Bump `AppSettings.CurrentSchemaVersion` and add a step to `SettingsMigrations` w
 
 ## "What's new" slides
 
-After an update, Filee shows the new version's features once as slides (an animation or picture, a title, a line or
+After an update, EarConvert shows the new version's features once as slides (an animation or picture, a title, a line or
 two). The pieces:
 
 - `Assets/WhatsNew/<version>/slides.json` lists the slides: `id`, `media` (a file next to it), and the i18n keys of
@@ -591,12 +591,12 @@ two). The pieces:
   frame durations (0–10 ms counts as 100 ms, as in browsers) and the loop count. The animation pauses while the
   control is hidden or its window is minimized, shows the first frame with reduced motion (`AutoPlay`), and gives
   the decoder and bitmap back when it leaves the visual tree or its source changes.
-- `SlideShow` is the deck itself (picture, texts, position dots), built in code so `Filee.Setup` can link the same
+- `SlideShow` is the deck itself (picture, texts, position dots), built in code so `EarConvert.Setup` can link the same
   files for a slideshow on its progress page (`AutoAdvance`). All slides' texts sit in one grid cell, only the
   current one visible, so the height is the tallest slide's and the window doesn't jump.
 - `WhatsNewWindow` adds the card, ✕, Previous / Next ("Get started" on the last slide), ←/→ and Esc.
 - `WhatsNewService` decides at start-up, before the first run is marked complete:
-  - a fresh install (first run not completed) needs no slides, as the first-run setup introduces Filee; its
+  - a fresh install (first run not completed) needs no slides, as the first-run setup introduces EarConvert; its
     version is stored as seen;
   - otherwise `AppSettings.WhatsNewSeenVersion` (null in settings older than the slides, which means "updated")
     is compared with the running version, and the newest deck after it, up to this version, is shown;
@@ -604,20 +604,20 @@ two). The pieces:
     stored as seen quietly.
   The version is stored when the window opens. A start in the background (`--background` at sign-in, or the
   Explorer menu) keeps the deck until `WindowService.ShowMain` raises `MainShown`; the installer starts an updated
-  Filee with `--background --whats-new`, which shows it at once. About → "What's new in Filee X" opens the newest
+  EarConvert with `--background --whats-new`, which shows it at once. About → "What's new in EarConvert X" opens the newest
   deck again.
 
 The `<!-- update -->` lines of CHANGELOG.md are the other half: the update card shows them for a version that isn't
 installed yet; the slides introduce the installed one. The demo animations are rendered by
-`tests/Filee.App.Tests/WhatsNewMedia.cs` from the real windows (see CONTRIBUTING.md, "Releasing").
+`tests/EarConvert.App.Tests/WhatsNewMedia.cs` from the real windows (see CONTRIBUTING.md, "Releasing").
 
 ## Command line and watch folders
 
-- `Filee.Cli` (`filee-cli.exe`, run as `filee` through `cli\filee.cmd`, which Setup can put on PATH) composes the same
+- `EarConvert.Cli` (`earconvert-cli.exe`, run as `earconvert` through `cli\earconvert.cmd`, which Setup can put on PATH) composes the same
   pipeline as the app without any UI (`CliHost`: `UserDataStore`, `EngineRegistry`, `ConverterCatalog`, `JobQueue`)
   and reads the app's presets and engine order. It is published into the app folder, so both share one runtime and
-  the bundled engines; its name can't be `filee.exe` next to `Filee.exe` on a case-insensitive file system.
-- `Filee.Core/Watching/FolderWatcher` watches one `WatchRule` with a `FileSystemWatcher` and converts a file once it
+  the bundled engines; its name can't be `earconvert.exe` next to `EarConvert.exe` on a case-insensitive file system.
+- `EarConvert.Core/Watching/FolderWatcher` watches one `WatchRule` with a `FileSystemWatcher` and converts a file once it
   has kept its size and time for a moment, opens without sharing and has data at its start (downloads and copies in
   progress are skipped). A file that didn't convert gets one more turn after 10 seconds. Temporary files, unknown
   formats and dedicated output and originals folders are ignored. Links (junctions, mount points, symbolic links to
@@ -625,34 +625,34 @@ installed yet; the slides introduce the installed one. The demo animations are r
   (`FolderWatcher.FilesInside`), nor when a file gets its second turn; other reparse points, such as OneDrive's
   online-only files, are converted like any file. A rule may also write
   into the watched folder itself. In that case, generated file versions (path, size and modification time) and
-  generated result directories are recorded in `.filee-watch-<rule hash>.json` inside the watched root. The hidden
+  generated result directories are recorded in `.earconvert-watch-<rule hash>.json` inside the watched root. The hidden
   state file prevents those results from becoming new inputs, including after an inbox watcher restarts; a changed
   file with an old output name is accepted again. A failure to save this state is logged because results may be
   retried after restart. Removing a rule's state file also forgets its results.
   The tray app runs one per rule (`WatchFolderService`, Settings → Watch folders, conversions in the toast and
-  history); `filee watch` runs one on its own, with a stable `cli` rule identity across command restarts.
+  history); `earconvert watch` runs one on its own, with a stable `cli` rule identity across command restarts.
 
 ## Preset gallery
 
-Presets shared by users live in the `KnifeLemon/Filee-Presets` repository and on filee.sh (#1530); the app reads
+Presets shared by users live in the `KnifeLemon/EarConvert-Presets` repository and on earconvert.sh (#1530); the app reads
 them, it never uploads.
 
-- `Filee.Core/Gallery/SharedPresetRules` is the allow-list: every field a shared preset.json (a `PresetBundle`) may
+- `EarConvert.Core/Gallery/SharedPresetRules` is the allow-list: every field a shared preset.json (a `PresetBundle`) may
   have, with its range, and the fields left out (folders of one's own, passwords, picture and sound paths, metadata
   naming people, places or owners), which may only be empty. A field added to `Preset` fails the check until it is
   listed there (`PresetGalleryCheckTests` compares the list with the model). Settings that touch the installer's files
-  pass with a warning (`SharedPresetWarnings`, codes shared with the gallery's repository and filee.sh); the window
+  pass with a warning (`SharedPresetWarnings`, codes shared with the gallery's repository and earconvert.sh); the window
   shows them and asks for a tick before installing a preset with a high one.
 - `SharedBundleCheck` checks a preset.json against it, as JSON first (unknown fields, types, ranges, links, personal
   paths) and then as presets (kinds, tools, targets, references), and derives what meta.json needs.
   `SharedPresetFolderCheck` checks a whole submission folder, pictures included (`GalleryImageHeader` reads their
-  header before anything decodes them). `filee presets check <folder> [--json]` runs it, with SkiaSharp decoding each
+  header before anything decodes them). `earconvert presets check <folder> [--json]` runs it, with SkiaSharp decoding each
   picture; the gallery's CI calls it.
 - `GalleryInstaller` checks the downloaded file's SHA-256 and the rules again, then adds its presets and donut under
   new ids (" (2)" on a name the library has); nothing is ever replaced, unlike Settings → General → Import.
   `GalleryExport` builds the preset.json "Export for the gallery…" saves (Presets page).
 - The app's `PresetGalleryWindow` (from the Presets page) reads `index.json` through `PresetGalleryClient`, only while
-  it is open, with the proxy setting, time and size limits, and falls back to the repository on GitHub when filee.sh
+  it is open, with the proxy setting, time and size limits, and falls back to the repository on GitHub when earconvert.sh
   can't be reached. Paths in the index are relative to the URL it came from; Install uses the entry's counted
   `download` link. Pictures are cached in the work folder's `gallery/` (64 MB, 30 days). A preset is written in one
   main `language` and optionally more (`titleByLang`, `descriptionByLang`): the window shows the app language's texts
@@ -662,24 +662,24 @@ them, it never uploads.
 
 ## Platform code
 
-Everything OS-specific goes through `IPlatformServices` (`Filee.Core/Platform`). Windows lives in
-`Filee.Platform.Windows`; macOS will get its own project. Global input uses SharpHook on both.
+Everything OS-specific goes through `IPlatformServices` (`EarConvert.Core/Platform`). Windows lives in
+`EarConvert.Platform.Windows`; macOS will get its own project. Global input uses SharpHook on both.
 
 Home → Recent conversions opens a result with `OpenFile` (the shell on Windows, `open` on macOS, `xdg-open` on Linux,
-so a file is handed to its app and never started itself; only formats Filee knows are offered) and, where
+so a file is handed to its app and never started itself; only formats EarConvert knows are offered) and, where
 `SupportsOpenWith` (Windows), the shell's "Open with" dialog (`SHOpenWithDialog`, on a thread of its own because it
 blocks until closed). The cards' pictures come from `HistoryThumbnails`: Skia decodes them off the UI thread, scaled
 down while decoding where the format allows, from a copy read in one go so the file isn't held open, and a small cache
 keeps them while the files are unchanged. For video files, FFmpeg extracts and scales a representative frame off the UI thread without locking the file.
 
-On macOS, files reach Filee from file managers other than Finder too (issue #160). The "Convert with Filee" service
+On macOS, files reach EarConvert from file managers other than Finder too (issue #160). The "Convert with EarConvert" service
 (`MacOSServicesProvider`) and the donut's drags (`DraggedFiles`) read file URLs first, then the older
 `NSFilenamesPboardType` array of paths (`PasteboardPaths`); the service also takes plain-text lines that are absolute
 paths. The donut registers those types with AppKit next to Avalonia's own, so such a drag reaches it, and a drag or
 service request without readable files is logged with the types it offered. File promises (`NSFilePromiseProvider`)
-can't be received through Avalonia; for a browser drag Filee reads the address and HTML it also offers, which the donut
+can't be received through Avalonia; for a browser drag EarConvert reads the address and HTML it also offers, which the donut
 registers too (see "Files dragged from a web browser"). A click-mode donut opened for a later launch or the service forgives one loss of
-focus within a second of opening (`ActivationGrace`): Filee becoming the active app can take focus away from it.
+focus within a second of opening (`ActivationGrace`): EarConvert becoming the active app can take focus away from it.
 
 A keyboard shortcut with `TriggerGesture.Clipboard` reads the clipboard instead of the selection
 (`IPlatformServices.ReadClipboard`, `MacOSClipboard`): copied files (file URLs, then `NSFilenamesPboardType`; copied
@@ -693,45 +693,45 @@ failed). No shortcut has `Clipboard` on by default and no settings migration add
 keys back, so a preset combination would also reach the app in front (Shift + Cmd + V is Paste and Match Style in most
 text fields). Whoever wants it turns the switch on in Settings → Shortcuts for a shortcut with keys of their own choosing.
 
-The donut, the toast and the notices are transparent windows. On Windows Filee keeps Avalonia's rendering defaults
+The donut, the toast and the notices are transparent windows. On Windows EarConvert keeps Avalonia's rendering defaults
 (ANGLE on Direct3D 11 composed through WinUI composition, then DirectComposition, then the window's redirection
 surface; software rendering when Direct3D 11 fails): each of them keeps per-pixel transparency. The log says what was
 picked (`Rendering: AngleEgl with WinUIComposition`), lists the graphics adapters, carries Avalonia's own errors from
 starting the GPU paths (`AvaloniaLogForwarder`), and describes each kind of transparent window the first time it
 shows (`TransparentWindows`). A system backdrop (Acrylic, Mica) or an accent blur on such a window turns its
-transparent area into a blurred rectangle (issue #269). Filee sets neither, so one found there came from another
+transparent area into a blurred rectangle (issue #269). EarConvert sets neither, so one found there came from another
 program: each time the window shows, a backdrop is set back to none and the accent (which can't be read back) is
-turned off. For a report that still shows the wrong thing, the `FILEE_RENDERING` environment variable picks another
+turned off. For a report that still shows the wrong thing, the `EARCONVERT_RENDERING` environment variable picks another
 way to draw (`WindowsRendering`): `dcomp` (skip WinUI composition), `redirection` (Direct3D into the redirection
-surface) or `software` (no GPU); `auto` keeps the defaults, and so does unset except on ARM64. Filee reads it at
+surface) or `software` (no GPU); `auto` keeps the defaults, and so does unset except on ARM64. EarConvert reads it at
 start. On ARM64, Avalonia's Adreno blocklist draws on the CPU through the Microsoft Basic Render Driver (issue #236),
 and three values try the GPU there again: `gpu` (Direct3D on the first adapter that isn't the Basic Render Driver),
 `vulkan` and `wgl` (OpenGL), the last two falling back to software when they can't start. On a Snapdragon X Elite `gpu`
 was smooth and kept transparency, `vulkan` drew the donut on black and `wgl` didn't start, so unset means `gpu` on
 ARM64; `auto` goes back to Avalonia's blocklist. On Linux (X11) only `software` applies: the GPU's driver stays
-in memory for as long as Filee runs, also with no window open, so this is the way to a smaller tray app (issue #957).
+in memory for as long as EarConvert runs, also with no window open, so this is the way to a smaller tray app (issue #957).
 
 ## Explorer integration
 
-Settings → General → "Show “Convert with Filee” in the Explorer context menu" (`AppSettings.ContextMenuEnabled`) is
+Settings → General → "Show “Convert with EarConvert” in the Explorer context menu" (`AppSettings.ContextMenuEnabled`) is
 applied by `WindowsPlatformServices.SetContextMenu` at start-up and whenever settings change (installed builds only):
 
-- **Classic verb** `HKCU\Software\Classes\*\shell\Filee` (`Filee.exe --convert "%1"`, `MultiSelectModel` `Player`) and
+- **Classic verb** `HKCU\Software\Classes\*\shell\EarConvert` (`EarConvert.exe --convert "%1"`, `MultiSelectModel` `Player`) and
   a **Send To** shortcut. Per user, no admin rights. On Windows 10 this is the entry; on Windows 11 it sits under "Show
   more options". Explorer starts one process per selected file, out of order and over many seconds, and hides the
   entry above 100 files (Send To has no such limit). The processes reach the running instance through `SingleInstance`;
   the first asks Explorer for the selection, so the donut has all of it at once (`SelectionLaunches`). When that can't
   be read (another file manager), they are collected for 350 ms and later ones join the open donut
   (`RadialController.TryAddFiles`); once a conversion took its files, later ones get a donut of their own.
-- **Windows 11 top-level entry** (optional): an `IExplorerCommand` in `FileeExplorerMenu.dll`
-  (`src/Filee.ExplorerMenu`, plain C, no C runtime) declared by the sparse package `FileeExplorerMenu.msix`
+- **Windows 11 top-level entry** (optional): an `IExplorerCommand` in `EarConvertExplorerMenu.dll`
+  (`src/EarConvert.ExplorerMenu`, plain C, no C runtime) declared by the sparse package `EarConvertExplorerMenu.msix`
   (`ExplorerMenuPackage.CreateManifest`: `desktop4:FileExplorerContextMenus`, `desktop5:ItemType Type="*"`,
-  `com:SurrogateServer`, `uap10:AllowExternalContent`, `AppListEntry="none"`). Both files ship next to Filee.exe and the
-  package's external location is the install folder (`C:\Program Files\Filee` by default).
-  - The package is **unsigned** (publisher contains `OID.2.25.311729368913984317654407730594956997722=1`; Filee has no
+  `com:SurrogateServer`, `uap10:AllowExternalContent`, `AppListEntry="none"`). Both files ship next to EarConvert.exe and the
+  package's external location is the install folder (`C:\Program Files\EarConvert` by default).
+  - The package is **unsigned** (publisher contains `OID.2.25.311729368913984317654407730594956997722=1`; EarConvert has no
     code-signing certificate). Windows only registers an unsigned package with executable content **with
     administrator rights** (it installs it for all users); a per-user attempt fails with 0x80073D2B "an unsigned
-    package cannot include Executable activations". Setup (`src/Filee.Setup`) has those rights anyway and
+    package cannot include Executable activations". Setup (`src/EarConvert.Setup`) has those rights anyway and
     registers it on Windows 11 x64 while its option is ticked. Later the General page offers "Add to the main menu",
     which runs `Add-AppxPackage -Path … -ExternalLocation … -AllowUnsigned` in Windows PowerShell through one UAC
     prompt (`ExplorerMenuRegistration`). A signed package would register per user without a prompt.
@@ -739,15 +739,15 @@ applied by `WindowsPlatformServices.SetContextMenu` at start-up and whenever set
     don't need a new prompt: the DLL is loaded from the install folder and updated with the app. Bump it only when the
     manifest changes; the page then offers to add the entry again ("Outdated").
   - The DLL shows the entry only for files (not folders or items inside ZIP folders) and only while
-    `%APPDATA%\Filee\explorer-menu.txt` exists. The app writes the title in the UI language there while the setting is
+    `%APPDATA%\EarConvert\explorer-menu.txt` exists. The app writes the title in the UI language there while the setting is
     on and deletes it when the setting is off, so switching the setting takes effect without re-registering. While the
     package is registered the classic verb is removed (Windows lists packaged commands under "Show more options" too).
-  - Invoke starts `Filee.exe --convert "<path>"…` next to the DLL and returns at once. Selections longer than a
-    command line go through `%TEMP%\Filee-convert-*.txt` (`--convert-list`, one path per line), which the app deletes.
-  - Updates: Setup asks the running Filee to exit (`Filee.exe --quit`), then renames a `FileeExplorerMenu.dll` that
+  - Invoke starts `EarConvert.exe --convert "<path>"…` next to the DLL and returns at once. Selections longer than a
+    command line go through `%TEMP%\EarConvert-convert-*.txt` (`--convert-list`, one path per line), which the app deletes.
+  - Updates: Setup asks the running EarConvert to exit (`EarConvert.exe --quit`), then renames a `EarConvertExplorerMenu.dll` that
     Explorer still has loaded into its backup folder (Windows allows renaming a loaded DLL, not replacing or deleting
     it) and has Windows delete the old copy at the next restart, so updating needs no restart. An update keeps the
-    registration as it was and refreshes it. Uninstall runs `Filee.exe --uninstall-cleanup` (`UninstallCleanup`): it
+    registration as it was and refreshes it. Uninstall runs `EarConvert.exe --uninstall-cleanup` (`UninstallCleanup`): it
     removes the package, the title file, the classic verb, the startup entry and downloaded engines; the uninstaller
     then asks whether to delete the settings too (they stay by default).
   - Build: `pwsh build/build-explorer-menu.ps1` downloads a pinned Zig (SHA-256 checked) into `build/.cache`, compiles
@@ -755,18 +755,18 @@ applied by `WindowsPlatformServices.SetContextMenu` at start-up and whenever set
     Output: `build/.cache/explorer-menu`; CI builds it for the tests, `build/build-installer.ps1` builds it into the
     publish folder.
 
-Debugging: `Get-AppxPackage Filee.ExplorerMenu` shows the registration (`InstallLocation` is the external location);
+Debugging: `Get-AppxPackage EarConvert.ExplorerMenu` shows the registration (`InstallLocation` is the external location);
 `Get-AppPackageLog -ActivityID <id>` explains a failed deployment. To try a local build, copy
-`FileeExplorerMenu.dll` + `.msix` next to an installed Filee.exe and use the button, or run elevated:
-`Add-AppxPackage -Path FileeExplorerMenu.msix -ExternalLocation <folder with Filee.exe> -AllowUnsigned`. Explorer picks
+`EarConvertExplorerMenu.dll` + `.msix` next to an installed EarConvert.exe and use the button, or run elevated:
+`Add-AppxPackage -Path EarConvertExplorerMenu.msix -ExternalLocation <folder with EarConvert.exe> -AllowUnsigned`. Explorer picks
 the entry up for new menus; if not, restart Explorer. To remove it by hand:
-`Get-AppxPackage Filee.ExplorerMenu | Remove-AppxPackage`.
+`Get-AppxPackage EarConvert.ExplorerMenu | Remove-AppxPackage`.
 
 ## Windows installer
 
-`Filee-<version>-win-Setup.exe` is Filee's own installer, `src/Filee.Setup` (it replaced the Inno Setup script of
+`EarConvert-<version>-win-Setup.exe` is EarConvert's own installer, `src/EarConvert.Setup` (it replaced the Inno Setup script of
 1.x). It is an Avalonia program with the app's look and translations: it links `Styles/Soft.axaml` (which therefore
-styles only Avalonia's own controls; Filee's controls are in `Controls.axaml`), `SoftPalette` (accent, radii, font
+styles only Avalonia's own controls; EarConvert's controls are in `Controls.axaml`), `SoftPalette` (accent, radii, font
 order), `AppLanguages` and `Assets/i18n/*.json` (Setup's texts are the `installer.*` keys). To stay small it uses
 Windows' own UI fonts (Segoe UI, Nirmala UI and the UI language's CJK font first; titles bold, as those CJK fonts
 have no semibold) instead of the app's embedded Noto fonts.
@@ -774,16 +774,16 @@ have no semibold) instead of the app's embedded Noto fonts.
 - **Look**: one borderless 640×420 card (`SetupWindow`, its own window buttons, drag to move) whose states crossfade
   (`Views/StateViews.axaml`): Welcome (the logo assembling itself, `DonutLogo`; one Install button; an Options sheet
   sliding up with the language, folder, options and engines), Progress (the new version's "What's new" slides, a thin
-  `ShimmerBar`), Done (`CheckBurst`, "Launch Filee"), Failed ("Copy details") and the uninstaller's states.
+  `ShimmerBar`), Done (`CheckBurst`, "Launch EarConvert"), Failed ("Copy details") and the uninstaller's states.
   `SoftBackdrop` draws slowly drifting accent blobs behind it. The slides are the app's (`SlideShow`, `AnimatedImage`,
   `SlideDeck` and `Assets/WhatsNew`, linked): the newest deck up to the version being installed, advancing every 6 s.
   Every animation runs only while the window is visible and not minimized (`FrameLoop`) and is a still picture when
   Windows' "Show animations" is off (`SetupMotion`). `/SILENT` shows only the progress card, without slides. After an
-  update Setup starts Filee with `--background --whats-new`, so the slides show once in the app as well.
+  update Setup starts EarConvert with `--background --whats-new`, so the slides show once in the app as well.
 
 - **Build** (`build/build-installer.ps1`): Setup is published as one self-contained, trimmed file
-  (`-p:FileeSetupPublish=true`), so it runs on Windows 10 1809+ x64 without .NET. Skia and HarfBuzz are resources of
-  `Filee.Setup.dll` rather than files .NET unpacks at start: `NativeLibraries` writes them into a new folder of its
+  (`-p:EarConvertSetupPublish=true`), so it runs on Windows 10 1809+ x64 without .NET. Skia and HarfBuzz are resources of
+  `EarConvert.Setup.dll` rather than files .NET unpacks at start: `NativeLibraries` writes them into a new folder of its
   own before the window opens (elevated, one in `%SystemRoot%\Temp` only administrators can change) and loads them by
   full path; other libraries come from System32 only. Setup draws in software, so ANGLE isn't carried.
   `build/tools/make-setup.cs` appends
@@ -800,74 +800,74 @@ have no semibold) instead of the app's embedded Noto fonts.
   and still couldn't link SkiaSharp's native libraries in.
 - **Rights**: Setup starts unelevated (asInvoker) and, for an install for all users, starts itself again with
   administrator rights (one UAC prompt) and waits. The elevated copy writes what to start at the end into a file
-  (`/LAUNCHFILE`), and the unelevated one starts Filee from it as the signed-in user. Elevated without such a parent
-  (run as administrator, a package manager), it starts Filee with Explorer's token.
-- **Install** (`Installer`): checks the free space and the payload's hash first, closes Filee (`--quit`, then ends
+  (`/LAUNCHFILE`), and the unelevated one starts EarConvert from it as the signed-in user. Elevated without such a parent
+  (run as administrator, a package manager), it starts EarConvert with Explorer's token.
+- **Install** (`Installer`): checks the free space and the payload's hash first, closes EarConvert (`--quit`, then ends
   what still runs from the folder), unpacks into `<folder>\~setup-*\new` checking every file, checks that every
   program finds the Microsoft C++ runtime it imports (next to it or in System32; `RuntimeCheck`), then swaps the files
   in (`FileSwap`: replaced and obsolete files are renamed into a backup, which works for files in use) and writes the
-  uninstall entry, the shortcuts and PATH. Any failure until then puts everything back. Filee's own settings (Explorer
-  menu, start at sign-in, engines, a picked language) are handed to Filee on its command line, as before.
+  uninstall entry, the shortcuts and PATH. Any failure until then puts everything back. EarConvert's own settings (Explorer
+  menu, start at sign-in, engines, a picked language) are handed to EarConvert on its command line, as before.
 - **Updates from 1.x**: the uninstall key stays `{C8686E06-8327-40A2-B0F7-3DEDD61D9248}_is1` (Inno Setup's AppId), so
-  Apps & Features keeps one Filee. `PreviousInstall` reads the folder and choices of an Inno Setup installation; an
+  Apps & Features keeps one EarConvert. `PreviousInstall` reads the folder and choices of an Inno Setup installation; an
   update keeps the folder and what is registered now (desktop shortcut, PATH, the top-level menu package), removes
   `unins000.*` and every file 2.0 doesn't have, and rewrites the key without the `Inno Setup: …` values. The app
   counts as installed when `uninstall.exe` (or 1.x's `unins000.exe`) is next to it (`UpdateService.IsInstalled`).
 - **Uninstall**: `uninstall.exe` is Setup without its payload. Run from the install folder it copies itself to
   `%TEMP%` and waits for the copy, which removes what `uninstall.json` lists (other files in the folder stay), the
-  shortcuts, the PATH entry and the key. `Filee.exe --uninstall-cleanup` runs as the signed-in user (`RunAsSignedInUser`):
-  the startup entry, the classic verb and the engines are theirs, and the pipe of a Filee without administrator rights
+  shortcuts, the PATH entry and the key. `EarConvert.exe --uninstall-cleanup` runs as the signed-in user (`RunAsSignedInUser`):
+  the startup entry, the classic verb and the engines are theirs, and the pipe of a EarConvert without administrator rights
   refuses an elevated client (`CurrentUserOnly` compares the pipe's owner with the token's owner, which is
-  Administrators when elevated), so that Filee would never hear `--quit`. Files in use are moved out and deleted at the
-  next restart. Only programs `uninstall.json` lists are ended. A Filee that can't be ended, or a file that can't be
+  Administrators when elevated), so that EarConvert would never hear `--quit`. Files in use are moved out and deleted at the
+  next restart. Only programs `uninstall.json` lists are ended. A EarConvert that can't be ended, or a file that can't be
   moved or renamed, fails the uninstall and keeps the key, `uninstall.json` and `uninstall.exe`, so it can be run again;
-  `uninstall.json` itself is never scheduled or renamed. A program without a payload is the uninstaller only as `uninstall.exe`, as `Filee.Setup.exe` (a development build) or with `/UNINSTALL`
+  `uninstall.json` itself is never scheduled or renamed. A program without a payload is the uninstaller only as `uninstall.exe`, as `EarConvert.Setup.exe` (a development build) or with `/UNINSTALL`
   (`SetupStart`); any other name is a Setup.exe whose download didn't finish, and it says so instead (exit code 1).
-- **Command line**: Inno Setup's switches (`SetupOptions`, documented at the top of the file), because Filee 1.x
+- **Command line**: Inno Setup's switches (`SetupOptions`, documented at the top of the file), because EarConvert 1.x
   updates itself with `/SILENT /NORESTART` and winget passes `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART`. Exit codes as
   Inno Setup's: 0 done, 1 could not start, 2 cancelled before installing (also a declined UAC prompt), 4 failed.
-- **In-app updates** (`UpdateService`): an installed copy downloads `Filee-<v>-SHA256SUMS.txt`, its `.sig` and
-  `Filee-<v>-win[-arm64]-Setup.exe` from the GitHub release, checks the signature with the update key, the Setup's
+- **In-app updates** (`UpdateService`): an installed copy downloads `EarConvert-<v>-SHA256SUMS.txt`, its `.sig` and
+  `EarConvert-<v>-win[-arm64]-Setup.exe` from the GitHub release, checks the signature with the update key, the Setup's
   SHA-256 and its Authenticode publisher, and runs it with `/SILENT /NORESTART`. A file GitHub doesn't hand out (an
-  HTTP error, a timeout, a cut connection) is taken from the download mirror, `https://dl.filee.sh/<v>/<file name>`
+  HTTP error, a timeout, a cut connection) is taken from the download mirror, `https://dl.earconvert.sh/<v>/<file name>`
   (`UpdateService.MirrorRoot`, filled by `build/sign-release.ps1`); after one GitHub failure, the update's other files
   try the mirror first. The checks don't depend on the source. A file that arrived and was refused is not fetched
   again from the other source. Linux and macOS files aren't on the mirror.
-- **Testing**: `Filee.Setup.Tests` runs installs, updates (also over a simulated 1.x installation) and uninstalls
+- **Testing**: `EarConvert.Setup.Tests` runs installs, updates (also over a simulated 1.x installation) and uninstalls
   against `MemoryRegistry`, a fake `ISetupSystem` and scratch folders, and renders every page. `/SANDBOX=<folder>`
   runs the real Setup with a registry file and all folders inside `<folder>`; `build-installer.ps1 -CheckOnly` (CI)
   installs, updates and uninstalls that way.
 
 ## Linux installer and updates
 
-On Linux, Filee is distributed as a self-contained archive (`Filee-<version>-<rid>.tar.gz` for `linux-x64` and
-`linux-arm64`) containing the application, `filee-cli`, bundled conversion engines, application icon, `.desktop` launcher,
+On Linux, EarConvert is distributed as a self-contained archive (`EarConvert-<version>-<rid>.tar.gz` for `linux-x64` and
+`linux-arm64`) containing the application, `earconvert-cli`, bundled conversion engines, application icon, `.desktop` launcher,
 and standalone shell scripts (`install.sh`, `uninstall.sh`).
 
-- **Installation**: `install.sh` installs for the current user into `~/.local/share/filee/application` without root,
-  creating a launcher symlink at `~/.local/bin/filee` and desktop registration at
-  `~/.local/share/applications/com.filee.app.desktop`. A `.filee-package` marker containing `com.filee.app` identifies
+- **Installation**: `install.sh` installs for the current user into `~/.local/share/earconvert/application` without root,
+  creating a launcher symlink at `~/.local/bin/earconvert` and desktop registration at
+  `~/.local/share/applications/com.earconvert.app.desktop`. A `.earconvert-package` marker containing `com.earconvert.app` identifies
   the directory as an authentic managed installation. Running without `--upgrade` refuses to overwrite an existing
   installation.
 - **In-app updates** (`UpdateService`): Checks GitHub releases for matching `<rid>.tar.gz` and `<rid>-SHA256SUMS.txt`
   assets. The tarball is verified against SHA-256 before extraction; a build that carries the update key
-  (`FileeUpdatePublicKey`) first checks the checksum file's signature (`<rid>-SHA256SUMS.txt.sig`, `UpdateSignature`). Archive extraction validates that all entries stay
+  (`EarConvertUpdatePublicKey`) first checks the checksum file's signature (`<rid>-SHA256SUMS.txt.sig`, `UpdateSignature`). Archive extraction validates that all entries stay
   within the target directory, rejecting absolute paths, directory symlinks, and escaping links, and masks permissions to
   standard rwx bits (excluding setuid/setgid/sticky bits).
-- **Transactional upgrade**: `UpdateAsync` stages the payload in a private directory (`~/.local/share/filee/.update-*`),
+- **Transactional upgrade**: `UpdateAsync` stages the payload in a private directory (`~/.local/share/earconvert/.update-*`),
   spawns a detached `/bin/sh` helper, and requests application shutdown (`App.Quit`). Once the old process exits, the
   helper executes `install.sh --upgrade` (which safely moves the existing installation to a backup directory, validates the
-  new files, and rolls back on failure or signal interruption), and restarts Filee with `--background --whats-new`.
-  Output and rollback diagnostics are appended to Filee's daily log (`~/.config/Filee/logs/`). Downloaded conversion engines
-  (`~/.local/share/Filee/engines`) and user settings (`~/.config/Filee`) remain untouched.
-- **Uninstallation**: `uninstall.sh` removes the application directory, desktop launcher, and `~/.local/bin/filee` symlink
-  after verifying the `.filee-package` marker. User settings and converted files are kept.
+  new files, and rolls back on failure or signal interruption), and restarts EarConvert with `--background --whats-new`.
+  Output and rollback diagnostics are appended to EarConvert's daily log (`~/.config/EarConvert/logs/`). Downloaded conversion engines
+  (`~/.local/share/EarConvert/engines`) and user settings (`~/.config/EarConvert`) remain untouched.
+- **Uninstallation**: `uninstall.sh` removes the application directory, desktop launcher, and `~/.local/bin/earconvert` symlink
+  after verifying the `.earconvert-package` marker. User settings and converted files are kept.
 
-## Filee Connect
+## EarConvert Connect
 
-Filee Connect (`Filee.App.Services.Connect`) is an embedded local Wi-Fi server providing instant device-to-device file transfers and quick note exchanges between desktop and mobile devices. See [FILEE-CONNECT.md](FILEE-CONNECT.md) for full details.
+EarConvert Connect (`EarConvert.App.Services.Connect`) is an embedded local Wi-Fi server providing instant device-to-device file transfers and quick note exchanges between desktop and mobile devices. See [EARCONVERT-CONNECT.md](EARCONVERT-CONNECT.md) for full details.
 
 - **Embedded Server**: Powered by Microsoft ASP.NET Core Kestrel with HTTP REST endpoints and WebSockets for real-time bi-directional messaging and presence detection.
 - **Security & Scope**: Runs locally without cloud dependencies. Secured with cryptographically random pairing tokens, LAN-only binding, and strict relative-path normalization preventing directory traversal.
 - **Shared Folder Manager**: Enforces a 2 GB total quota in `UserDataStore.Directory / ConnectShared` (fully supporting Portable mode) with instant ZIP streaming on folder download. Files outside the safe allowlist are stored as `{id}.bin` to prevent Explorer NTLM leak attacks.
-- **Workflow**: A global trigger gesture (`Ctrl + Alt + Left Click` on Windows/Linux, `⌥ Option + ⇧ Shift + Left Click` on macOS, or custom configuration for new installs) opens the Donut with the Filee Connect slice. Selecting it presents a QR code modal (`FileeConnectQrWindow`), and scanning it from any phone browser automatically transitions to the desktop Filee Connect application window (`FileeConnectWindow`) and mobile light-mode web client.
+- **Workflow**: A global trigger gesture (`Ctrl + Alt + Left Click` on Windows/Linux, `⌥ Option + ⇧ Shift + Left Click` on macOS, or custom configuration for new installs) opens the Donut with the EarConvert Connect slice. Selecting it presents a QR code modal (`EarConvertConnectQrWindow`), and scanning it from any phone browser automatically transitions to the desktop EarConvert Connect application window (`EarConvertConnectWindow`) and mobile light-mode web client.

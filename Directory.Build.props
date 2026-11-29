@@ -20,21 +20,21 @@
             <Copyright>Copyright (c) 2025 大耳朵</Copyright>
 
             <!-- Single source of truth for the GitHub repository (used by the updater and the About page). -->
-            <FileeRepositoryUrl>https://github.com/4208178/earconvert</FileeRepositoryUrl>
-            <RepositoryUrl>$(FileeRepositoryUrl)</RepositoryUrl>
+            <EarConvertRepositoryUrl>https://github.com/4208178/earconvert</EarConvertRepositoryUrl>
+            <RepositoryUrl>$(EarConvertRepositoryUrl)</RepositoryUrl>
 
-            <!-- What an official build (-p:FileeRelease=true) checks before it installs an update (UpdateService).
-                 FileeUpdatePublicKey: the public half of Filee's update key (base64; build/new-update-key.ps1 makes the pair,
+            <!-- What an official build (-p:EarConvertRelease=true) checks before it installs an update (UpdateService).
+                 EarConvertUpdatePublicKey: the public half of EarConvert's update key (base64; build/new-update-key.ps1 makes the pair,
                  build/sign-checksums.ps1 signs every release's SHA256SUMS files with the private half). With a key, an
                  update without a valid signature is refused on every platform; empty, the same-release checksum is all.
-                 FileeExpectedPublisher and FileeExpectedIssuer: the Authenticode certificate every Windows installer must be
+                 EarConvertExpectedPublisher and EarConvertExpectedIssuer: the Authenticode certificate every Windows installer must be
                  signed with, its subject and the certificate authority that issued it. Before a renewed certificate comes
                  from another authority, ship a release that lists both issuers ("|" between them).
-                 FileeExpectedSignerKeys: optionally the SHA-256s of the certificate public keys allowed, "|" between them. -->
-            <FileeUpdatePublicKey>nYbLsKu7jemiCDQpdg0Fq4Z1NlSEpK05KSJo/cFUJms=</FileeUpdatePublicKey>
-            <FileeExpectedPublisher>CN=大耳朵</FileeExpectedPublisher>
-            <FileeExpectedIssuer>CN=大耳朵</FileeExpectedIssuer>
-            <FileeExpectedSignerKeys></FileeExpectedSignerKeys>
+                 EarConvertExpectedSignerKeys: optionally the SHA-256s of the certificate public keys allowed, "|" between them. -->
+            <EarConvertUpdatePublicKey>nYbLsKu7jemiCDQpdg0Fq4Z1NlSEpK05KSJo/cFUJms=</EarConvertUpdatePublicKey>
+            <EarConvertExpectedPublisher>CN=大耳朵</EarConvertExpectedPublisher>
+            <EarConvertExpectedIssuer>CN=大耳朵</EarConvertExpectedIssuer>
+            <EarConvertExpectedSignerKeys></EarConvertExpectedSignerKeys>
     </PropertyGroup>
 
   <!-- Libraries their makers sign: ReadyToRun recompiles an assembly and drops its Authenticode signature, so these

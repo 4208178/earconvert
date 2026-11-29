@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://filee.sh"><img src="../../docs/media/banner-en.jpg" alt="Filee 拖一下，放一下，轉好了。" width="100%"></a>
+  <a href="https://earconvert.sh"><img src="../../docs/media/banner-en.jpg" alt="EarConvert 拖一下，放一下，轉好了。" width="100%"></a>
 </p>
 
 <p align="center">
@@ -8,18 +8,18 @@
 </p>
 
 <p align="center">
-  <a href="https://filee.sh"><b>官網</b></a> ·
-  <a href="https://github.com/KnifeLemon/Filee/releases/latest"><b>下載</b></a> ·
-  <a href="https://www.linkedin.com/company/filee-sh/"><b>LinkedIn</b></a> ·
+  <a href="https://earconvert.sh"><b>官網</b></a> ·
+  <a href="https://github.com/KnifeLemon/EarConvert/releases/latest"><b>下載</b></a> ·
+  <a href="https://www.linkedin.com/company/earconvert-sh/"><b>LinkedIn</b></a> ·
   <a href="#安裝">安裝</a> ·
   <a href="#命令列">命令列</a> ·
   <a href="#開發">開發</a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/KnifeLemon/Filee/actions/workflows/ci.yml"><img src="https://github.com/KnifeLemon/Filee/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/KnifeLemon/Filee/releases/latest"><img src="https://img.shields.io/github/v/release/KnifeLemon/Filee?color=7F77DD&label=release" alt="最新版本"></a>
-  <a href="https://github.com/KnifeLemon/Filee/releases"><img src="https://img.shields.io/github/downloads/KnifeLemon/Filee/total?color=1D9E75" alt="下載次數"></a>
+  <a href="https://github.com/KnifeLemon/EarConvert/actions/workflows/ci.yml"><img src="https://github.com/KnifeLemon/EarConvert/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/KnifeLemon/EarConvert/releases/latest"><img src="https://img.shields.io/github/v/release/KnifeLemon/EarConvert?color=7F77DD&label=release" alt="最新版本"></a>
+  <a href="https://github.com/KnifeLemon/EarConvert/releases"><img src="https://img.shields.io/github/downloads/KnifeLemon/EarConvert/total?color=1D9E75" alt="下載次數"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-3C3489" alt="Windows 10 | 11">
   <img src="https://img.shields.io/badge/Linux-x64%20%7C%20ARM64-3C3489" alt="Linux x64 | ARM64">
   <img src="https://img.shields.io/badge/macOS-preview-534AB7" alt="macOS 預覽版">
@@ -27,9 +27,9 @@
 </p>
 
 <p align="center">
-  <a href="https://trendshift.io/repositories/276987"><img src="https://trendshift.io/api/badge/trendshift/repositories/276987/weekly?language=C%23&v=2" alt="Filee: #1 C# repository of the week on Trendshift" width="250" height="55"></a>
-  <a href="https://trendshift.io/repositories/276987"><img src="https://trendshift.io/api/badge/trendshift/repositories/276987/daily?language=C%23&v=2" alt="Filee: #1 C# repository of the day on Trendshift" width="250" height="55"></a>
-  <a href="https://hellogithub.com/repository/KnifeLemon/Filee" target="_blank"><img src="https://abroad.hellogithub.com/v1/widgets/recommend.svg?rid=0847caedd5bd4077a70b90f83afdf83c&claim_uid=jAlIvVMhn0kcEsU" alt="Featured｜HelloGitHub" width="250" height="54" /></a>
+  <a href="https://trendshift.io/repositories/276987"><img src="https://trendshift.io/api/badge/trendshift/repositories/276987/weekly?language=C%23&v=2" alt="EarConvert: #1 C# repository of the week on Trendshift" width="250" height="55"></a>
+  <a href="https://trendshift.io/repositories/276987"><img src="https://trendshift.io/api/badge/trendshift/repositories/276987/daily?language=C%23&v=2" alt="EarConvert: #1 C# repository of the day on Trendshift" width="250" height="55"></a>
+  <a href="https://hellogithub.com/repository/KnifeLemon/EarConvert" target="_blank"><img src="https://abroad.hellogithub.com/v1/widgets/recommend.svg?rid=0847caedd5bd4077a70b90f83afdf83c&claim_uid=jAlIvVMhn0kcEsU" alt="Featured｜HelloGitHub" width="250" height="54" /></a>
 </p>
 
 <p align="center">
@@ -68,7 +68,7 @@
     <td width="33%" valign="top">
       <b>只在你的電腦上</b><br>
       不上傳任何檔案。
-      Filee 離線工作，結果儲存在原始檔案旁邊。
+      EarConvert 離線工作，結果儲存在原始檔案旁邊。
     </td>
   </tr>
 </table>
@@ -76,50 +76,50 @@
 ## 實際效果
 
 <p align="center">
-  <a href="https://filee.sh"><img src="../../docs/media/demo-en.webp" alt="按住 Ctrl 拖曳 旅行.jpg，游標處彈出格式圓環，放到 PNG 上，進度環走完後產生 旅行.png" width="820"></a><br>
-  <sub>27 秒影片和互動式示範請前往 <a href="https://filee.sh">filee.sh</a></sub>
+  <a href="https://earconvert.sh"><img src="../../docs/media/demo-en.webp" alt="按住 Ctrl 拖曳 旅行.jpg，游標處彈出格式圓環，放到 PNG 上，進度環走完後產生 旅行.png" width="820"></a><br>
+  <sub>27 秒影片和互動式示範請前往 <a href="https://earconvert.sh">earconvert.sh</a></sub>
 </p>
 
 ## 安裝
 
-從 [Releases](https://github.com/KnifeLemon/Filee/releases/latest) 下載。
+從 [Releases](https://github.com/KnifeLemon/EarConvert/releases/latest) 下載。
 
 <a href="https://apps.microsoft.com/detail/XPDCN05L89WS0C?referrer=appbadge&cid=github&mode=full"><img src="https://get.microsoft.com/images/zh-tw%20dark.svg" alt="Microsoft Store" width="200"></a>
 
 或使用 WinGet：
 
 ```powershell
-winget install KnifeLemon.Filee
+winget install KnifeLemon.EarConvert
 ```
 
-- **Windows 10/11** 執行 `Filee-<version>-win-Setup.exe`，或解壓縮 `win-Portable.zip` 後執行 `Filee.exe`。
+- **Windows 10/11** 執行 `EarConvert-<version>-win-Setup.exe`，或解壓縮 `win-Portable.zip` 後執行 `EarConvert.exe`。
   - Windows on ARM 電腦（設定 → 系統 → 關於中顯示「ARM 型處理器」）請改用 `win-arm64-Setup.exe` 或 `win-arm64-Portable.zip`，它以原生方式執行，不經過 x64 模擬。
-  - 安裝程式是 Filee 自己的，使用與 Filee 相同的語言，電腦上無需另外安裝任何元件。
-  - 安裝時可以新增檔案總管選單、登入時啟動、`filee` 命令和可選引擎。
+  - 安裝程式是 EarConvert 自己的，使用與 EarConvert 相同的語言，電腦上無需另外安裝任何元件。
+  - 安裝時可以新增檔案總管選單、登入時啟動、`earconvert` 命令和可選引擎。
   - 靜默安裝沿用 Inno Setup 的參數（`/VERYSILENT /SUPPRESSMSGBOXES`）。
 - **macOS 13 及以上**（預覽）解壓縮 `osx-arm64` 或 `osx-x64` 壓縮檔並執行 `./install.sh`。
-  - 也可以打開 `.dmg`，把 Filee 拖到「應用程式」檔案夾（`filee` 指令只由 `install.sh` 加入）。
+  - 也可以打開 `.dmg`，把 EarConvert 拖到「應用程式」檔案夾（`earconvert` 指令只由 `install.sh` 加入）。
   - 目前尚未公證，首次啟動時請在系統設定 → 隱私權與安全性中按一下 **仍要打開**。
 - **Linux x64、ARM64**（Ubuntu 22.04 及以上）解壓縮後執行 `./install.sh`（無需 root，需要 Python 3）。
   - 拖曳手勢需要 X11，Wayland 下請使用拖放區域和檔案管理員的右鍵選單。
 
-有新版本時 Filee 會在選單中提示，更新時保留設定和引擎。
+有新版本時 EarConvert 會在選單中提示，更新時保留設定和引擎。
 更新後會用幾張投影片介紹新功能。
 
-**Windows：Filee 無法啟動（沒有視窗也沒有錯誤訊息）？**
+**Windows：EarConvert 無法啟動（沒有視窗也沒有錯誤訊息）？**
 這種情況發生在長期未更新的 Windows 10 上，且電腦的處理器支援「硬體強制堆疊保護」（CET）。
-Windows 會開啟這項保護，卻缺少 .NET 需要的一項功能，因此 Filee 和安裝程式會立即結束。
+Windows 會開啟這項保護，卻缺少 .NET 需要的一項功能，因此 EarConvert 和安裝程式會立即結束。
 
 - **建議**：安裝 Windows Update 中可用的更新（最新的累積更新）。
-- **無法更新時**：通常只對 Filee 關閉這項保護就能啟動。
+- **無法更新時**：通常只對 EarConvert 關閉這項保護就能啟動。
   以系統管理員身分開啟 PowerShell 並執行：
 
 ```powershell
-Set-ProcessMitigation -Name Filee.exe -Disable UserShadowStack
-Set-ProcessMitigation -Name filee-cli.exe -Disable UserShadowStack
+Set-ProcessMitigation -Name EarConvert.exe -Disable UserShadowStack
+Set-ProcessMitigation -Name earconvert-cli.exe -Disable UserShadowStack
 ```
 
-安裝程式也執行同樣的命令，換成它的檔名（例如 `Filee-<version>-win-Setup.exe`）；使用可攜版 ZIP 則只需上面兩行。
+安裝程式也執行同樣的命令，換成它的檔名（例如 `EarConvert-<version>-win-Setup.exe`）；使用可攜版 ZIP 則只需上面兩行。
 要復原，請到「Windows 安全性 → 應用程式與瀏覽器控制 → 惡意探索保護設定 → 程式設定」刪除這些項目。
 
 ## 功能
@@ -127,7 +127,7 @@ Set-ProcessMitigation -Name filee-cli.exe -Disable UserShadowStack
 - **游標旁的圓環**，按住按鍵拖曳檔案，放到格式上即可。
   只顯示適合這些檔案的格式。
 - **直接從瀏覽器拖**，Chrome、Edge、Firefox 或 Safari 裡的圖片、檔案連結和下載項目也能這樣拖放。
-  - Filee 會儲存到「下載」資料夾（也可以只保留轉換後的檔案）再轉換。
+  - EarConvert 會儲存到「下載」資料夾（也可以只保留轉換後的檔案）再轉換。
   - 連結下載時不使用瀏覽器的登入資訊。
 - **每種檔案類型一個工具列**，拖放排列。
   以下都能用預設設定：
@@ -142,7 +142,7 @@ Set-ProcessMitigation -Name filee-cli.exe -Disable UserShadowStack
   需要多步的轉換（HWP → HWPX → DOCX）會自動找到路線。
 - **監視資料夾**，放入的檔案自動轉換。
 - **最近的轉換**顯示在首頁上，每項都有縮圖，可以直接「開啟檔案」，也可以用「開啟方式」換個應用程式開啟。
-- **其他方式** 右鍵選單、鍵盤快速鍵、拖放區域和 [`filee` 命令](#命令列)。
+- **其他方式** 右鍵選單、鍵盤快速鍵、拖放區域和 [`earconvert` 命令](#命令列)。
 - 淺色和深色主題，可自選強調色和環形工具列不透明度，支援 English、Español、日本語、한국어、简体中文、繁體中文、Polski、हिन्दी、Русский、العربية（從右到左）、Português (Brasil)、Français、नेपाली、ไทย、Türkçe、Português (Portugal)、Deutsch、Italiano、Bahasa Indonesia、Tiếng Việt、বাংলা、فارسی、Монгол。
 
 ## 截圖
@@ -186,68 +186,68 @@ Set-ProcessMitigation -Name filee-cli.exe -Disable UserShadowStack
 
 ## 命令列
 
-`filee` 命令使用與應用程式相同的引擎和預設（安裝程式或 `install.sh` 會新增它）。
+`earconvert` 命令使用與應用程式相同的引擎和預設（安裝程式或 `install.sh` 會新增它）。
 
 ```
-filee convert photo.heic --to jpg
-filee convert *.png --to webp --quality 80 -o converted
-filee watch D:\Inbox --to pdf --move-originals
+earconvert convert photo.heic --to jpg
+earconvert convert *.png --to webp --quality 80 -o converted
+earconvert watch D:\Inbox --to pdf --move-originals
 ```
 
-全部命令和選項見 [filee.sh](https://filee.sh/) 或 `filee help`。
+全部命令和選項見 [earconvert.sh](https://earconvert.sh/) 或 `earconvert help`。
 
 ## 開發
 
 在 Windows、macOS 或 Linux 上使用 .NET 10 SDK 建置。
 
 ```bash
-git clone https://github.com/KnifeLemon/Filee.git
-cd Filee
+git clone https://github.com/KnifeLemon/EarConvert.git
+cd EarConvert
 pwsh build/fetch-engines.ps1 -Only rhwp,pandoc   # optional engines
-dotnet run --project src/Filee.App
+dotnet run --project src/EarConvert.App
 dotnet test
 ```
 
 [架構](../../docs/ARCHITECTURE.md) · [引擎](../../docs/ENGINES.md) · [新增轉換器](../../docs/ADDING-A-CONVERTER.md) · [新增語言](../../docs/ADDING-A-LANGUAGE.md) · [貢獻指南](../../CONTRIBUTING.md)
 
 歡迎提交 Pull Request。
-如果 Filee 幫你省了時間，給個 ⭐ 星號能讓更多人發現它。
+如果 EarConvert 幫你省了時間，給個 ⭐ 星號能讓更多人發現它。
 
 ## 程式碼簽章政策
 
-Filee 由 **Myeonggu Kim**（[KnifeLemon](https://github.com/KnifeLemon)）開發和發布。
+EarConvert 由 **Myeonggu Kim**（[KnifeLemon](https://github.com/KnifeLemon)）開發和發布。
 
 - Windows 版本使用頒發給 Myeonggu Kim 的 [Certum](https://www.certum.eu/) 開放原始碼程式碼簽章憑證簽署。
   - 2.0.0 及更早的版本沒有簽署。
 
 詳細政策和隱私權政策見[英文 README](../../README.md#code-signing-policy)。
-Filee 不會上傳檔案，也不會傳送任何使用資料。
+EarConvert 不會上傳檔案，也不會傳送任何使用資料。
 
 ## 贊助
 
-Filee 免費，並將一直免費。
-想支援開發的話，選一種方便的方式即可（[Fairy](https://fairy.hada.io/@filee) 支援韓國信用卡與行動支付）。
+EarConvert 免費，並將一直免費。
+想支援開發的話，選一種方便的方式即可（[Fairy](https://fairy.hada.io/@earconvert) 支援韓國信用卡與行動支付）。
 謝謝！
 
 **你的名字或標誌可以出現在這裡。**
-按月贊助者的名字會列在這裡，標誌檔位的標誌會顯示在這裡和 Filee 的「關於」頁面。
+按月贊助者的名字會列在這裡，標誌檔位的標誌會顯示在這裡和 EarConvert 的「關於」頁面。
 一次性贊助的朋友也可以要求列出名字。
 
-<!-- sponsors: src/Filee.App/Assets/Sponsors/sponsors.json -->
+<!-- sponsors: src/EarConvert.App/Assets/Sponsors/sponsors.json -->
 
 <p align="center">
   <a href="https://github.com/sponsors/KnifeLemon"><img src="https://img.shields.io/badge/GitHub%20Sponsors-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="GitHub Sponsors"></a>
   <a href="https://patreon.com/KnifeLemon"><img src="https://img.shields.io/badge/Patreon-000000?style=for-the-badge&logo=patreon&logoColor=white" alt="Patreon"></a>
   <a href="https://ko-fi.com/knifelemon"><img src="https://img.shields.io/badge/Ko--fi-FF6433?style=for-the-badge&logo=kofi&logoColor=white" alt="Ko-fi"></a>
   <a href="https://paypal.me/knifelemon"><img src="https://img.shields.io/badge/PayPal-002991?style=for-the-badge&logo=paypal&logoColor=white" alt="PayPal"></a>
-  <a href="https://fairy.hada.io/@filee"><img src="https://img.shields.io/badge/Fairy-2E9E6B?style=for-the-badge" alt="Fairy"></a>
+  <a href="https://fairy.hada.io/@earconvert"><img src="https://img.shields.io/badge/Fairy-2E9E6B?style=for-the-badge" alt="Fairy"></a>
 </p>
 
 ## 授權條款
 
-MIT，© 2026 Myeonggu Kim (KnifeLemon) 和 Filee 貢獻者。
+MIT，© 2026 Myeonggu Kim (KnifeLemon) 和 EarConvert 貢獻者。
 隨附的第三方元件遵循各自的授權條款，詳見 [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)。
 
 <p align="center">
-  <a href="https://star-history.com/#KnifeLemon/Filee&Date"><img src="https://api.star-history.com/svg?repos=KnifeLemon/Filee&type=Date" alt="Star history" width="600"></a>
+  <a href="https://star-history.com/#KnifeLemon/EarConvert&Date"><img src="https://api.star-history.com/svg?repos=KnifeLemon/EarConvert&type=Date" alt="Star history" width="600"></a>
 </p>

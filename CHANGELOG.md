@@ -1,16 +1,16 @@
 # Changelog
 
-What changed in each version of Filee, for the people using it. The release workflow puts the section of the
+What changed in each version of EarConvert, for the people using it. The release workflow puts the section of the
 version it publishes under "What's Changed" in the GitHub release notes, above the list of pull requests.
 
-Add a `## <version>` section before tagging a release. Write what someone using Filee notices: what's new, where to
+Add a `## <version>` section before tagging a release. Write what someone using EarConvert notices: what's new, where to
 find it, what it does and doesn't do.
 
 Start the section with an `<!-- update -->` block (hidden on GitHub). The app's update notice shows its level and its
-one-line summaries in the user's language (any language Filee ships: `ko`, `en`, `zh`, `pl`, `pt-BR`, …; a line per
+one-line summaries in the user's language (any language EarConvert ships: `ko`, `en`, `zh`, `pl`, `pt-BR`, …; a line per
 change, a language may repeat; a language without lines shows the English ones):
 
-- `required`: wrong or lost results, security, Filee not starting. The card shows every time Filee starts.
+- `required`: wrong or lost results, security, EarConvert not starting. The card shows every time EarConvert starts.
 - `recommended`: bug fixes. The card shows once per version.
 - `optional`: new features only. No card, the sidebar button only.
 
@@ -20,8 +20,8 @@ Rename this heading to the version number when you release it.
 
 <!-- update
 level: recommended
-ko: GitHub에서 업데이트 파일을 받지 못하면 Filee 다운로드 서버(dl.filee.sh)에서 받아요
-en: Updates come from Filee's download server (dl.filee.sh) when GitHub doesn't answer
+ko: GitHub에서 업데이트 파일을 받지 못하면 EarConvert 다운로드 서버(dl.earconvert.sh)에서 받아요
+en: Updates come from EarConvert's download server (dl.earconvert.sh) when GitHub doesn't answer
 ko: Zstandard 압축 파일(.tar.zst, .tzst, .zst)을 풀거나 다른 압축 형식으로 바꿀 수 있어요
 en: Zstandard archives (.tar.zst, .tzst, .zst) unpack and convert to other archive formats
 ko: 모양 정보가 없는 주석(형광펜, 메모 등)이 있는 PDF도 PDF/A 검사를 통과해요
@@ -78,16 +78,16 @@ en: NEXUS, FASTA and PHYLIP sequence alignments convert between each other
 
 - **Zstandard archives open: `.tar.zst` / `.tzst` and `.zst`** (#1646). Extract unpacks a `.tar.zst` straight into
   its files (no `.tar` left to open again), and it converts to ZIP, 7Z, TAR and the other archive formats like a
-  `.tar.xz`. A single `.zst` unpacks to the file inside, or becomes a `.gz`, `.bz2` or `.xz`. Filee reads Zstandard
+  `.tar.xz`. A single `.zst` unpacks to the file inside, or becomes a `.gz`, `.bz2` or `.xz`. EarConvert reads Zstandard
   but doesn't write it. The formats are in the Developer field, which is on by default.
 
 - **Updating from Settings → About works when GitHub's downloads don't answer** (#1593). The in-app update on Windows
-  gave up when GitHub's download link didn't answer within 20 seconds, which some networks hit every time. Filee now
-  takes the same file from its own download server (`dl.filee.sh`) instead, and the rest of that update goes there
+  gave up when GitHub's download link didn't answer within 20 seconds, which some networks hit every time. EarConvert now
+  takes the same file from its own download server (`dl.earconvert.sh`) instead, and the rest of that update goes there
   first. Every file is still checked as before: the signed checksum list, the installer's checksum and its publisher,
   so the server can only hand out the real installer. The log says where each file came from.
   It helps from the update after this version on: on such a network, this version itself still comes from
-  [filee.sh](https://filee.sh/).
+  [earconvert.sh](https://earconvert.sh/).
 
 - **Word → PDF keeps more paragraph lines** (#1700). In a DOCX, a bottom border on a paragraph in the page header
   (the rule under a résumé's contact details) was missing from the PDF, and so was the line Word draws between
@@ -96,7 +96,7 @@ en: NEXUS, FASTA and PHYLIP sequence alignments convert between each other
 
 - **Searchable PDFs of pages scanned at an angle convert to text** (#1538). A PDF made with Searchable PDF from a page
   scanned or photographed a few degrees askew failed to convert to TXT with "The PDF contains no text", although other
-  PDF readers select its text: Tesseract writes each line along its slanted baseline, and Filee only read level text.
+  PDF readers select its text: Tesseract writes each line along its slanted baseline, and EarConvert only read level text.
   The recognized text now comes out line by line, also in Markdown without pictures and in a DOCX or HWPX made with
   "Recognize text". PDFs with visible text read as before.
 - **rustyfiles** counts as a file manager for gestures (#1714): with the default *File managers and desktop* scope, a
@@ -118,7 +118,7 @@ en: NEXUS, FASTA and PHYLIP sequence alignments convert between each other
   which is what [reveal.js](https://revealjs.com/markdown/) reads. Before, the text of all slides ran together with
   titles as plain paragraphs. Charts, SmartArt and equations aren't converted.
 
-- **Icons (ICO) are much smaller** (#1783). Filee stored every size of an `.ico` as an uncompressed bitmap, so a 10 KB
+- **Icons (ICO) are much smaller** (#1783). EarConvert stored every size of an `.ico` as an uncompressed bitmap, so a 10 KB
   PNG became a 362 KB icon. The 256 px size is now stored as PNG, as Windows does it since Vista; the smaller sizes
   stay bitmaps, which every program that reads icons opens. The same icon is now about a third of that size, most of
   it the 128 px size. Cursors (CUR) are written as before.
@@ -151,7 +151,7 @@ en: NEXUS, FASTA and PHYLIP sequence alignments convert between each other
 
 - **Janome embroidery designs (`.jef`) turn into PNG, JPG, PDF and SVG** (#1716), like Tajima `.dst` designs already
   do: the stitches drawn as lines at the design's real size, each thread in its colour from Janome's thread chart.
-  Filee reads JEF but doesn't write it, and it doesn't make Wilcom `.emb` files. JEF is in the Design field.
+  EarConvert reads JEF but doesn't write it, and it doesn't make Wilcom `.emb` files. JEF is in the Design field.
 
 - **Turn phone videos upright** (#1586). A video preset can now turn vertical phone videos upright without lowering
   their quality (*Turn phone videos upright* in the video card, off by default). Videos saved with a rotation note are
@@ -214,7 +214,7 @@ en: NEXUS, FASTA and PHYLIP sequence alignments convert between each other
 - **Crop video offers 4:5 and 5:4** (#1602), next to 4:3 and 3:4 in *Crop the frame* of a Crop video preset. 4:5 is
   the portrait post size of Instagram and Facebook.
 
-- **Whisper transcribes with the largest model it finds** (#1568, Windows). Filee used the `ggml-base.bin` it
+- **Whisper transcribes with the largest model it finds** (#1568, Windows). EarConvert used the `ggml-base.bin` it
   downloads even when a larger model, such as `ggml-small.bin` or `ggml-medium.bin`, was next to it. Now the largest
   model file in Whisper's folders is used, multilingual models before English-only (`.en`) ones.
 
@@ -236,7 +236,7 @@ en: NEXUS, FASTA and PHYLIP sequence alignments convert between each other
   job card says so when the file had any.
 
 - **ISO volume labels** (by @Feraris20, #1492). An ISO image's volume label (the disc name a file manager shows) now
-  comes from the folder or archive it's made from, fitted to the file system's limit, with `FILEE` when nothing
+  comes from the folder or archive it's made from, fitted to the file system's limit, with `EARCONVERT` when nothing
   usable is left. The ISO preset has a **Volume label** field for a name of your own, and the command line
   `--iso-label`. A label that doesn't fit Joliet or UDF shows an error instead of being changed. Joliet labels with
   non-English letters are written correctly too.
@@ -260,19 +260,19 @@ en: NEXUS, FASTA and PHYLIP sequence alignments convert between each other
   the chip inputs under Material You. On the Toolbar page, the focus ring after Edit Donut Size or Done shows only
   when you use the keyboard.
 
-- **About page** (by @adnan-bhaldar): *Help Filee grow* has four tiles, Star, Report, Suggest and Sponsor. Report and
+- **About page** (by @adnan-bhaldar): *Help EarConvert grow* has four tiles, Star, Report, Suggest and Sponsor. Report and
   Suggest open the bug report and the feature request form straight away.
 
 - **Edit Donut Size shows the donut the first time** (by @lightscape-jm, #1630). The donut on screen was placed for
   the wrong size the first time it opened, and on macOS its window stayed empty.
 
-- **FFmpeg 9.1 on Windows** (by @adnan-bhaldar): the FFmpeg engine Filee downloads on Windows is now version 9.1.
+- **FFmpeg 9.1 on Windows** (by @adnan-bhaldar): the FFmpeg engine EarConvert downloads on Windows is now version 9.1.
   Linux stays on 9.0.2 until its 9.1 builds are out.
 
 - **Linux:** [Flea](https://github.com/thisisgm/flea) counts as a file manager for gestures, and *Add "Convert with
-  Filee" to the file manager* puts a Filee script in Flea's scripts (by @manish0467). On GNOME, a copy installed with
-  `install.sh` shows Filee's icon in the taskbar and dock instead of a gear (by @lBRAHIM8323). INSTALL.txt tells
-  packagers to delete `filee.portable` from an installed copy, and the error Filee shows when its portable data
+  EarConvert" to the file manager* puts a EarConvert script in Flea's scripts (by @manish0467). On GNOME, a copy installed with
+  `install.sh` shows EarConvert's icon in the taskbar and dock instead of a gear (by @lBRAHIM8323). INSTALL.txt tells
+  packagers to delete `earconvert.portable` from an installed copy, and the error EarConvert shows when its portable data
   folder can't be written is readable in every language and says on the terminal which folder and why (#1590).
 
 - **macOS:** the menu bar icon has no tooltip, which on macOS 27.2 could stay on screen far from the icon (#1193).
@@ -316,7 +316,7 @@ ko: 새 형식: VTF, Gerber, JSON Canvas, G-code, Wisenet .nov, KuGou .krc, .nup
 ko: 새 언어: 몽골어
 ko: 변환한 뒤 원본을 휴지통으로 옮기는 옵션, 압축 정도를 매번 고르기, PDF/A 프리셋, PDF·동영상을 여러 개로 나누기
 ko: 소리 파일 자르기와 아이폰 벨소리(M4R), 동영상 합치기에 음악 넣기, 이미지 도넛에 PDF 합치기
-ko: 폴더를 다시 ZIP으로 묶고, 포터블 모드, 다운로드 프록시, Filee Connect(휴대폰과 주고받기)가 생겼어요
+ko: 폴더를 다시 ZIP으로 묶고, 포터블 모드, 다운로드 프록시, EarConvert Connect(휴대폰과 주고받기)가 생겼어요
 ko: HWPX 줄바꿈, PPTX 제목 위치, Word 표 스타일, PDF/A 링크 등 여러 문제를 고쳤어요
 en: Security fixes: the installer no longer lets other programs abuse its admin rights, and crafted documents and archives can no longer exhaust memory or disk
 en: Preset gallery: browse and install presets other people shared, or share your own (Settings → Presets)
@@ -325,7 +325,7 @@ en: New formats: VTF, Gerber, JSON Canvas, G-code, Wisenet .nov, KuGou .krc, .nu
 en: New language: Mongolian
 en: Move the original to the Trash after converting, choose the compression each time, a PDF/A preset, and splitting PDFs and videos into parts
 en: Cut sounds and make iPhone ringtones (M4R), music under Merge videos, and Merge PDF on the images donut
-en: Folders zip again, plus portable mode, a proxy for Filee's downloads and Filee Connect for your phone
+en: Folders zip again, plus portable mode, a proxy for EarConvert's downloads and EarConvert Connect for your phone
 en: Fixes for HWPX line breaks, PPTX titles, Word table styles, PDF/A links and more
 zh: 安全修复：安装程序不再能被其他程序利用其管理员权限，构造的文档和压缩包也无法再耗尽内存或磁盘
 zh: 预设库：浏览并安装别人分享的预设，也可以分享自己的预设（设置 → 预设）
@@ -334,33 +334,33 @@ zh: 新格式：VTF、Gerber、JSON Canvas、G-code、Wisenet .nov、酷狗 .krc
 zh: 新语言：蒙古语
 zh: 转换后把原文件移到回收站、每次选择压缩程度、PDF/A 预设，以及把 PDF 和视频拆分成多个部分
 zh: 剪辑音频并制作 iPhone 铃声（M4R），合并视频时加入音乐，图片圆环上也有合并 PDF
-zh: 文件夹可以重新压缩为 ZIP，并新增便携模式、下载代理和 Filee Connect（与手机互传）
+zh: 文件夹可以重新压缩为 ZIP，并新增便携模式、下载代理和 EarConvert Connect（与手机互传）
 zh: 修复了 HWPX 换行、PPTX 标题位置、Word 表格样式、PDF/A 链接等问题
 -->
 
 ### Security
 
-Fixes for three advisories: [GHSA-x2fp-2ch7-5fvx](https://github.com/KnifeLemon/Filee/security/advisories/GHSA-x2fp-2ch7-5fvx) and [GHSA-vq2m-qq38-mxx3](https://github.com/KnifeLemon/Filee/security/advisories/GHSA-vq2m-qq38-mxx3) (reported by @1ceS1amese, thank you), and [GHSA-vcp3-99h4-v3wx](https://github.com/KnifeLemon/Filee/security/advisories/GHSA-vcp3-99h4-v3wx) (found in our own review). Please update.
+Fixes for three advisories: [GHSA-x2fp-2ch7-5fvx](https://github.com/KnifeLemon/EarConvert/security/advisories/GHSA-x2fp-2ch7-5fvx) and [GHSA-vq2m-qq38-mxx3](https://github.com/KnifeLemon/EarConvert/security/advisories/GHSA-vq2m-qq38-mxx3) (reported by @1ceS1amese, thank you), and [GHSA-vcp3-99h4-v3wx](https://github.com/KnifeLemon/EarConvert/security/advisories/GHSA-vcp3-99h4-v3wx) (found in our own review). Please update.
 
 - **Setup and uninstall with admin rights:** when Setup or the uninstaller removes folders in your user profile, it no longer follows links or junctions placed there, so it can't be made to delete files elsewhere. The uninstaller now asks for admin rights before copying itself, and runs that copy only from a folder ordinary programs can't write to. The graphics libraries Setup loads are unpacked to a fresh folder each run and loaded by their full path.
-- **Files built to use up memory, disk or time:** spreadsheets, HWPX documents, MOBI e-books, deeply nested archives, re-zipped office files and PDF page contents that expand to far too much are now refused with a clear message instead of slowing Filee down or ending it. Pictures are read only by the image formats Filee needs.
+- **Files built to use up memory, disk or time:** spreadsheets, HWPX documents, MOBI e-books, deeply nested archives, re-zipped office files and PDF page contents that expand to far too much are now refused with a clear message instead of slowing EarConvert down or ending it. Pictures are read only by the image formats EarConvert needs.
 
 ### Preset gallery
 
-- **Presets other people made, ready to install** (#1530): **Settings → Presets → Preset gallery** shows presets shared on [filee.sh/presets](https://filee.sh/presets), each with pictures of what it does. Sort them by Hot, Best (today, this week, … all time) or New, and filter by kind, format and tag. Presets written in your language come first, and *Only in my language* hides the rest.
-- **Installing only adds.** A preset from the gallery comes in as a new preset next to yours and never replaces one. A shared donut opens only for files none of your donuts takes. Filee contacts filee.sh only while the gallery window is open.
+- **Presets other people made, ready to install** (#1530): **Settings → Presets → Preset gallery** shows presets shared on [earconvert.sh/presets](https://earconvert.sh/presets), each with pictures of what it does. Sort them by Hot, Best (today, this week, … all time) or New, and filter by kind, format and tag. Presets written in your language come first, and *Only in my language* hides the rest.
+- **Installing only adds.** A preset from the gallery comes in as a new preset next to yours and never replaces one. A shared donut opens only for files none of your donuts takes. EarConvert contacts earconvert.sh only while the gallery window is open.
 - **Warnings before you install:** a preset that replaces your originals, moves them or sends them to the Trash, overwrites files, writes or removes metadata, copies into a folder or needs a particular translation model says so first. One that replaces, moves or trashes your originals waits until you tick that you understand.
 - **Share your own:** **Export for the gallery…** on the same page checks the presets you tick the way the gallery checks them and saves a `preset.json`. Send it with 1 to 4 pictures through the submission form it opens. Passwords, folders, your own pictures and sounds, and names or places written into metadata are never part of a shared preset. Everything in the gallery is CC0: free to use, change and share, and the gallery still shows who shared it.
 
 ### Windows on ARM
 
-- **Native ARM64 downloads** (#236): the release page now has `Filee-2.5.0-win-arm64-Setup.exe` and `Filee-2.5.0-win-arm64-Portable.zip` next to the x64 files. They run natively on Snapdragon and other ARM PCs instead of under x64 emulation. An ARM64 install updates itself with the ARM64 Setup. An x64 install on an ARM PC stays x64: install the ARM64 Setup once to switch.
+- **Native ARM64 downloads** (#236): the release page now has `EarConvert-2.5.0-win-arm64-Setup.exe` and `EarConvert-2.5.0-win-arm64-Portable.zip` next to the x64 files. They run natively on Snapdragon and other ARM PCs instead of under x64 emulation. An ARM64 install updates itself with the ARM64 Setup. An x64 install on an ARM PC stays x64: install the ARM64 Setup once to switch.
 
 ### New tools and features
 
 - **Move the original to the Trash** (preset editor, output card; by @adnan-bhaldar, #1387): after a conversion to another format is complete, the original goes to the Recycle Bin / Trash, where you can restore it. It's off by default and never deletes for good. If the Trash refuses (a network drive, a file in use), the original stays and the result says so.
 - **Choose the compression each time** (by @Ugoyo, #1353): the four Compress tools can ask for the level when you drop files, with the size the files will roughly come to ("About 30.0 MB (70% smaller)"). It's on for them in new installs; elsewhere turn on *Ask every time* under the setting in the preset editor.
-- **PDF/A (archival)** (#1367): a new preset in the palette makes a PDF/A-2b of a PDF, or of anything Filee turns into PDF. The PDF/A box of a preset now works on every route, not only when LibreOffice writes the PDF. It needs Ghostscript; without it the result says the PDF isn't PDF/A. Links and markup that only lack the print flag are kept (by @SeoJCalive).
+- **PDF/A (archival)** (#1367): a new preset in the palette makes a PDF/A-2b of a PDF, or of anything EarConvert turns into PDF. The PDF/A box of a preset now works on every route, not only when LibreOffice writes the PDF. It needs Ghostscript; without it the result says the PDF isn't PDF/A. Links and markup that only lack the print flag are kept (by @SeoJCalive).
 - **Split PDFs and videos into parts** (#1259): *Choose pages* and the PDF card have *Several pages per file*, every N pages or N equal parts. A video can be saved as *Several parts*, every N seconds or minutes or N equal parts, by stream copy, so it takes seconds and nothing is re-encoded (a part ends at a key frame). The command line has `--split-every` and `--split-parts`.
 - **Merge PDF:** *Use one paper size for all merged pages* fits every page to A4, Letter, A3 or the first page's size, centred and still vector (by @SeoJCalive). *Add a bookmark per source file* puts each file's bookmarks under its name (by @SeoJCalive). **Merge PDF** is back on the images donut's front, next to PDF, for new installs and *Reset to default* (#1413).
 - **PDF to XLSX on the PDF donut** (#1187, #1343): new installs and *Reset to default* get **XLSX** next to DOCX. Existing libraries can drag the XLSX chip onto the PDF donut in *Settings → Donut toolbar*.
@@ -374,22 +374,22 @@ Fixes for three advisories: [GHSA-x2fp-2ch7-5fvx](https://github.com/KnifeLemon/
 - **Picture sizes** (#1270): *Never enlarge* makes width × height a maximum box, one side can be left empty with *Keep aspect ratio*, and *Keep the size, lower only the quality* fits a size limit without scaling the picture down.
 - **Folders zip again** (by @Feraris20, #1345): the folders donut offers ZIP and One ZIP next to ISO again, and the folder preset editor 7Z and the TAR formats. A folders donut you changed is left as it is.
 - **UDF 2.01 for ISO images** (by @Feraris20, #1443): a choice next to Joliet in the ISO preset and `--iso-filesystem udf201`, for long names and files over 4 GB.
-- **Portable mode** (by @Feraris20, #1196): the portable ZIP, and a copy made with Setup's `/PORTABLE=1`, keep settings, presets, history, engines and logs in a `data` folder next to Filee. On its first start it offers to copy your existing data and leaves the original alone.
-- **Proxy for Filee's downloads** (*Settings → General → Network*, #879): engine downloads, update checks, OCR languages and links dragged from a browser go through it, and other programs keep their own connection. `http`, `https`, `socks4` and `socks5` work, with a user name and password if needed.
-- **Engines without internet** (#447): every engine card Filee can download has *Offline*, with *Install from downloaded files…*, *Save the files for another computer…* and *Copy download links*, and the command line has `filee engines download` and `filee engines install --from`.
-- **Engines page** (by @lightscape-jm, #867, and @adnan-bhaldar): every working engine is **Ready**, with a line saying which copy Filee uses and where, and status pills and dots have colours.
+- **Portable mode** (by @Feraris20, #1196): the portable ZIP, and a copy made with Setup's `/PORTABLE=1`, keep settings, presets, history, engines and logs in a `data` folder next to EarConvert. On its first start it offers to copy your existing data and leaves the original alone.
+- **Proxy for EarConvert's downloads** (*Settings → General → Network*, #879): engine downloads, update checks, OCR languages and links dragged from a browser go through it, and other programs keep their own connection. `http`, `https`, `socks4` and `socks5` work, with a user name and password if needed.
+- **Engines without internet** (#447): every engine card EarConvert can download has *Offline*, with *Install from downloaded files…*, *Save the files for another computer…* and *Copy download links*, and the command line has `earconvert engines download` and `earconvert engines install --from`.
+- **Engines page** (by @lightscape-jm, #867, and @adnan-bhaldar): every working engine is **Ready**, with a line saying which copy EarConvert uses and where, and status pills and dots have colours.
 - **WeasyPrint** (Windows; by @Ugoyo, #1403): an optional engine in *Settings → Engines* that prints HTML, Markdown and e-mails to PDF as a browser does. It loads only pictures beside the document.
-- **Filee Connect** (by @rohitLovesKrishna): send text and files between Filee and a phone on the same Wi-Fi, through a QR code or a PIN, with nothing going through the internet. New installs open it with Ctrl + Alt + click where there is no file (Option + Shift + click on macOS); others add the gesture *Modifier + mouse click (Filee Connect)* in *Settings → Shortcuts*.
+- **EarConvert Connect** (by @rohitLovesKrishna): send text and files between EarConvert and a phone on the same Wi-Fi, through a QR code or a PIN, with nothing going through the internet. New installs open it with Ctrl + Alt + click where there is no file (Option + Shift + click on macOS); others add the gesture *Modifier + mouse click (EarConvert Connect)* in *Settings → Shortcuts*.
 - **Donut labels** (by @lightscape-jm, #870, #871, #872): names stay inside their slice and are shortened with "…" rather than run over. Slices can show icons (*Show*: Auto, Icon & text, Text only, Icon only), a group's ring grows with the donut, and its names follow the curve.
 - **Donut toolbar editor** (by @lightscape-jm, #873): *Edit Donut Size* shows the real donut on screen while you move the sliders, the sliders no longer stick, and groups open like folders.
 - **A gesture per face** (#195): each gesture in *Settings → Shortcuts* can open the donut on its front or its back (*Opens on*), for example Ctrl + drag for the front and Ctrl + Shift + drag for the back.
-- **Use the system font** (*Settings → Theme*, #1065): draw Filee in Segoe UI, San Francisco or your Linux desktop's font.
+- **Use the system font** (*Settings → Theme*, #1065): draw EarConvert in Segoe UI, San Francisco or your Linux desktop's font.
 - **Translate:** Ukrainian, Persian, Vietnamese and Bengali are target languages (#1344).
 - **Save button feedback** (*Settings → Presets*; by @Feraris20, #1505): a green tick after saving or a red cross when it fails, with the reason beside it.
 - **Notifications** (by @Feraris20): error messages can be selected, scrolled and copied with a Copy button. Notifications that don't fit wait their turn with an "N more" count.
 - **Extraction presets** (by @SeoJCalive, #1091): the donut centre and the Available presets tooltip say when a preset will only do an ordinary conversion for these files.
 - **New language:** Монгол (Mongolian, by @xGARIDx), in the app and in Setup.
-- **macOS:** the menu bar icon is one colour that follows the menu bar, like the system icons; *Show the menu bar icon in colour* brings the old one back (#724). The disk image window shows where to drag Filee (by @SeoJCalive).
+- **macOS:** the menu bar icon is one colour that follows the menu bar, like the system icons; *Show the menu bar icon in colour* brings the old one back (#724). The disk image window shows where to drag EarConvert (by @SeoJCalive).
 - **Linux:** a [Yazi](https://github.com/sxyazi/yazi) plugin in `installer/linux/yazi` converts from the terminal file manager (by @manish0467). INSTALL.txt lists the Arch Linux packages (by @manish0467).
 - **xplorer²** counts as a file manager for gestures (#1424).
 
@@ -399,7 +399,7 @@ Fixes for three advisories: [GHSA-x2fp-2ch7-5fvx](https://github.com/KnifeLemon/
 - **Gerber PCB layers** (by @Ugoyo): copper, mask, silkscreen and outline layers become SVG, vector PDF, pictures and DXF/DWG at their real size.
 - **JSON Canvas** (Obsidian `.canvas`; by @Ugoyo): boards become SVG, PDF and pictures in Obsidian's look, and Markdown of their text.
 - **G-code** (`.gcode`, `.gco`, `.ngc`; by @Ugoyo): the toolpath of a 3D print or CNC job from above or isometric, or the slicer's preview picture.
-- **GIMP `.xcf` and Paint.NET `.pdn`** (by @Ugoyo): read and written by Filee itself, merged as GIMP and Paint.NET show them, with layers kept between XCF, PDN and PSD.
+- **GIMP `.xcf` and Paint.NET `.pdn`** (by @Ugoyo): read and written by EarConvert itself, merged as GIMP and Paint.NET show them, with layers kept between XCF, PDN and PSD.
 - **Windows animated cursors (`.ani`)** (by @Ugoyo, #1365) become animated GIF, APNG or WebP, or their first frame.
 - **Security camera recordings** (by @Ugoyo): Wisenet WAVE / Nx Witness exports (`.nov`; password-protected ones are refused with a clear message) and Hikvision SD-card recordings with mu-law sound.
 - **KuGou lyrics (`.krc`)** (by @cre8ive-marketing, #1296) convert to LRC, SRT and the other subtitle formats.
@@ -435,17 +435,17 @@ Fixes for three advisories: [GHSA-x2fp-2ch7-5fvx](https://github.com/KnifeLemon/
 <!-- update
 level: recommended
 ko: LibreOffice 엔진을 받을 때 "404 (Not Found)"로 실패하던 문제를 고쳤어요
-ko: 엔진 다운로드 주소가 사라져도 Filee 미러에서 받아요
+ko: 엔진 다운로드 주소가 사라져도 EarConvert 미러에서 받아요
 en: Fixed the LibreOffice engine download failing with "404 (Not Found)"
-en: Engine downloads now come from Filee's mirror when their own link stops working
+en: Engine downloads now come from EarConvert's mirror when their own link stops working
 zh: 修复了下载 LibreOffice 引擎时出现 "404 (Not Found)" 的问题
-zh: 引擎的下载链接失效时，改从 Filee 的镜像下载
+zh: 引擎的下载链接失效时，改从 EarConvert 的镜像下载
 -->
 
 A fix for engine downloads, on top of 2.4.0.
 
-- **LibreOffice downloads again** (#1474). LibreOffice took version 26.2.6 out of its "stable" download folder when 26.2.7 came out, so installing LibreOffice in **Settings → Engines** failed with *"Response status code does not indicate success: 404 (Not Found)"* on Windows and macOS. Filee now downloads the same 26.2.6 build from LibreOffice's permanent archive.
-- **A backup for every engine download.** When an engine's own download link stops working, times out or serves a different file, Filee now takes the same file from its own mirror (`dl.filee.sh`). Every file is still checked against the checksum Filee was built with, so the mirror can only ever hand out that exact file.
+- **LibreOffice downloads again** (#1474). LibreOffice took version 26.2.6 out of its "stable" download folder when 26.2.7 came out, so installing LibreOffice in **Settings → Engines** failed with *"Response status code does not indicate success: 404 (Not Found)"* on Windows and macOS. EarConvert now downloads the same 26.2.6 build from LibreOffice's permanent archive.
+- **A backup for every engine download.** When an engine's own download link stops working, times out or serves a different file, EarConvert now takes the same file from its own mirror (`dl.earconvert.sh`). Every file is still checked against the checksum EarConvert was built with, so the mirror can only ever hand out that exact file.
 
 ## 2.4.0
 
@@ -488,13 +488,13 @@ zh: 新语言：孟加拉语、波斯语
 
 ### Security
 
-Fixes for two advisories, [GHSA-gw2f-hq9g-3jc2](https://github.com/KnifeLemon/Filee/security/advisories/GHSA-gw2f-hq9g-3jc2) (reported by @indhuchocky-bit) and [GHSA-hfq7-46jj-38qw](https://github.com/KnifeLemon/Filee/security/advisories/GHSA-hfq7-46jj-38qw) (reported by @jojofox0815 and @indhuchocky-bit). Thank you both. Please update.
+Fixes for two advisories, [GHSA-gw2f-hq9g-3jc2](https://github.com/KnifeLemon/EarConvert/security/advisories/GHSA-gw2f-hq9g-3jc2) (reported by @indhuchocky-bit) and [GHSA-hfq7-46jj-38qw](https://github.com/KnifeLemon/EarConvert/security/advisories/GHSA-hfq7-46jj-38qw) (reported by @jojofox0815 and @indhuchocky-bit). Thank you both. Please update.
 
-- **Updates:** from this version on, the updater checks a signature over the release's checksums with a key kept in Filee, and checks the publisher of the installer it downloaded.
+- **Updates:** from this version on, the updater checks a signature over the release's checksums with a key kept in EarConvert, and checks the publisher of the installer it downloaded.
 - **Pictures and links in documents:** HTML, Markdown and Pandoc documents only take pictures and style sheets from their own folder, and network shares are refused. LibreOffice gets a copy without outside links, and its macro and link settings are fixed for each conversion. If a document has macros, you get a notice that they weren't run.
 - **Links dropped from a browser:** downloads refuse this computer and the local network on every redirect. A new setting, *Allow links to this computer and the local network*, lifts this if you need it.
 - **Downloaded files:** Mark of the Web now stays on downloads, unpacked files and converted results, and on an archive packed from marked files ("One ZIP" and the other pack-into-one presets).
-- **Files built to do damage:** documents, e-books and archives that unpack to far too much, or are nested far too deep, are refused with a clear message instead of filling the disk or memory or ending Filee.
+- **Files built to do damage:** documents, e-books and archives that unpack to far too much, or are nested far too deep, are refused with a clear message instead of filling the disk or memory or ending EarConvert.
 - **Links on disk:** watch folders don't follow or convert symbolic links and junctions, and folder deletes and merges don't write through them.
 
 ### New tools and features
@@ -509,7 +509,7 @@ Fixes for two advisories, [GHSA-gw2f-hq9g-3jc2](https://github.com/KnifeLemon/Fi
 - **Show output format** (*Settings → Donut toolbar → Edit Donut Size*; by @lightscape-jm): turn it off to show only the slice names. It's on by default.
 - **New languages:** বাংলা (Bengali, by @fluentmoheshwar) and فارسی (Persian, by @nimazerobit).
 - **Engines page** (by @adnan-bhaldar): dragging an engine card is animated, with an outlined slot and a smaller copy that follows the pointer, and only the drag handle shows the move cursor. It follows *Reduce animations*.
-- **Settings → General** (by @adnan-bhaldar): the Settings folder card says what Filee keeps there, and each button of the Presets and toolbars card has an icon and a short description. *Clear history* and *Clear* on the Triggers page use the danger style.
+- **Settings → General** (by @adnan-bhaldar): the Settings folder card says what EarConvert keeps there, and each button of the Presets and toolbars card has an icon and a short description. *Clear history* and *Clear* on the Triggers page use the danger style.
 - **Add background** (pictures, palette; by @lightscape-jm): set pictures on a gradient, a colour or a picture of your own, with padding, rounded corners, a soft shadow and a canvas shape.
 - **File list on the Home page** (by @arielsrossi): files dropped on the Home page collect in a list with previews. Drag them or use the keyboard to set their order, then choose an action. A merge started from the list keeps its order.
 - **Split PDF asks for the pages:** drop a PDF and type a range like `1-3, 8, 12-`, then choose one PDF or one file per page. Other PDF presets can turn on "Ask every time" too, and the command line has `--pages`.
@@ -543,15 +543,15 @@ Fixes for two advisories, [GHSA-gw2f-hq9g-3jc2](https://github.com/KnifeLemon/Fi
 - **Cut a clip** (by @SeoJCalive): a clip with music plays its preview again.
 - **Accent colours:** text on an accent fill now takes the colour with the better contrast, in every control and state. The default lavender and most accents now have dark text on buttons and checks.
 - **Donut toolbar** (by @lightscape-jm): changing profile or resetting while holding a slice can no longer remove or move the wrong preset.
-- **Selecting many files in Explorer:** the launches of one selection make one donut, and none of them are lost, also on macOS and Linux. On macOS and Linux one error can no longer lose the launches waiting in line or stop Filee from taking new ones (by @lightscape-jm).
+- **Selecting many files in Explorer:** the launches of one selection make one donut, and none of them are lost, also on macOS and Linux. On macOS and Linux one error can no longer lose the launches waiting in line or stop EarConvert from taking new ones (by @lightscape-jm).
 - **Donut toolbar editor** (by @lightscape-jm): a drag whose release got lost ends instead of staying on screen and acting on the next press.
 - **Points to CSV** (by @mertkayacs): an attribute named like a geometry column (`wkt`, `shape`, …) no longer takes over the points' position when the CSV is read back.
 - **Logs** are kept for 14 days instead of 7, so a log is still there when you report a problem a week later.
 - **Theme** (by @adnan-bhaldar): the number box's up and down buttons have a rounded hover, and the toggle switch track stays round at any Softness.
-- **Windows on ARM64:** Filee draws with the graphics card by default, so it scrolls smoothly. Set `FILEE_RENDERING=auto` to go back to the old choice.
+- **Windows on ARM64:** EarConvert draws with the graphics card by default, so it scrolls smoothly. Set `EARCONVERT_RENDERING=auto` to go back to the old choice.
 - **Watch folders:** a file is converted once its data has arrived, and a file that failed gets one more try.
-- **Uninstaller:** it reaches the signed-in user's Filee and never reports success with Filee left behind.
-- **Fonts:** Han text is drawn in the font of the interface language, and Filee uses less memory while it waits in the tray, because fonts now load when needed.
+- **Uninstaller:** it reaches the signed-in user's EarConvert and never reports success with EarConvert left behind.
+- **Fonts:** Han text is drawn in the font of the interface language, and EarConvert uses less memory while it waits in the tray, because fonts now load when needed.
 - **macOS:** a move after the release no longer starts a second drag. The *Ask every time* save dialog opens on the full-screen Space you're in instead of switching to the desktop, and Option+drag no longer ends Show Desktop (by @AzrielTheHellrazor).
 - **Linux:** Fedora 45 and GNOME 51 are supported (by @yanscholze). Hyprland window rules for the donut come with the package, and INSTALL.txt shows how to turn them on (by @manish0467).
 
@@ -624,7 +624,7 @@ zh: 修复了 Ubuntu 22.04 上 OCR → PDF 失败、DOCX → PDF 卡住、动图
 
 ### Command line
 
-- `filee engines` lists, installs and removes the optional engines; `formats` and `presets` take `--json`.
+- `earconvert engines` lists, installs and removes the optional engines; `formats` and `presets` take `--json`.
 
 ### Fixes
 
@@ -633,7 +633,7 @@ zh: 修复了 Ubuntu 22.04 上 OCR → PDF 失败、DOCX → PDF 卡住、动图
 - Removing an engine in use no longer leaves it half deleted; interrupted downloads leave no partial files.
 - PDF → Word keeps ruled tables whose text runs past a cell, table-of-contents leaders and line spacing.
 - macOS: the donut opens and flips while another app holds Secure Input; the donut window class is restored.
-- Windows on ARM: `FILEE_RENDERING=gpu`, `vulkan` or `wgl` to try the GPU on Snapdragon PCs.
+- Windows on ARM: `EARCONVERT_RENDERING=gpu`, `vulkan` or `wgl` to try the GPU on Snapdragon PCs.
 - The installer shows the new rounded logo, and its "What's new" pictures as still images.
 
 ## 2.2.0
@@ -659,7 +659,7 @@ en: Resize to an exact width and height, or enlarge pictures to a minimum short 
 en: A size limit in MB, and ready-made presets for email, Discord, WhatsApp and Instagram
 en: Undo a conversion on Home, choose where to save each time, and the window remembers its size and place
 en: Split archives (.001), .dav and .m4s videos, .fon fonts, Garmin FIT, .ini and .sql files: 268 formats in all
-en: DWG and DXF in black and white or grayscale, and Filee in German
+en: DWG and DXF in black and white or grayscale, and EarConvert in German
 en: Fixed long calibre conversions stopping after 10 minutes, a stuttering mouse while converting, and spaces in Chinese OCR text
 en: Fixed engines not installing when AppData is on another drive, the donut missing over full-screen apps on macOS, and more
 zh: 编辑图片：每次在窗口中选择尺寸、格式和旋转方向
@@ -692,7 +692,7 @@ es: Cambia el tamaño a un ancho y un alto exactos, o amplía las imágenes hast
 es: Un límite de tamaño en MB y ajustes listos para correo, Discord, WhatsApp e Instagram
 es: Deshaz una conversión desde Inicio, elige dónde guardar cada vez, y la ventana recuerda su tamaño y posición
 es: Archivos divididos (.001), vídeos .dav y .m4s, fuentes .fon, Garmin FIT, archivos .ini y .sql: 268 formatos en total
-es: DWG y DXF en blanco y negro o escala de grises, y Filee en alemán
+es: DWG y DXF en blanco y negro o escala de grises, y EarConvert en alemán
 es: Corregidas las conversiones largas de calibre que se cortaban a los 10 minutos, los tirones del ratón al convertir y los espacios en el texto chino del OCR
 es: Corregidos los motores que no se instalaban con AppData en otra unidad, el menú circular que no salía sobre apps a pantalla completa en macOS, y más
 hi: इमेज संपादित करें: हर बार एक विंडो में आकार, फ़ॉर्मैट और घुमाव चुनें
@@ -747,7 +747,7 @@ pt-BR: Redimensione para largura e altura exatas, ou amplie imagens até um lado
 pt-BR: Um limite de tamanho em MB e predefinições prontas para e-mail, Discord, WhatsApp e Instagram
 pt-BR: Desfaça uma conversão no Início, escolha onde salvar toda vez, e a janela lembra o tamanho e a posição
 pt-BR: Arquivos divididos (.001), vídeos .dav e .m4s, fontes .fon, Garmin FIT, arquivos .ini e .sql: 268 formatos no total
-pt-BR: DWG e DXF em preto e branco ou tons de cinza, e o Filee em alemão
+pt-BR: DWG e DXF em preto e branco ou tons de cinza, e o EarConvert em alemão
 pt-BR: Corrigidos conversões longas do calibre interrompidas após 10 minutos, o mouse travando durante a conversão e espaços no texto chinês do OCR
 pt-BR: Corrigidos motores que não instalavam com o AppData em outra unidade, o menu circular sumido sobre apps em tela cheia no macOS, e mais
 de: Bilder bearbeiten: Größe, Format und Drehung jedes Mal in einem Fenster wählen
@@ -758,7 +758,7 @@ de: Auf genaue Breite und Höhe skalieren oder Bilder bis zu einer Mindestlänge
 de: Ein Größenlimit in MB und fertige Vorlagen für E-Mail, Discord, WhatsApp und Instagram
 de: Konvertierungen auf der Startseite rückgängig machen, den Speicherort jedes Mal wählen, und das Fenster merkt sich Größe und Position
 de: Geteilte Archive (.001), .dav- und .m4s-Videos, .fon-Schriften, Garmin FIT, .ini- und .sql-Dateien: insgesamt 268 Formate
-de: DWG und DXF in Schwarzweiß oder Graustufen, und Filee spricht jetzt Deutsch
+de: DWG und DXF in Schwarzweiß oder Graustufen, und EarConvert spricht jetzt Deutsch
 de: Behoben: lange calibre-Konvertierungen brachen nach 10 Minuten ab, die Maus ruckelte beim Konvertieren, Leerzeichen in chinesischem OCR-Text
 de: Behoben: Module ließen sich nicht installieren, wenn AppData auf einem anderen Laufwerk liegt, das Ringmenü fehlte über Vollbild-Apps unter macOS, und mehr
 th: แก้ไขรูปภาพ: เลือกขนาด ฟอร์แมต และการหมุนในหน้าต่างได้ทุกครั้ง
@@ -792,7 +792,7 @@ tr: AppData başka bir sürücüdeyken dönüştürme motorlarının kurulamamas
   GIF, BMP, TIFF or ICO), **Resize** (original size, percent, long edge or width, with the first picture's size before
   and after), **Rotate**, **Flip**, **Grayscale**, and **Quality** for JPG, WEBP, AVIF and HEIC. Enter converts, Esc
   closes. The results are ordinary conversions named `{name}_edited`, and the window opens with your last choices next
-  time. Kept in the same format, a picture Filee can only read (camera RAW, DICOM …) is written as PNG. The window
+  time. Kept in the same format, a picture EarConvert can only read (camera RAW, DICOM …) is written as PNG. The window
   doesn't offer the new exact width × height or minimum short edge; those are in the preset editor. An updated library
   gets the slice after Half size when that slice is still on the front and the front has room.
 - **Pixelate / blur.** The slice after Edit pictures covers parts of a picture (names, faces, phone numbers in a
@@ -800,7 +800,7 @@ tr: AppData başka bir sürücüdeyken dönüştürme motorlarının kurulamamas
   in the Crop window. Choose **Pixelate** or **Blur** and a strength. **Enter** saves, **Esc** closes, **Delete**
   removes the selected frame, **R** clears them all, **P** / **B** switch the cover, **+** / **−** change the strength,
   and Ctrl+Z / Ctrl+Y undo and redo. With several pictures, **Hide & Next** and **Skip** go through them, and the
-  frames carry on to the next picture. Each picture is saved as `{name}_hidden` in its own format (PNG for one Filee can
+  frames carry on to the next picture. Each picture is saved as `{name}_hidden` in its own format (PNG for one EarConvert can
   only read). The covered parts can't be brought back from the result: pixelate averages squares and blur averages
   before it blurs, both at least 2 % of the picture's shorter side, and the small previews a file keeps of the original
   (EXIF thumbnail, Photoshop and XMP previews) are removed. Animated and multi-page pictures can't be opened. An
@@ -809,7 +809,7 @@ tr: AppData başka bir sürücüdeyken dönüştürme motorlarının kurulamamas
   an ID card as one JPG to upload. Drop two or more pictures on the slice and the merge order window opens with a
   layout card: **Top to bottom** or **Side by side**, **Same width** (**Same height**) so the edges line up, a **Gap**
   in pixels, and a **Background** colour or **Transparent** (white for JPG). Your choices are kept in the preset. The
-  result is named after the first picture, `{name}_merged`, in its format (PNG when Filee can only read it), and the
+  result is named after the first picture, `{name}_merged`, in its format (PNG when EarConvert can only read it), and the
   preset's resize, quality and size limit apply to it. A merge over 200 megapixels is refused with its size. The slice
   is on the back of the images donut before Merge PDF, in GIF's place; GIF stays in the preset list and on the video
   donut. An updated library gets it in a free slot of that face, else in GIF's place, unless you laid the face out
@@ -836,7 +836,7 @@ tr: AppData başka bir sürücüdeyken dönüştürme motorlarının kurulamamas
   edited or overwritten since is never moved. With *Replace the original*, the originals are already in the Recycle
   Bin / Trash and stay there. Conversions from before 2.2.0, and results that are a folder, have no Undo.
 - **Ask every time** (issue #521, by @cre8ive-marketing). A preset's **Save to** can be *Ask every time*. From the
-  donut, Filee then asks for a file name (one result) or a folder (several results, once for the whole batch),
+  donut, EarConvert then asks for a file name (one result) or a folder (several results, once for the whole batch),
   starting in the source's folder; Cancel converts nothing. Watch folders and the command line save next to the source,
   and files dragged from a browser still go to the download folder.
 - **Profile order** (issue #522). Settings → Donut toolbar has **Move up** / **Move down** arrows under the profile
@@ -865,7 +865,7 @@ tr: AppData başka bir sürücüdeyken dönüştürme motorlarının kurulamamas
   turn into a black block. Grayscale darkens light lines, such as yellow, enough to read. PDF and SVG stay vector.
 - **What a preset takes** (issue #548, by @SeoJCalive). In Settings → Donut toolbar, hovering a chip under *Available
   presets* shows what it makes and which formats it takes, by kind; hold Shift for the whole list.
-- **German** (by @deinzooshop). Filee and Setup speak German, and pick it when Windows, macOS or Linux is set to German
+- **German** (by @deinzooshop). EarConvert and Setup speak German, and pick it when Windows, macOS or Linux is set to German
   (Germany, Austria, Switzerland …). A language picked in Settings stays as it is.
 
 ### Improved
@@ -890,7 +890,7 @@ tr: AppData başka bir sürücüdeyken dönüştürme motorlarının kurulamamas
   space; spaces next to Latin letters and digits stay, and Korean keeps its spaces.
 - A long calibre conversion (a 300 MB CHM → PDF) was stopped after 10 minutes (issue #651). calibre now runs as long as
   it shows progress, and is stopped only after 10 minutes without any, with a message saying so.
-- On Windows, the mouse could stutter or freeze while Filee converted, and Filee could crash when quitting (issues
+- On Windows, the mouse could stutter or freeze while EarConvert converted, and EarConvert could crash when quitting (issues
   #511, #528, by @cre8ive-marketing). The gesture hook now answers first, and every engine runs at a lower priority.
 - LibreOffice and calibre failed to install when a folder on the way, such as `AppData\Local`, was moved to another
   drive through a link (Windows Installer error 1620; issue #527, by @cre8ive-marketing). When Windows Installer still
@@ -904,19 +904,19 @@ tr: AppData başka bir sürücüdeyken dönüştürme motorlarının kurulamamas
   pictures count.
 - A picture resized small and saved as ICO held larger sizes blown up from it. It now holds that size and the smaller
   ones.
-- A Setup file cut short by an unfinished download said "Filee is not installed in …" as if it were the uninstaller
-  (issue #599). It now says the file is incomplete and to download it again from filee.sh.
-- On Windows, apps that cover the desktop with their own icon layer hid the desktop from Filee, so the drag gesture
+- A Setup file cut short by an unfinished download said "EarConvert is not installed in …" as if it were the uninstaller
+  (issue #599). It now says the file is incomplete and to download it again from earconvert.sh.
+- On Windows, apps that cover the desktop with their own icon layer hid the desktop from EarConvert, so the drag gesture
   and the selection shortcut did nothing there (by @Cafunw). Windows that belong to the desktop now count as the
   desktop.
-- On macOS, a Finder alias dropped on the donut or selected in Finder was refused; Filee converts the file it points
+- On macOS, a Finder alias dropped on the donut or selected in Finder was refused; EarConvert converts the file it points
   to, as it does with Windows shortcuts (by @mendax-iitm).
 - On macOS, the donut didn't show when dragging over a full-screen window, such as full-screen Finder (issue #251, by
   @mendax-iitm).
-- On Linux, Filee crashed at start with `FILEE_USE_WAYLAND=1` (native Wayland) (by @mahaveergurjar).
+- On Linux, EarConvert crashed at start with `EARCONVERT_USE_WAYLAND=1` (native Wayland) (by @mahaveergurjar).
 - On KDE Plasma with Wayland, the donut opened from the file manager's menu could appear on another Activity or
-  virtual desktop and switch to it (issue #557, by @cre8ive-marketing). After updating Filee, upgrade the KWin script
-  as installer/linux/INSTALL.txt says (`--upgrade` instead of `--install`), then turn "Filee donut" off and on again in
+  virtual desktop and switch to it (issue #557, by @cre8ive-marketing). After updating EarConvert, upgrade the KWin script
+  as installer/linux/INSTALL.txt says (`--upgrade` instead of `--install`), then turn "EarConvert donut" off and on again in
   System Settings → Window Management → KWin Scripts.
 - On Linux, the flip arrow in the donut's hub hint showed as a box. The donut draws it now, the same on every system
   (issue #554, by @cre8ive-marketing).
@@ -924,14 +924,14 @@ tr: AppData başka bir sürücüdeyken dönüştürme motorlarının kurulamamas
   calendar whose time zones have offsets in seconds failed to convert (by @Stamina9).
 - vCard: a name with a long run of combining accents was written with a line over the 75-byte limit (by @Stamina9).
 - In Watch folders, a rule that was off read "On Off" beside its switch (issue #524, by @cre8ive-marketing).
-- `filee watch --help` gave 2 seconds as the default settle time everywhere; on Linux and macOS it's 5 (by
+- `earconvert watch --help` gave 2 seconds as the default settle time everywhere; on Linux and macOS it's 5 (by
   @Blackspirits).
 
 ## 2.1.0
 
 <!-- update
 level: recommended
-ko: Windows용 파일에 코드 서명이 들어가서 스마트 앱 컨트롤이나 백신이 Filee를 막는 일이 줄어요
+ko: Windows용 파일에 코드 서명이 들어가서 스마트 앱 컨트롤이나 백신이 EarConvert를 막는 일이 줄어요
 ko: 스캔본과 그림의 글자를 인식(OCR)해서 검색되는 PDF와 편집할 수 있는 문서로 만들어요
 ko: 사진·동영상·오디오를 압축하고 합치고 정보를 지울 수 있고, 동영상에서 클립을 잘라 낼 수 있어요
 ko: PDF 페이지를 편집하고, 어떤 PDF에든 워터마크·쪽 번호·암호를 넣을 수 있어요
@@ -940,9 +940,9 @@ ko: PDF로 저장하기 전에 스프레드시트 페이지를 배치하고, 저
 ko: 원본 바꾸기를 켜면 결과가 원본 자리에 들어가고 원본은 휴지통으로 가요
 ko: FITS 천체 사진, iCalendar, HAR, USM 게임 동영상, 자수·플로터 파일을 지원하고 CAD 레이아웃마다 PDF 한 쪽을 만들어요
 ko: 프랑스어, 번체 중국어, 네팔어, 태국어, 튀르키예어, 유럽 포르투갈어와 Material You 테마, 창 크기 조절을 지원해요
-ko: Linux에서는 Filee 안에서 업데이트하고, GNOME·Hyprland Wayland에서 끌기 제스처를 쓸 수 있어요(실험 기능)
+ko: Linux에서는 EarConvert 안에서 업데이트하고, GNOME·Hyprland Wayland에서 끌기 제스처를 쓸 수 있어요(실험 기능)
 ko: 중국어 텍스트가 한글로 읽히던 문제, Word 기호가 빠지던 문제, 트레이에서 창이 두 개 뜨던 문제 등을 고쳤어요
-en: Windows files are now code-signed, so Smart App Control and antivirus programs block Filee less often
+en: Windows files are now code-signed, so Smart App Control and antivirus programs block EarConvert less often
 en: Recognize text in scans and pictures (OCR): searchable PDFs and documents you can edit
 en: Compress, merge and clean up photos, videos and audio, and cut a clip out of a video
 en: Edit PDF pages, and add a watermark, page numbers or a password to any PDF
@@ -951,9 +951,9 @@ en: Lay out spreadsheet pages before saving a PDF, and choose the AutoCAD versio
 en: Replace the original: the result takes its place and the original goes to the Recycle Bin
 en: FITS astrophotos, iCalendar, HAR, USM game videos, embroidery and plotter files, and a PDF page per CAD layout
 en: French, Traditional Chinese, Nepali, Thai, Turkish and European Portuguese, a Material You theme and window zoom
-en: Linux: updates from inside Filee, and drag gestures on GNOME and Hyprland Wayland (experimental)
+en: Linux: updates from inside EarConvert, and drag gestures on GNOME and Hyprland Wayland (experimental)
 en: Fixed Chinese text read as Korean, missing Word symbols, a second window from the tray and more
-zh: Windows 文件现已带有代码签名，智能应用控制和杀毒软件拦截 Filee 的情况会更少
+zh: Windows 文件现已带有代码签名，智能应用控制和杀毒软件拦截 EarConvert 的情况会更少
 zh: 识别扫描件和图片中的文字（OCR），生成可搜索的 PDF 和可编辑的文档
 zh: 可以压缩、合并照片、视频和音频并清除其元数据，还能从视频中剪出片段
 zh: 可以编辑 PDF 页面，并为任意 PDF 添加水印、页码或密码
@@ -962,9 +962,9 @@ zh: 保存为 PDF 前可以排版电子表格页面，还可以选择保存的 A
 zh: 替换原文件：结果放到原文件的位置，原文件移到回收站
 zh: 支持 FITS 天文照片、iCalendar、HAR、USM 游戏视频、刺绣和绘图仪文件，CAD 的每个布局各成一页 PDF
 zh: 新增法语、繁体中文、尼泊尔语、泰语、土耳其语和欧洲葡萄牙语界面，以及 Material You 主题和窗口缩放
-zh: Linux：可在 Filee 内直接更新，并支持 GNOME 和 Hyprland Wayland 上的拖动手势（实验性）
+zh: Linux：可在 EarConvert 内直接更新，并支持 GNOME 和 Hyprland Wayland 上的拖动手势（实验性）
 zh: 修复了中文文本被读成韩文、Word 符号丢失、从托盘打开两个窗口等问题
-pl: Pliki dla Windows są teraz podpisane cyfrowo, więc Inteligentna kontrola aplikacji i antywirusy rzadziej blokują Filee
+pl: Pliki dla Windows są teraz podpisane cyfrowo, więc Inteligentna kontrola aplikacji i antywirusy rzadziej blokują EarConvert
 pl: Rozpoznawanie tekstu w skanach i obrazach (OCR): przeszukiwalne pliki PDF i dokumenty do edycji
 pl: Kompresja, łączenie i czyszczenie zdjęć, wideo i dźwięku oraz wycinanie klipu z wideo
 pl: Edycja stron PDF oraz znak wodny, numery stron lub hasło w każdym pliku PDF
@@ -973,9 +973,9 @@ pl: Układ stron arkusza przed zapisem do PDF i wybór wersji AutoCAD przy zapis
 pl: Zastąp oryginał: wynik zajmuje jego miejsce, a oryginał trafia do Kosza
 pl: Zdjęcia astronomiczne FITS, iCalendar, HAR, filmy z gier USM, pliki hafciarskie i plotterowe oraz strona PDF na każdy układ CAD
 pl: Język francuski, chiński tradycyjny, nepalski, tajski, turecki i portugalski europejski, motyw Material You i powiększanie okien
-pl: Linux: aktualizacje z poziomu Filee i gesty przeciągania w GNOME i Hyprland na Wayland (eksperymentalne)
+pl: Linux: aktualizacje z poziomu EarConvert i gesty przeciągania w GNOME i Hyprland na Wayland (eksperymentalne)
 pl: Poprawiono chiński tekst odczytywany jako koreański, znikające symbole z Worda, drugie okno z zasobnika i więcej
-es: Los archivos de Windows ahora están firmados, así que Control inteligente de aplicaciones y los antivirus bloquean Filee con menos frecuencia
+es: Los archivos de Windows ahora están firmados, así que Control inteligente de aplicaciones y los antivirus bloquean EarConvert con menos frecuencia
 es: Reconoce el texto de escaneos e imágenes (OCR): PDF con búsqueda y documentos editables
 es: Comprime, une y limpia fotos, vídeos y audio, y recorta un clip de un vídeo
 es: Edita páginas de PDF y añade una marca de agua, números de página o una contraseña a cualquier PDF
@@ -984,9 +984,9 @@ es: Prepara las páginas de una hoja de cálculo antes de guardarla en PDF, y el
 es: Reemplazar el original: el resultado ocupa su lugar y el original va a la Papelera
 es: Astrofotos FITS, iCalendar, HAR, vídeos de juegos USM, archivos de bordado y de plóter, y una página de PDF por presentación de CAD
 es: Francés, chino tradicional, nepalí, tailandés, turco y portugués europeo, un tema Material You y zoom de ventanas
-es: Linux: actualizaciones desde Filee y gestos de arrastre en GNOME e Hyprland con Wayland (experimental)
+es: Linux: actualizaciones desde EarConvert y gestos de arrastre en GNOME e Hyprland con Wayland (experimental)
 es: Corregidos el texto chino leído como coreano, los símbolos de Word que faltaban, una segunda ventana desde la bandeja y más
-hi: Windows की फ़ाइलें अब कोड-साइन की हुई हैं, इसलिए स्मार्ट ऐप कंट्रोल और एंटीवायरस Filee को कम रोकते हैं
+hi: Windows की फ़ाइलें अब कोड-साइन की हुई हैं, इसलिए स्मार्ट ऐप कंट्रोल और एंटीवायरस EarConvert को कम रोकते हैं
 hi: स्कैन और चित्रों का टेक्स्ट पहचानें (OCR): खोजने योग्य PDF और संपादन योग्य दस्तावेज़
 hi: फ़ोटो, वीडियो और ऑडियो को कंप्रेस करें, जोड़ें और उनका मेटाडेटा हटाएँ, और वीडियो से क्लिप काटें
 hi: PDF के पेज संपादित करें, और किसी भी PDF में वॉटरमार्क, पेज नंबर या पासवर्ड जोड़ें
@@ -995,7 +995,7 @@ hi: PDF सहेजने से पहले स्प्रेडशीट �
 hi: मूल फ़ाइल बदलें: परिणाम उसकी जगह लेता है और मूल फ़ाइल रीसायकल बिन में जाती है
 hi: FITS खगोल फ़ोटो, iCalendar, HAR, USM गेम वीडियो, कढ़ाई और प्लॉटर फ़ाइलें, और हर CAD लेआउट का एक PDF पेज
 hi: फ़्रेंच, पारंपरिक चीनी, नेपाली, थाई, तुर्की और यूरोपीय पुर्तगाली भाषाएँ, Material You थीम और विंडो ज़ूम
-hi: Linux: Filee के अंदर से अपडेट, और GNOME व Hyprland Wayland पर ड्रैग जेस्चर (प्रायोगिक)
+hi: Linux: EarConvert के अंदर से अपडेट, और GNOME व Hyprland Wayland पर ड्रैग जेस्चर (प्रायोगिक)
 hi: चीनी टेक्स्ट का कोरियाई पढ़ा जाना, Word के गायब चिह्न, ट्रे से दूसरी विंडो खुलना और कई गड़बड़ियाँ ठीक की गईं
 ja: Windows 版のファイルにコード署名が付き、スマート アプリ コントロールやウイルス対策ソフトに止められにくくなりました
 ja: スキャンや画像の文字を認識（OCR）して、検索できる PDF や編集できる文書にできます
@@ -1006,9 +1006,9 @@ ja: PDF に保存する前に表計算のページをレイアウトでき、保
 ja: 元のファイルを置き換える：結果がその場所に入り、元のファイルはごみ箱へ移ります
 ja: FITS の天体写真、iCalendar、HAR、USM のゲーム動画、刺しゅう・プロッターのファイルに対応し、CAD のレイアウトごとに PDF のページを作ります
 ja: フランス語、繁体字中国語、ネパール語、タイ語、トルコ語、ヨーロッパ・ポルトガル語、Material You テーマ、ウィンドウの拡大・縮小に対応しました
-ja: Linux：Filee の中から更新でき、GNOME と Hyprland の Wayland でドラッグ操作が使えます（試験的）
+ja: Linux：EarConvert の中から更新でき、GNOME と Hyprland の Wayland でドラッグ操作が使えます（試験的）
 ja: 中国語のテキストが韓国語として読まれる問題、Word の記号が消える問題、タスクトレイから二つ目のウィンドウが開く問題などを修正しました
-ru: Файлы для Windows теперь подписаны, поэтому Интеллектуальное управление приложениями и антивирусы реже блокируют Filee
+ru: Файлы для Windows теперь подписаны, поэтому Интеллектуальное управление приложениями и антивирусы реже блокируют EarConvert
 ru: Распознавание текста на сканах и картинках (OCR): PDF с поиском и редактируемые документы
 ru: Сжатие, объединение и очистка фото, видео и аудио, а также вырезание клипа из видео
 ru: Редактирование страниц PDF, а также водяной знак, номера страниц или пароль для любого PDF
@@ -1017,9 +1017,9 @@ ru: Разметка страниц таблицы перед сохранени
 ru: Заменить оригинал: результат занимает его место, а оригинал отправляется в Корзину
 ru: Астрофото FITS, iCalendar, HAR, игровые видео USM, файлы вышивки и плоттера, а также страница PDF на каждый лист CAD
 ru: Французский, традиционный китайский, непальский, тайский, турецкий и европейский португальский, тема Material You и масштаб окон
-ru: Linux: обновления прямо из Filee и жесты перетаскивания в GNOME и Hyprland на Wayland (экспериментально)
+ru: Linux: обновления прямо из EarConvert и жесты перетаскивания в GNOME и Hyprland на Wayland (экспериментально)
 ru: Исправлены чтение китайского текста как корейского, пропадающие символы Word, второе окно из трея и другое
-ar: أصبحت ملفات Windows موقّعة رقميًا، فيقلّ حظر التحكم الذكي في التطبيقات وبرامج مكافحة الفيروسات لـ Filee
+ar: أصبحت ملفات Windows موقّعة رقميًا، فيقلّ حظر التحكم الذكي في التطبيقات وبرامج مكافحة الفيروسات لـ EarConvert
 ar: التعرّف على النص في المستندات الممسوحة والصور (OCR): ملفات PDF قابلة للبحث ومستندات قابلة للتحرير
 ar: ضغط الصور والفيديو والصوت ودمجها وتنظيفها، واقتطاع مقطع من فيديو
 ar: تحرير صفحات PDF، وإضافة علامة مائية أو أرقام صفحات أو كلمة مرور إلى أي ملف PDF
@@ -1028,9 +1028,9 @@ ar: تنسيق صفحات جدول البيانات قبل حفظه بصيغة P
 ar: استبدال الأصل: تأخذ النتيجة مكانه وينتقل الأصل إلى سلة المحذوفات
 ar: صور الفلك FITS وiCalendar وHAR وفيديوهات الألعاب USM وملفات التطريز والراسمات، وصفحة PDF لكل تخطيط CAD
 ar: الفرنسية والصينية التقليدية والنيبالية والتايلاندية والتركية والبرتغالية الأوروبية، ومظهر Material You وتكبير النوافذ
-ar: Linux: التحديث من داخل Filee، وإيماءات السحب في GNOME وHyprland على Wayland (تجريبي)
+ar: Linux: التحديث من داخل EarConvert، وإيماءات السحب في GNOME وHyprland على Wayland (تجريبي)
 ar: إصلاح قراءة النص الصيني كأنه كوري، واختفاء رموز Word، وفتح نافذة ثانية من منطقة الإعلام، وغير ذلك
-pt-BR: Os arquivos para Windows agora são assinados, então o Controle Inteligente de Aplicativos e os antivírus bloqueiam o Filee com menos frequência
+pt-BR: Os arquivos para Windows agora são assinados, então o Controle Inteligente de Aplicativos e os antivírus bloqueiam o EarConvert com menos frequência
 pt-BR: Reconheça o texto de digitalizações e imagens (OCR): PDFs pesquisáveis e documentos editáveis
 pt-BR: Comprima, junte e limpe fotos, vídeos e áudio, e corte um trecho de um vídeo
 pt-BR: Edite páginas de PDF e adicione marca d'água, números de página ou senha a qualquer PDF
@@ -1039,9 +1039,9 @@ pt-BR: Organize as páginas de uma planilha antes de salvar em PDF e escolha a v
 pt-BR: Substituir o original: o resultado fica no lugar dele e o original vai para a Lixeira
 pt-BR: Astrofotos FITS, iCalendar, HAR, vídeos de jogos USM, arquivos de bordado e de plotter, e uma página de PDF por layout de CAD
 pt-BR: Francês, chinês tradicional, nepalês, tailandês, turco e português europeu, um tema Material You e zoom das janelas
-pt-BR: Linux: atualizações dentro do Filee e gestos de arrastar no GNOME e no Hyprland com Wayland (experimental)
+pt-BR: Linux: atualizações dentro do EarConvert e gestos de arrastar no GNOME e no Hyprland com Wayland (experimental)
 pt-BR: Corrigidos texto chinês lido como coreano, símbolos do Word que sumiam, uma segunda janela pela bandeja e mais
-tr: Windows dosyaları artık kod imzalı; Akıllı Uygulama Denetimi ve antivirüs programları Filee'yi daha seyrek engeller
+tr: Windows dosyaları artık kod imzalı; Akıllı Uygulama Denetimi ve antivirüs programları EarConvert'yi daha seyrek engeller
 tr: Tarama ve görsellerdeki metinleri tanıyın (OCR): aranabilir PDF'ler ve düzenlenebilir belgeler oluşturun
 tr: Fotoğraf, video ve sesleri sıkıştırın, birleştirin, üstverilerini temizleyin ve videodan klip kesin
 tr: PDF sayfalarını düzenleyin; herhangi bir PDF'ye filigran, sayfa numarası veya parola ekleyin
@@ -1050,18 +1050,18 @@ tr: PDF olarak kaydetmeden önce elektronik tablo sayfalarını yerleştirin ve 
 tr: Orijinali değiştirin: sonuç dosya orijinalin yerini alır ve orijinal Geri Dönüşüm Kutusu'na gider
 tr: FITS uzay fotoğrafları, iCalendar, HAR, USM oyun videoları, nakış ve çizici dosyaları ile CAD yerleşimi başına bir PDF sayfası
 tr: Fransızca, Geleneksel Çince, Nepalce, Tayca, Türkçe ve Avrupa Portekizcesi dil desteği, Material You teması ve pencere yakınlaştırma
-tr: Linux: Filee içinden doğrudan güncelleme ve GNOME ile Hyprland Wayland üzerinde sürükleme hareketleri (deneysel)
+tr: Linux: EarConvert içinden doğrudan güncelleme ve GNOME ile Hyprland Wayland üzerinde sürükleme hareketleri (deneysel)
 tr: Çince metnin Korece okunması, eksik Word simgeleri ve sistem tepsisinden iki pencere açılması gibi sorunlar düzeltildi
 -->
 
 ### New
 
-- **Signed for Windows** (issue #333). 2.1.0 is the first Filee whose Windows files are code-signed, with a Certum
-  open source certificate issued to "Open Source Developer MYEONGGU KIM". `Filee-2.1.0-win-Setup.exe`, the portable
-  zip's files, `Filee.exe`, `filee-cli.exe`, the uninstaller and the bundled programs and libraries that came unsigned
+- **Signed for Windows** (issue #333). 2.1.0 is the first EarConvert whose Windows files are code-signed, with a Certum
+  open source certificate issued to "Open Source Developer MYEONGGU KIM". `EarConvert-2.1.0-win-Setup.exe`, the portable
+  zip's files, `EarConvert.exe`, `earconvert-cli.exe`, the uninstaller and the bundled programs and libraries that came unsigned
   (rhwp, 7-Zip and most libraries) carry that signature; files their makers signed (.NET, ImageMagick, the Microsoft
   C++ runtime …) keep their own. Smart App Control and other Application Control policies, which could refuse to load
-  parts of an unsigned Filee, let it start, antivirus programs flag it less often, and Windows names the publisher
+  parts of an unsigned EarConvert, let it start, antivirus programs flag it less often, and Windows names the publisher
   instead of "Unknown publisher". SmartScreen can still warn about a new release until it has been downloaded enough
   ("More info" → "Run anyway"). macOS packages stay ad-hoc signed and not notarized.
 - **Text recognition (OCR)** (issue #288, by @cre8ive-marketing; Apple Vision by @smjrifle). Scans and pictures become
@@ -1072,7 +1072,7 @@ tr: Çince metnin Korece okunması, eksik Word simgeleri ve sistem tepsisinden i
   donut, so add it in Settings → Donut toolbar. Pages that already have text are copied as they are, and a PDF with
   text on every page is left as it is, with a note. Bookmarks and form fields of a scanned PDF don't come along.
   - On Windows, **Tesseract** is a new engine in Settings → Engines (offered, not installed for you). On Linux and
-    macOS, Filee uses the system's Tesseract (`sudo apt install tesseract-ocr`, `brew install tesseract`).
+    macOS, EarConvert uses the system's Tesseract (`sudo apt install tesseract-ocr`, `brew install tesseract`).
   - On macOS, **Apple Vision** reads the text with nothing to download. Languages it can't read (Hindi, Nepali, Greek
     …) need Tesseract.
 - **Everyday media tools** (by @cre8ive-marketing). Eight new presets:
@@ -1107,7 +1107,7 @@ tr: Çince metnin Korece okunması, eksik Word simgeleri ve sistem tepsisinden i
   options for every PDF a preset writes, whatever it is made from: a **Watermark** text ("DRAFT"), large and light
   grey across each page; **Page numbers** ("3 / 10" at the bottom); and a **Password to open** (AES-256). With *Merge
   into one PDF* the pages are numbered through. The watermark and the numbers can't be selected or searched, and a
-  PDF/A can't have a password. The password is saved with the preset in Filee's settings, but left out of the history
+  PDF/A can't have a password. The password is saved with the preset in EarConvert's settings, but left out of the history
   and of Settings → General → Export.
 - **PDF tables to Excel** (issue #267, by @cre8ive-marketing). The XLSX preset now takes PDFs: every table drawn with
   lines becomes its own sheet, with merged cells, borders, column widths, and numbers, amounts, percentages and dates
@@ -1166,10 +1166,10 @@ tr: Çince metnin Korece okunması, eksik Word simgeleri ve sistem tepsisinden i
     version. Objects the version doesn't have (multileaders, meshes …) are left out with a note. Before 2007, Korean,
     Chinese or Japanese text is saved in the code page that fits it. A 2007 DWG is saved as 2004, which AutoCAD 2007
     opens.
-- **Material You** (by @gtxPrime). Settings → Theme → *Theme style* has *Filee Soft* (as before) and *Material You*,
+- **Material You** (by @gtxPrime). Settings → Theme → *Theme style* has *EarConvert Soft* (as before) and *Material You*,
   with Material 3 surfaces toned from your accent colour. The accent colours come as vibrant swatches and pastel
   presets.
-- **Window size** (by @flexeykinDev). Settings → Theme → *Window size* makes everything in Filee's windows larger or
+- **Window size** (by @flexeykinDev). Settings → Theme → *Window size* makes everything in EarConvert's windows larger or
   smaller (70 to 180 %), with Reset. In any window, Ctrl + mouse wheel and Ctrl + plus / minus do the same, and
   Ctrl + 0 goes back to 100 % (⌘ on a Mac). The donut and the toasts keep their size.
 - **Preset tabs** (issue #343, by @SeoJCalive). *Available presets* in Settings → Donut toolbar is split into tabs:
@@ -1181,24 +1181,24 @@ tr: Çince metnin Korece okunması, eksik Word simgeleri ve sistem tepsisinden i
   (Microsoft's, the project's, or Google Fonts). Nothing is downloaded or installed for you. Fonts embedded in the
   document, or with a look-alike installed (Calibri → Carlito), don't count. The command line reports them too.
 - **Choose files on Home** (by @gtxPrime). Double-click the drop zone to pick files; the donut opens at the pointer.
-- **Updates on Linux** (by @manish0467). A Filee installed with `install.sh` downloads and installs new versions
+- **Updates on Linux** (by @manish0467). A EarConvert installed with `install.sh` downloads and installs new versions
   itself, as on Windows: it checks the download against the release's checksums, closes, installs and starts again,
   and your settings, presets, history and engines stay. If the install fails, the previous version is put back and
-  Filee says so. To get 2.1.0 over 2.0.0, unpack the package and run `./install.sh --upgrade`, which keeps the engines
+  EarConvert says so. To get 2.1.0 over 2.0.0, unpack the package and run `./install.sh --upgrade`, which keeps the engines
   you downloaded (without `--upgrade`, an existing install is still never overwritten).
 - **Wayland** (experimental).
-  - **GNOME** (by @yanscholze). On GNOME Shell 45 to 50, `install.sh` adds the Shell extension "Filee donut at the
+  - **GNOME** (by @yanscholze). On GNOME Shell 45 to 50, `install.sh` adds the Shell extension "EarConvert donut at the
     cursor". Turn it on in Extensions (sign out and in again if it doesn't show), then hold Ctrl and drag a file in
     Files. No `input` group or root is needed. Selection shortcuts, Hold, and flipping the donut during a drag don't
-    work there. `install.sh` and updates keep the extension current, and Settings → Shortcuts says when Filee is
+    work there. `install.sh` and updates keep the extension current, and Settings → Shortcuts says when EarConvert is
     waiting for it or when the running extension belongs to another version (sign out and in again).
-  - **Hyprland** (by @mahaveergurjar). The drag gesture 2.0.0 brought to KDE (`FILEE_WAYLAND_GESTURES=1` and the
-    `input` group) works on Hyprland too, with a few window rules. `FILEE_USE_WAYLAND=1` runs Filee as a native Wayland
+  - **Hyprland** (by @mahaveergurjar). The drag gesture 2.0.0 brought to KDE (`EARCONVERT_WAYLAND_GESTURES=1` and the
+    `input` group) works on Hyprland too, with a few window rules. `EARCONVERT_USE_WAYLAND=1` runs EarConvert as a native Wayland
     app instead of through XWayland. installer/linux/INSTALL.txt has the steps.
 - **macOS disk image** (issue #379). Next to the tar.gz, each macOS package comes as a `.dmg` too: open it and drag
-  Filee to Applications. The `filee` command still comes with the tar.gz's `install.sh`, and the first start still
+  EarConvert to Applications. The `earconvert` command still comes with the tar.gz's `install.sh`, and the first start still
   goes through Privacy & Security → Open Anyway.
-- **Languages.** Filee speaks French (by @devohmycode), Traditional Chinese, also for Hong Kong and Macau (by
+- **Languages.** EarConvert speaks French (by @devohmycode), Traditional Chinese, also for Hong Kong and Macau (by
   @LouisChen-TW), Nepali (by @smjrifle), Thai, with its own font (by @Sudo-Bannawat), Turkish, in Setup too (by
   @xmetropolicex), and European Portuguese, next to Brazilian Portuguese (by @Blackspirits). It picks them when
   Windows, macOS or Linux does: a PC set to Portugal gets European Portuguese, one set to Brazil Brazilian, and a
@@ -1206,7 +1206,7 @@ tr: Çince metnin Korece okunması, eksik Word simgeleri ve sistem tepsisinden i
 
 ### Improved
 
-- **Large spreadsheets to PDF.** XLSX, XLS, ODS and CSV going to PDF or pictures through Filee's built-in route are
+- **Large spreadsheets to PDF.** XLSX, XLS, ODS and CSV going to PDF or pictures through EarConvert's built-in route are
   drawn far faster: a 65-page workbook takes 25 seconds instead of 24 minutes, and the progress bar no longer stalls
   halfway.
 - **Rows to repeat at top** (issue #407, by @cre8ive-marketing). XLSX → PDF repeats the rows a sheet sets in Page
@@ -1248,15 +1248,15 @@ tr: Çince metnin Korece okunması, eksik Word simgeleri ve sistem tepsisinden i
   the donut for mixed files and failed once per companion. A Shapefile now goes into the ZIP with its companion files,
   and a selected set counts as one file (by @KAPPI1925).
 - Double-clicking the tray icon could open two main windows (Windows).
-- After quitting Filee from the tray, the mouse stuttered for about five seconds (issue #358).
+- After quitting EarConvert from the tray, the mouse stuttered for about five seconds (issue #358).
 - Shortcuts (issue #450): the recorder couldn't take Space or Enter, so even Ctrl+Alt+Space couldn't be recorded again.
   Hold and the keyboard shortcut didn't work on files selected on the desktop. Hold never fired when it used the same
   keys and button as Drag. A keyboard shortcut is now judged by the window in front, not by where the pointer is. When
   *Start at sign-in* doesn't stick (security software, for example), the switch says so.
 - On macOS, the Accessibility alert showed at every start after an update or reinstall (issues #316, #426). It shows
-  once, and the reminder says to remove Filee from the list with − and add it again with +. `install.sh` clears the
-  download flag on Filee.app and replaces a `filee` link left behind by an app moved to the Trash.
-- On KDE Plasma with Wayland, the donut could open behind the file manager (by @Perricheno). After updating Filee,
+  once, and the reminder says to remove EarConvert from the list with − and add it again with +. `install.sh` clears the
+  download flag on EarConvert.app and replaces a `earconvert` link left behind by an app moved to the Trash.
+- On KDE Plasma with Wayland, the donut could open behind the file manager (by @Perricheno). After updating EarConvert,
   upgrade the KWin script: the `kpackagetool6` line in installer/linux/INSTALL.txt with `--upgrade` instead of
   `--install`, then the reconfigure line (`qdbus6`, `qdbus-qt6` or `qdbus`, depending on the distribution).
 - On macOS, one press of the flip key while dragging could flip the donut twice, back to the face it started on (issue
@@ -1273,14 +1273,14 @@ tr: Çince metnin Korece okunması, eksik Word simgeleri ve sistem tepsisinden i
   and stayed when you chose another donut (issues #425, #427, by @cre8ive-marketing). The count shows both faces
   (`10 · 9`), every search box has an ×, and the preset search empties when you switch donuts.
 - **Security** (by @Bddgc): before the built-in updater runs a downloaded installer, it checks that Windows trusts its
-  signature and that the publisher who signed the running Filee signed it too. From 2.1.0 on, an installer signed by
+  signature and that the publisher who signed the running EarConvert signed it too. From 2.1.0 on, an installer signed by
   anyone else, or not at all, is deleted and you're sent to the download page instead.
 
 ## 2.0.0
 
 <!-- update
 level: recommended
-ko: Filee 전용 Windows 설치 프로그램으로 바뀌었어요. 설정, 프리셋, 변환 엔진은 그대로 남아요
+ko: EarConvert 전용 Windows 설치 프로그램으로 바뀌었어요. 설정, 프리셋, 변환 엔진은 그대로 남아요
 ko: 브라우저의 그림이나 파일 링크를 원형 툴바로 바로 끌어 놓을 수 있어요
 ko: 원형 툴바에 뒷면이 생겼어요. Tab 키나 마우스 휠로 뒤집어요
 ko: 자르기가 새로워졌어요. 그림 위에서 A를 눌러 그 자리에서 비율을 골라요
@@ -1290,7 +1290,7 @@ ko: 강조색을 자유롭게 고르고 원형 툴바를 반투명하게 만들 
 ko: 스페인어, 힌디어, 일본어, 러시아어, 아랍어, 브라질 포르투갈어를 지원해요
 ko: PDF의 표가 Word·한글 표로, Word 수식이 한글 수식으로 바뀌어요
 ko: 전자책·SVG·3D 모델·이메일의 보안 문제와 여러 오류를 고쳤어요
-en: Filee's own Windows installer; your settings, presets and engines stay as they are
+en: EarConvert's own Windows installer; your settings, presets and engines stay as they are
 en: Drag pictures and file links from a web browser straight onto the donut
 en: The donut has a back face: press Tab or turn the mouse wheel to flip it
 en: A new crop tool: press A over the picture to pick a ratio right there
@@ -1300,7 +1300,7 @@ en: Any accent colour, and a see-through donut
 en: Spanish, Hindi, Japanese, Russian, Arabic and Brazilian Portuguese
 en: Tables in PDFs become real Word tables, and Arabic or Hindi documents become proper PDFs
 en: Security fixes for e-books, SVG, 3D models and e-mails, and many bug fixes
-zh: 改用 Filee 自己的 Windows 安装程序，设置、预设和转换引擎保持不变
+zh: 改用 EarConvert 自己的 Windows 安装程序，设置、预设和转换引擎保持不变
 zh: 可以把浏览器中的图片或文件链接直接拖到环形工具栏上
 zh: 环形工具栏有了背面，按 Tab 键或滚动鼠标滚轮即可翻转
 zh: 全新的裁剪工具，在图片上按 A 即可就地选择比例
@@ -1310,7 +1310,7 @@ zh: 可以任选强调色，并让环形工具栏半透明
 zh: 新增西班牙语、印地语、日语、俄语、阿拉伯语和巴西葡萄牙语界面
 zh: PDF 中的表格可转为真正的 Word 表格，阿拉伯语和印地语文档也能正确转为 PDF
 zh: 修复了电子书、SVG、3D 模型和电子邮件的安全问题以及许多错误
-pl: Własny instalator Filee dla Windows; ustawienia, ustawienia wstępne i silniki zostają bez zmian
+pl: Własny instalator EarConvert dla Windows; ustawienia, ustawienia wstępne i silniki zostają bez zmian
 pl: Obrazy i linki do plików można przeciągać z przeglądarki prosto na pasek-pierścień
 pl: Pasek-pierścień ma drugą stronę: obróć go klawiszem Tab lub kółkiem myszy
 pl: Nowe kadrowanie: naciśnij A nad obrazem, aby wybrać proporcje na miejscu
@@ -1320,7 +1320,7 @@ pl: Dowolny kolor akcentu i półprzezroczysty pasek-pierścień
 pl: Język hiszpański, hindi, japoński, rosyjski, arabski i portugalski brazylijski
 pl: Tabele z PDF stają się prawdziwymi tabelami Worda, a dokumenty po arabsku i w hindi poprawnymi plikami PDF
 pl: Poprawki bezpieczeństwa dla e-booków, SVG, modeli 3D i e-maili oraz wiele innych poprawek
-es: Instalador propio de Filee para Windows; tu configuración, ajustes preestablecidos y motores se mantienen
+es: Instalador propio de EarConvert para Windows; tu configuración, ajustes preestablecidos y motores se mantienen
 es: Arrastra imágenes y enlaces a archivos desde el navegador directamente al menú circular
 es: El menú circular tiene reverso: dale la vuelta con Tab o con la rueda del ratón
 es: Nueva herramienta de recorte: pulsa A sobre la imagen para elegir la proporción ahí mismo
@@ -1330,7 +1330,7 @@ es: Cualquier color de acento y un menú circular translúcido
 es: Español, hindi, japonés, ruso, árabe y portugués de Brasil
 es: Las tablas de los PDF pasan a ser tablas de Word, y los documentos en árabe o hindi salen bien en PDF
 es: Correcciones de seguridad para libros electrónicos, SVG, modelos 3D y correos, y muchos errores corregidos
-hi: Windows के लिए Filee का अपना इंस्टॉलर; आपकी सेटिंग, प्रीसेट और इंजन वैसे ही रहते हैं
+hi: Windows के लिए EarConvert का अपना इंस्टॉलर; आपकी सेटिंग, प्रीसेट और इंजन वैसे ही रहते हैं
 hi: ब्राउज़र से चित्र या फ़ाइल के लिंक सीधे डोनट पर खींचें
 hi: डोनट का अब पिछला हिस्सा भी है: Tab दबाएँ या माउस व्हील घुमाकर पलटें
 hi: नया क्रॉप टूल: चित्र पर A दबाकर वहीं अनुपात चुनें
@@ -1340,7 +1340,7 @@ hi: कोई भी एक्सेंट रंग चुनें और ड�
 hi: स्पैनिश, हिन्दी, जापानी, रूसी, अरबी और ब्राज़ीलियाई पुर्तगाली भाषाएँ
 hi: PDF की तालिकाएँ Word की असली तालिकाएँ बनती हैं, और हिन्दी या अरबी दस्तावेज़ सही PDF बनते हैं
 hi: ई-बुक, SVG, 3D मॉडल और ईमेल की सुरक्षा समस्याएँ और कई गड़बड़ियाँ ठीक की गईं
-ja: Filee 独自の Windows インストーラーになりました。設定・プリセット・変換エンジンはそのままです
+ja: EarConvert 独自の Windows インストーラーになりました。設定・プリセット・変換エンジンはそのままです
 ja: ブラウザーから画像やファイルへのリンクをドーナツメニューに直接ドラッグできます
 ja: ドーナツメニューに裏面ができました。Tab キーかマウスホイールで裏返せます
 ja: トリミングが新しくなりました。画像の上で A を押すとその場で比率を選べます
@@ -1350,7 +1350,7 @@ ja: 好きなアクセントカラーを選び、ドーナツメニューを半�
 ja: スペイン語、ヒンディー語、日本語、ロシア語、アラビア語、ブラジルポルトガル語に対応しました
 ja: PDF の表が Word の表になり、アラビア語やヒンディー語の文書も正しく PDF にできます
 ja: 電子書籍・SVG・3D モデル・メールのセキュリティ問題と多くの不具合を修正しました
-ru: Собственный установщик Filee для Windows; настройки, пресеты и движки сохраняются
+ru: Собственный установщик EarConvert для Windows; настройки, пресеты и движки сохраняются
 ru: Картинки и ссылки на файлы можно перетаскивать из браузера прямо на круговое меню
 ru: У кругового меню есть обратная сторона: переверните его клавишей Tab или колесом мыши
 ru: Новая обрезка: нажмите A над картинкой и выберите пропорции прямо там
@@ -1360,7 +1360,7 @@ ru: Любой акцентный цвет и полупрозрачное кр�
 ru: Испанский, хинди, японский, русский, арабский и бразильский португальский
 ru: Таблицы из PDF становятся настоящими таблицами Word, а документы на арабском и хинди правильно конвертируются в PDF
 ru: Исправления безопасности для электронных книг, SVG, 3D-моделей и писем, а также много других исправлений
-ar: مثبّت Filee الخاص لنظام Windows، مع بقاء إعداداتك والإعدادات المسبقة والمحركات كما هي
+ar: مثبّت EarConvert الخاص لنظام Windows، مع بقاء إعداداتك والإعدادات المسبقة والمحركات كما هي
 ar: اسحب الصور وروابط الملفات من المتصفح مباشرةً إلى القائمة الدائرية
 ar: للقائمة الدائرية وجه آخر: اقلبها بمفتاح Tab أو بعجلة الفأرة
 ar: أداة اقتصاص جديدة: اضغط A فوق الصورة لاختيار نسبة الأبعاد في مكانها
@@ -1370,7 +1370,7 @@ ar: اختر أي لون مميّز واجعل القائمة الدائرية �
 ar: الإسبانية والهندية واليابانية والروسية والعربية والبرتغالية البرازيلية
 ar: تتحول جداول PDF إلى جداول Word حقيقية، وتُحوَّل المستندات العربية والهندية إلى PDF بشكل صحيح
 ar: إصلاحات أمنية للكتب الإلكترونية وSVG والنماذج ثلاثية الأبعاد ورسائل البريد، وإصلاح أخطاء كثيرة
-pt-BR: Instalador próprio do Filee para Windows; suas configurações, predefinições e motores continuam como estão
+pt-BR: Instalador próprio do EarConvert para Windows; suas configurações, predefinições e motores continuam como estão
 pt-BR: Arraste imagens e links de arquivos do navegador direto para o menu circular
 pt-BR: O menu circular tem um verso: vire-o com Tab ou com a roda do mouse
 pt-BR: Nova ferramenta de recorte: pressione A sobre a imagem para escolher a proporção ali mesmo
@@ -1380,7 +1380,7 @@ pt-BR: Qualquer cor de destaque e um menu circular translúcido
 pt-BR: Espanhol, hindi, japonês, russo, árabe e português do Brasil
 pt-BR: Tabelas de PDF viram tabelas de verdade no Word, e documentos em árabe ou hindi viram PDFs corretos
 pt-BR: Correções de segurança para e-books, SVG, modelos 3D e e-mails, e muitos outros erros corrigidos
-tr: Filee'nin kendi Windows yükleyicisi; ayarlarınız, ön ayarlarınız ve motorlarınız aynen korunur
+tr: EarConvert'nin kendi Windows yükleyicisi; ayarlarınız, ön ayarlarınız ve motorlarınız aynen korunur
 tr: Web tarayıcısından resimleri ve dosya bağlantılarını doğrudan halkanın üzerine sürükleyin
 tr: Halkanın bir arka yüzü var: çevirmek için Tab tuşuna basın veya fare tekerleğini döndürün
 tr: Yeni bir kırpma aracı: tam oradayken oran seçmek için görselin üzerinde A tuşuna basın
@@ -1394,24 +1394,24 @@ tr: E-kitaplar, SVG, 3B modeller ve e-postalar için güvenlik düzeltmeleri ve 
 
 ### New
 
-- **Filee's own installer** (Windows). `Filee-<version>-win-Setup.exe` is now Filee's own installer instead of an Inno
-  Setup one; the download names stay the same. It is one card in Filee's look, in every app language (Windows' display
+- **EarConvert's own installer** (Windows). `EarConvert-<version>-win-Setup.exe` is now EarConvert's own installer instead of an Inno
+  Setup one; the download names stay the same. It is one card in EarConvert's look, in every app language (Windows' display
   language first): **Install**, and **Options** for the language, folder, desktop icon, Explorer menu, starting at
-  sign-in, `filee` on the PATH and the engines to download. While it installs, it shows this version's What's new
-  slides. It installs over Filee 1.x, also from the built-in updater: same folder, your choices and one entry in Apps &
+  sign-in, `earconvert` on the PATH and the engines to download. While it installs, it shows this version's What's new
+  slides. It installs over EarConvert 1.x, also from the built-in updater: same folder, your choices and one entry in Apps &
   Features, with settings, presets and engines kept. The uninstaller asks whether to delete your settings (kept unless
   you say so). Setup checks its files before changing anything and puts everything back if an install fails halfway.
   The usual switches still work (`/SILENT`, `/VERYSILENT`, `/SUPPRESSMSGBOXES`, `/NORESTART`, `/DIR=`, `/LANG=`,
-  `/TASKS=`, `/MERGETASKS=`, `/NOICONS`, `/CURRENTUSER`, `/LOG`), and `/NOLAUNCH` doesn't start Filee at the end.
+  `/TASKS=`, `/MERGETASKS=`, `/NOICONS`, `/CURRENTUSER`, `/LOG`), and `/NOLAUNCH` doesn't start EarConvert at the end.
   Tools that unpacked the old Setup with innounp need the portable zip now.
-- **What's new.** The first time Filee starts after an update, a small window shows the new features as short animated
-  slides (Previous / Next, ← / →, Esc). About → "What's new in Filee 2.0" opens them again. With "Reduce animations"
+- **What's new.** The first time EarConvert starts after an update, a small window shows the new features as short animated
+  slides (Previous / Next, ← / →, Esc). About → "What's new in EarConvert 2.0" opens them again. With "Reduce animations"
   each slide is a still picture.
 - **Files from a web browser.** Hold the shortcut key and drag a picture, a link to a file or a download out of
   Chrome, Edge, Firefox or Safari: the donut opens as it does for your own files, and dropping on a slice saves the
   file and converts it. The Home drop zone takes the same drags. Settings → General → "Files dragged from a browser"
   sets where they are saved (Downloads unless you choose another folder) and can keep only the converted file. A badge
-  over the progress ring shows the download. Filee downloads a link itself, without your browser's sign-in, so a file
+  over the progress ring shows the download. EarConvert downloads a link itself, without your browser's sign-in, so a file
   behind a sign-in has to be saved from the browser first. Web pages, programs and scripts are refused, and nothing is
   run. Attachments dragged out of Outlook and files dragged out of a ZIP in Explorer open the donut too.
 - **The donut's back face** (issue #195). Every donut has a second set of up to 12 slices. While the donut is open,
@@ -1455,7 +1455,7 @@ tr: E-kitaplar, SVG, 3B modeller ve e-postalar için güvenlik düzeltmeleri ve 
 - **Theme** (accent picker by @Mustafa1p, donut opacity by @gtxPrime, `theme.json` by @AkiVonAkira). Settings →
   Theme has a colour picker with a hex field next to the accent swatches, and *Donut toolbar opacity* (10 to 100 %,
   issue #276). Softness rounds the donut's slices too (issue #206). A `theme.json` next to `settings.json` can replace
-  Filee's page, surface, text and status colours (docs/CUSTOM-THEMES.md).
+  EarConvert's page, surface, text and status colours (docs/CUSTOM-THEMES.md).
 - **Reset one donut** (issue #205). *Reset to default* next to *Delete profile* in Settings → Donut toolbar puts a
   built-in donut back as it came, front and back. Your other donuts and your presets stay as they are.
 - **Recent conversions** (by @gtxPrime). Home has a search box over the list, thumbnails of pictures, and *Open file*
@@ -1473,13 +1473,13 @@ tr: E-kitaplar, SVG, 3B modeller ve e-postalar için güvenlik düzeltmeleri ve 
 - **A subfolder only when needed** (issue #259, by @flexeykinDev). With "A subfolder", *Only when a file becomes
   several* saves a single result next to the original and keeps the subfolder for files that become several (a PDF
   split into pages).
-- **Dock and menu bar** (macOS, issue #132, by @SeoJCalive). Settings → General → *Show Filee in the Dock* and *Show
-  Filee in the menu bar*. With both off, opening Filee again brings up its window.
-- **macOS 13** (by @yoamzil). Filee runs on macOS 13 Ventura, not only 14 and newer.
+- **Dock and menu bar** (macOS, issue #132, by @SeoJCalive). Settings → General → *Show EarConvert in the Dock* and *Show
+  EarConvert in the menu bar*. With both off, opening EarConvert again brings up its window.
+- **macOS 13** (by @yoamzil). EarConvert runs on macOS 13 Ventura, not only 14 and newer.
 - **Linux** packages are no longer a preview.
-- **KDE Plasma on Wayland** (experimental, by @IPedrax). With `FILEE_WAYLAND_GESTURES=1`, the drag gesture works on KDE
+- **KDE Plasma on Wayland** (experimental, by @IPedrax). With `EARCONVERT_WAYLAND_GESTURES=1`, the drag gesture works on KDE
   Plasma 6 on Wayland. installer/linux/INSTALL.txt has the steps (the `input` group and a KWin script) and the limits.
-- **Languages.** Filee speaks Spanish (by @danielcastro-dev), Hindi (by @adnan-bhaldar), Japanese (by @sh-ayu),
+- **Languages.** EarConvert speaks Spanish (by @danielcastro-dev), Hindi (by @adnan-bhaldar), Japanese (by @sh-ayu),
   Russian (by @allamitsamara-cmd), Arabic, right to left in every window and in Setup (by @Mustafa1p), and Brazilian
   Portuguese, also for Portuguese from Portugal (by @RaulSKKS). It picks them when Windows, macOS or Linux does. Hindi,
   Japanese and Arabic bring their own fonts, so they show on systems without one.
@@ -1509,7 +1509,7 @@ tr: E-kitaplar, SVG, 3B modeller ve e-postalar için güvenlik düzeltmeleri ve 
 - **Engines without the Visual C++ Redistributable** (Windows, issue #248). rhwp, unhwp and LibreOffice now come with
   the runtime files they need, so HWP conversions no longer fail with "exit -1073741515" on a PC without them. When
   such a file is missing anyway, the message says what to install.
-- **Automatic language** (by @flexeykinDev). Filee follows the display language you chose in Windows, not the
+- **Automatic language** (by @flexeykinDev). EarConvert follows the display language you chose in Windows, not the
   language Windows was installed in.
 
 ### Fixed
@@ -1523,11 +1523,11 @@ tr: E-kitaplar, SVG, 3B modeller ve e-postalar için güvenlik düzeltmeleri ve 
 - An empty file (0 bytes, such as a DOCX made with "New" in Explorer) failed with "Central Directory corrupt". The
   message now says the file is empty, and an empty PDF no longer breaks a merge (issue #157).
 - Some DOCX files (from Tencent Docs, for example) failed with "source file could not be loaded" through LibreOffice.
-  Filee tries again from a cleaned-up copy (issue #141).
-- On macOS, Finder replacements such as QSpace Pro couldn't hand files to Filee, and a donut opened from another
+  EarConvert tries again from a cleaned-up copy (issue #141).
+- On macOS, Finder replacements such as QSpace Pro couldn't hand files to EarConvert, and a donut opened from another
   launch could close at once (issue #160).
 - With FFmpeg installed, audio presets counted as available for pictures, which would have made silent files.
-- The donut could sit on a frosted rectangle (issue #269). Filee now takes away a backdrop another program puts on its
+- The donut could sit on a frosted rectangle (issue #269). EarConvert now takes away a backdrop another program puts on its
   windows, and the log says how transparent windows are drawn.
 - On Linux and macOS, converting a document to PDF that names a font that isn't installed could break other
   conversions running at the same time.
@@ -1549,8 +1549,8 @@ ko: 일부 SVG가 변환되지 않던 문제와 드롭다운 오류를 고쳤어
 en: Convert PDF to PowerPoint, or to a smaller PDF
 en: Save every frame of a video as pictures
 en: Encode video faster on the graphics chip
-en: Filee gives memory back after conversions and stays light in the tray
-en: Choose whether closing the window keeps Filee in the tray or quits
+en: EarConvert gives memory back after conversions and stays light in the tray
+en: Choose whether closing the window keeps EarConvert in the tray or quits
 en: Polish translation
 en: Fixed some SVGs that couldn't be converted and an error in dropdowns
 zh: 可以将 PDF 转为 PowerPoint，或压缩为更小的 PDF
@@ -1563,8 +1563,8 @@ zh: 修复了部分 SVG 无法转换的问题和下拉列表的错误
 pl: Konwersja PDF do PowerPointa lub do mniejszego PDF
 pl: Zapis każdej klatki wideo jako obrazów
 pl: Szybsze kodowanie wideo na karcie graficznej
-pl: Filee oddaje pamięć po konwersjach i mniej obciąża zasobnik
-pl: Wybór, czy zamknięcie okna zostawia Filee w zasobniku, czy je zamyka
+pl: EarConvert oddaje pamięć po konwersjach i mniej obciąża zasobnik
+pl: Wybór, czy zamknięcie okna zostawia EarConvert w zasobniku, czy je zamyka
 pl: Język polski
 pl: Naprawiono niektóre pliki SVG, których nie dało się przekonwertować, i błąd w listach rozwijanych
 -->
@@ -1586,13 +1586,13 @@ pl: Naprawiono niektóre pliki SVG, których nie dało się przekonwertować, i 
 - **Hardware video encoding** (issue #100). *Use hardware acceleration (graphics chip)* in a video preset encodes
   H.264 and HEVC with NVENC, Quick Sync, AMF, VideoToolbox or VA-API: much faster and lighter on power, slightly larger
   at the same quality. Without a usable chip, the video is encoded as before. Off by default.
-- **Closing the window** (issue #111). The first time you close the main window, Filee asks whether to keep running in
+- **Closing the window** (issue #111). The first time you close the main window, EarConvert asks whether to keep running in
   the tray or quit, with "Don't ask again". Settings → General → "When I close the window" changes it later.
-- **Request a format** (issue #117). When you bring files Filee can't read to the donut, or a conversion fails for
+- **Request a format** (issue #117). When you bring files EarConvert can't read to the donut, or a conversion fails for
   that reason, *Request this format* opens a GitHub form with the extension filled in (only the extension, never a
   file name). Encrypted or copy-protected (DRM) files can't be converted, whatever their format.
 - **Ubuntu 22.04** (issue #102). The Linux packages run on Ubuntu 22.04 and newer again, global gestures included.
-- **Polish** (by @rafek1241). Filee speaks Polish, and picks it when Windows, macOS or Linux does.
+- **Polish** (by @rafek1241). EarConvert speaks Polish, and picks it when Windows, macOS or Linux does.
 - **Other file managers** (issue #124). Gestures set to "File managers and desktop" also start over Files, Directory
   Opus, Total Commander, XYplorer, OneCommander, Q-Dir and FreeCommander, not only Explorer.
 - **calibre for e-book PDFs** (issue #127). With calibre installed and moved above the HWPX writer in Settings →
@@ -1600,12 +1600,12 @@ pl: Naprawiono niektóre pliki SVG, których nie dało się przekonwertować, i 
 
 ### Improved
 
-- **Memory** (issue #119). Half a minute after the last conversion Filee gives the memory back: Task Manager shows it
+- **Memory** (issue #119). Half a minute after the last conversion EarConvert gives the memory back: Task Manager shows it
   at a few tens of MB in the tray instead of several hundred. Closing the main window releases it; it opens again where
   and on the page you left it.
-- **Running as administrator** (issue #99). Explorer can't drop files on a Filee that runs as administrator or use its
-  menu. Filee now notices it, says so on Home, and offers *Restart without administrator rights*. A second launch that
-  can't reach the running Filee says why instead of quitting silently.
+- **Running as administrator** (issue #99). Explorer can't drop files on a EarConvert that runs as administrator or use its
+  menu. EarConvert now notices it, says so on Home, and offers *Restart without administrator rights*. A second launch that
+  can't reach the running EarConvert says why instead of quitting silently.
 
 ### Fixed
 
@@ -1614,7 +1614,7 @@ pl: Naprawiono niektóre pliki SVG, których nie dało się przekonwertować, i 
 - Pressing Ctrl+Space twice in a dropdown, or Ctrl+clicking the selected item, showed an error (issue #107).
 - Long e-books to PDF stopped at 95 % after two minutes (issue #127): the time limit now grows with the text, up to
   an hour.
-- "Retry gestures" could leave gestures dead while Filee said they were running (by @leishifu666).
+- "Retry gestures" could leave gestures dead while EarConvert said they were running (by @leishifu666).
 - calibre couldn't be downloaded on macOS and Linux: it now comes from calibre's own server.
 
 ## 1.11.0
@@ -1670,7 +1670,7 @@ zh: 修复了 HWP 转 PDF 时表格内的表格位置偏下的问题
   - With LibreOffice: ClarisWorks, MacWrite, T602, Pocket Word and flat OpenDocument files are read, OTT, OTS, OTP,
     FODT and XLT written, SVG → EMF/WMF and one PDF page → SVG.
   - E-books: KEPUB for Kobo readers, built in.
-- **Sponsor.** "Sponsor" in the sidebar and the About page opens the ways to support Filee (GitHub Sponsors, Patreon,
+- **Sponsor.** "Sponsor" in the sidebar and the About page opens the ways to support EarConvert (GitHub Sponsors, Patreon,
   Ko-fi, PayPal, Fairy), and sponsors are thanked on the About page.
 
 ### Changed
@@ -1682,8 +1682,8 @@ zh: 修复了 HWP 转 PDF 时表格内的表格位置偏下的问题
 ### Fixed
 
 - **Desktop icons that stopped reacting to clicks.** After a conversion through the donut, a Ctrl+drag that brought no
-  files (selecting icons on the desktop, dragging a folder) could leave Filee's invisible drag window over the desktop,
-  catching clicks until Filee quit. A donut opened from Explorer's menu on Windows 10 also closes with Esc and clicks
+  files (selecting icons on the desktop, dragging a folder) could leave EarConvert's invisible drag window over the desktop,
+  catching clicks until EarConvert quit. A donut opened from Explorer's menu on Windows 10 also closes with Esc and clicks
   elsewhere again.
 - **Tables inside a table cell in HWP → PDF** (issue #49). A table placed in a table cell was drawn too low, over the
   paragraph below it, when the file was HWP (HWPX was fine).
@@ -1696,15 +1696,15 @@ zh: 修复了 HWP 转 PDF 时表格内的表格位置偏下的问题
 level: recommended
 ko: 서명·도장·로고의 단색 배경을 투명하게 만드는 "배경 제거" 프리셋이 생겼어요
 ko: 자동 변환 폴더에서 하위 폴더의 파일은 결과도 같은 하위 폴더에 저장돼요
-ko: Filee가 켜지는 중에 연 파일이나 업데이트 요청이 사라지던 문제를 고쳤어요
+ko: EarConvert가 켜지는 중에 연 파일이나 업데이트 요청이 사라지던 문제를 고쳤어요
 ko: 보안 업데이트: PDF 처리에 쓰는 .NET 암호화 라이브러리를 최신 버전으로 바꿨어요
 en: A "Remove background" preset makes the plain backdrop of signatures, stamps and logos transparent
 en: Watch folders keep the subfolders of their files in the output folder
-en: Files opened, or an update started, while Filee is still starting are no longer lost
+en: Files opened, or an update started, while EarConvert is still starting are no longer lost
 en: Security update: the .NET cryptography library used for PDFs is updated
 zh: 新增"去除背景"预设，可将签名、印章、标志的纯色背景变为透明
 zh: 自动转换文件夹会在输出中保留文件所在的子文件夹
-zh: 修复了 Filee 启动过程中打开的文件或更新请求丢失的问题
+zh: 修复了 EarConvert 启动过程中打开的文件或更新请求丢失的问题
 zh: 安全更新：处理 PDF 所用的 .NET 加密库已更新
 -->
 
@@ -1720,13 +1720,13 @@ zh: 安全更新：处理 PDF 所用的 .NET 加密库已更新
 
 - **Watch folders keep subfolders** (issue #72, by @SeoJCalive). With "Include subfolders", files from
   `Inbox\2025\scans` now go to `converted\2025\scans` instead of all into `converted` (where files of the same name
-  became `a (2).pdf`), the way originals are already moved. `filee watch` does the same.
+  became `a (2).pdf`), the way originals are already moved. `earconvert watch` does the same.
 
 ### Fixed
 
-- **Starting Filee again while it is still starting.** Files opened from the right-click menu or Send To, or the
-  installer's request to close Filee for an update, were lost when Filee took more than a few seconds to start (a
-  slow or busy computer). They now wait until Filee is ready.
+- **Starting EarConvert again while it is still starting.** Files opened from the right-click menu or Send To, or the
+  installer's request to close EarConvert for an update, were lost when EarConvert took more than a few seconds to start (a
+  slow or busy computer). They now wait until EarConvert is ready.
 - **Security update.** The .NET cryptography library PDFsharp uses (System.Security.Cryptography.Pkcs) is updated to
   10.0.13, which fixes two denial-of-service advisories (CVE-2026-84008, CVE-2026-70162).
 
@@ -1756,7 +1756,7 @@ zh: 更新通知会显示重要程度和更新内容
 - **Update notices say how much an update matters.** The card names the update required, recommended or optional and
   lists what it changes in one line each, in the app's language (for someone a few versions behind, every version in
   between). Optional updates no longer bring up the card, only the sidebar button; required ones show it every time
-  Filee starts.
+  EarConvert starts.
 - **LibreOffice for Word and Excel → PDF** (issue #66). Settings → Engines → "When LibreOffice is installed" has two
   new switches, off by default: "Word documents → PDF" (DOCX, DOC, ODT, RTF, laid out as in Word, with Chinese and
   Japanese punctuation rules) and "Spreadsheets → PDF" (XLSX, XLS, ODS, CSV, with the workbook's print area and page
@@ -1766,10 +1766,10 @@ zh: 更新通知会显示重要程度和更新内容
 
 - **Excel page breaks** (issue #67). XLSX → PDF starts a new page where a page break was set in Excel (Page Layout →
   Breaks), with frozen header rows repeated at the top. This works without LibreOffice.
-- **Fonts for every language in PDFs** (issue #64). Markdown, text, HTML and other documents Filee turns into PDF used
+- **Fonts for every language in PDFs** (issue #64). Markdown, text, HTML and other documents EarConvert turns into PDF used
   Korean fonts, so Chinese text mixed two fonts character by character. Chinese (Simplified or Traditional) and
   Japanese text now gets a Chinese or Japanese font already on the computer (e.g. Microsoft YaHei), and text in other
-  scripts (Russian, Greek, Thai, Arabic, …) a font that has all its characters. Filee does not download or ship fonts.
+  scripts (Russian, Greek, Thai, Arabic, …) a font that has all its characters. EarConvert does not download or ship fonts.
 - **한글 boxes and equations in PDFs** (issue #65). In HWP / HWPX → PDF:
   - Boxes inside a text box (the "보기" box of an exam paper) came out narrow, with their content clipped and pictures
     shrunk. They now have the size 한글 shows.
@@ -1786,7 +1786,7 @@ zh: 更新通知会显示重要程度和更新内容
   the progress card in the bottom-right corner, the card appeared twice.
 - **Blank PDF pages with variable fonts** (issue #61). A Word or 한글 document whose font is installed as a variable
   OpenType font with CFF2 outlines, such as Source Han Serif VF (思源宋体 VF), became a PDF without text. Such a font is
-  now replaced by a similar font already on the computer (e.g. SimSun for Simplified Chinese serif text). Filee does
+  now replaced by a similar font already on the computer (e.g. SimSun for Simplified Chinese serif text). EarConvert does
   not download or ship fonts.
 
 ## 1.10.1
@@ -1798,7 +1798,7 @@ zh: 更新通知会显示重要程度和更新内容
   - **Cut the blank space above and below each page.** The pages follow each other without wide white gaps; about
     4 mm stays around the content.
   - **Split into several images when the stack is too tall for the format.** JPG holds up to 65,500 px and WebP
-    16,383 px. Instead of shrinking the long image to fit, Filee writes several (name_1, name_2, …), split between
+    16,383 px. Instead of shrinking the long image to fit, EarConvert writes several (name_1, name_2, …), split between
     pages, at full size.
 - **Resize to a width.** "Set the width" next to "Scale by percent" and "Limit the long edge" makes images, and long
   images, a given number of pixels wide (e.g. 800 or 1200). Smaller images are left as they are.
@@ -1822,10 +1822,10 @@ zh: 更新通知会显示重要程度和更新内容
   in black. Only photos over about 36 megapixels (48 MP phone cameras) are scaled down, to the largest picture H.264
   and VP9 players decode. Animated GIF/WebP and PDF pages still become a moving video or a slideshow.
 - **MOV ↔ MP4 without quality loss.** When the new format can hold the video and sound as they are, like an iPhone
-  video (HEVC or H.264 with AAC) going from MOV to MP4, Filee now only rewraps them instead of re-encoding: nothing
+  video (HEVC or H.264 with AAC) going from MOV to MP4, EarConvert now only rewraps them instead of re-encoding: nothing
   is lost, HDR and 10-bit colour stay, and it takes seconds. The same goes for MKV, WebM and TS. Choosing a smaller
   size (e.g. 720p), another audio bitrate or quality **Small** still re-encodes.
-- **Save images as HEIC** (with FFmpeg). Any image Filee reads → HEIC, the format iPhones take photos in: about a
+- **Save images as HEIC** (with FFmpeg). Any image EarConvert reads → HEIC, the format iPhones take photos in: about a
   quarter of a JPG's size at the same quality, stored in 512-pixel tiles like a phone photo, upright, with the colour
   profile and Exif kept. The **HEIC** preset is on the Presets page (quality 80); add it to a donut to use it.
   Transparent areas are filled with the preset's background colour.
@@ -1834,7 +1834,7 @@ zh: 更新通知会显示重要程度和更新内容
 
 ### New
 
-- **Engine updates.** When a Filee update brings a newer version of an engine you downloaded (FFmpeg, LibreOffice,
+- **Engine updates.** When a EarConvert update brings a newer version of an engine you downloaded (FFmpeg, LibreOffice,
   Pandoc, Ghostscript, calibre), a card in the bottom-right corner says so once per version, and Settings → Engines
   shows "New version" with an **Update** button. Engines you never installed are left alone, and the card follows
   "Check for updates automatically".
@@ -1856,9 +1856,9 @@ zh: 更新通知会显示重要程度和更新内容
 
 ### New
 
-- **Sponsor Filee.** Filee stays free; if it helps you, you can now support its development. **Sponsor** sits at the
+- **Sponsor EarConvert.** EarConvert stays free; if it helps you, you can now support its development. **Sponsor** sits at the
   bottom of the navigation next to **GitHub**, above the version, and on the About page next to Star and Report. It
-  opens Fairy when Filee is in Korean (Korean cards and easy-pay) and GitHub Sponsors in other languages.
+  opens Fairy when EarConvert is in Korean (Korean cards and easy-pay) and GitHub Sponsors in other languages.
 
 ## 1.8.0
 
@@ -1891,8 +1891,8 @@ zh: 更新通知会显示重要程度和更新内容
 
 ### Documentation
 
-- docs/ENGINES.md said Filee never uses engines installed on the computer. It does, as the last choice after a copy
-  you picked and Filee's own: that is how FFmpeg and Ghostscript are found on macOS. The order is now described.
+- docs/ENGINES.md said EarConvert never uses engines installed on the computer. It does, as the last choice after a copy
+  you picked and EarConvert's own: that is how FFmpeg and Ghostscript are found on macOS. The order is now described.
 
 ## 1.7.2
 
@@ -1909,25 +1909,25 @@ zh: 更新通知会显示重要程度和更新内容
 
 - Moving the pointer from one slice of the donut to another no longer makes the slice it left flash in the accent
   colour as its highlight fades.
-- After Filee sat unused for a long time, the donut could take seconds to appear or open without its animation. A
+- After EarConvert sat unused for a long time, the donut could take seconds to appear or open without its animation. A
   frame the animation waited for could get lost; the donut now asks again and, if frames still don't come, shows
   itself fully open.
 - With "Reduce animations" following Windows, a moment when Windows reported animations off (a remote session,
-  waking from sleep) could switch them off in Filee until the setting was changed. Filee reads the Windows setting
+  waking from sleep) could switch them off in EarConvert until the setting was changed. EarConvert reads the Windows setting
   again whenever the donut or the main window opens.
 
 ## 1.7.0
 
 ### macOS and Linux (preview)
 
-- Filee runs on macOS 14 or later (Apple silicon and Intel) and on Linux (x64 and ARM64). Download the package for
+- EarConvert runs on macOS 14 or later (Apple silicon and Intel) and on Linux (x64 and ARM64). Download the package for
   your system from this release and run `install.sh` in it. These are previews: the macOS app isn't notarized yet,
   so macOS asks you to allow it once under System Settings → Privacy & Security.
-- macOS: hold Option and drag files to open the donut. Filee asks for the Accessibility permission the gesture needs
-  and starts it as soon as you switch Filee on. "Convert with Filee" is in Finder's right-click menu.
+- macOS: hold Option and drag files to open the donut. EarConvert asks for the Accessibility permission the gesture needs
+  and starts it as soon as you switch EarConvert on. "Convert with EarConvert" is in Finder's right-click menu.
 - Linux: the drag gesture works in an X11 session (on Ubuntu, "Ubuntu on Xorg" on the login screen). On Wayland, use
   the drop zone and the right-click action in Nautilus, Nemo, Thunar or Dolphin.
-- FFmpeg and Ghostscript come from Homebrew on macOS and from your distribution's packages on Linux. Filee finds them
+- FFmpeg and Ghostscript come from Homebrew on macOS and from your distribution's packages on Linux. EarConvert finds them
   by itself.
 
 ### New
@@ -1968,7 +1968,7 @@ zh: 更新通知会显示重要程度和更新内容
 ### Fixes
 
 - Converting audio to Opus or Ogg Vorbis now keeps the album art. FFmpeg can't put a picture into those files, so
-  Filee writes it the way they store pictures (a METADATA_BLOCK_PICTURE tag); title, artist and the other tags stay
+  EarConvert writes it the way they store pictures (a METADATA_BLOCK_PICTURE tag); title, artist and the other tags stay
   too. Matroska audio (MKA) gets the album art as a cover attachment.
 
 ## 1.5.1
@@ -1978,20 +1978,20 @@ zh: 更新通知会显示重要程度和更新内容
 - Sometimes, after Ctrl+drag opened the donut, the format under the dragged files didn't light up and dropping
   didn't pick it, until a while later. The donut's animation could wait forever for a frame that never came; it now
   starts again after a quarter of a second.
-- Each drag over the donut writes one line to the log (`%APPDATA%\Filee\logs`), so if a donut ever ignores a drag
+- Each drag over the donut writes one line to the log (`%APPDATA%\EarConvert\logs`), so if a donut ever ignores a drag
   again, the log shows whether the drag reached it.
 
 ## 1.5.0
 
 ### FFmpeg, calibre and the others you already have are used by themselves
 
-- Filee now finds FFmpeg, calibre, Pandoc, Ghostscript and LibreOffice that are already on your PC, without asking
+- EarConvert now finds FFmpeg, calibre, Pandoc, Ghostscript and LibreOffice that are already on your PC, without asking
   you to download them: on the PATH (Scoop's shims included) or where their installers put them (LibreOffice,
   calibre and Ghostscript under Program Files). Settings → Engines shows "Found on this PC" and the folder.
-- If that copy is older than the version Filee is tested with, Settings → Engines recommends an update. It keeps
+- If that copy is older than the version EarConvert is tested with, Settings → Engines recommends an update. It keeps
   working; most conversions don't need the newest version.
-- Order: a copy you chose with **Use my copy…**, then Filee's own download (if you installed it), then one found on
-  the PC. **Install** is still there if you'd rather use Filee's tested copy. **Check again** searches again after
+- Order: a copy you chose with **Use my copy…**, then EarConvert's own download (if you installed it), then one found on
+  the PC. **Install** is still there if you'd rather use EarConvert's tested copy. **Check again** searches again after
   you install something.
 
 ### One multi-page TIFF
@@ -2012,12 +2012,12 @@ zh: 更新通知会显示重要程度和更新内容
 ### Updates install themselves
 
 - In an installed copy, **Update** (bottom of the menu, tray menu, the update notice, Settings → General) now
-  downloads the new installer inside Filee, checks it against the release's SHA-256 file and runs it without the setup
-  wizard. Setup closes Filee, updates it, keeps your settings and engines and starts Filee again. Windows asks for
+  downloads the new installer inside EarConvert, checks it against the release's SHA-256 file and runs it without the setup
+  wizard. Setup closes EarConvert, updates it, keeps your settings and engines and starts EarConvert again. Windows asks for
   administrator rights once.
 - The sidebar, tray menu, Settings → General and the notice show the download progress.
 - If the download or the installer fails (no connection, a file that doesn't match its checksum, an installer
-  that won't start), Filee tells you, and after OK it opens filee.sh so you can download the new version there.
+  that won't start), EarConvert tells you, and after OK it opens earconvert.sh so you can download the new version there.
 - The portable copy still opens the release page: download the new ZIP and unpack it over the old folder.
 - Updating **to** 1.4.0 from an older version still goes the old way. From 1.4.0 on, it's one click.
 
@@ -2035,16 +2035,16 @@ zh: 更新通知会显示重要程度和更新内容
   preset (photos, videos, PDFs, archive conversions).
 - Not when several files become one (merged PDF, several files packed into one ZIP): that file has no single original.
 - The per-preset option from 1.3.1 stays, for keeping dates with some presets only.
-- The `filee` command follows the default save location and this switch too.
+- The `earconvert` command follows the default save location and this switch too.
 
 ### Use the engines you already have
 
 - Settings → Engines → **Use my copy…** next to FFmpeg, calibre, Pandoc, Ghostscript and LibreOffice. Pick the
-  program (`ffmpeg.exe`, `ebook-convert.exe`, `pandoc.exe`, `gswin64c.exe` or `soffice.exe`) and Filee uses it
+  program (`ffmpeg.exe`, `ebook-convert.exe`, `pandoc.exe`, `gswin64c.exe` or `soffice.exe`) and EarConvert uses it
   instead of downloading its own. **Stop using it** goes back.
 - FFmpeg needs `ffprobe.exe` in the same folder (most builds have both). Picking a build's main folder finds its
   `bin` folder too.
-- The `filee` command uses the same copies.
+- The `earconvert` command uses the same copies.
 
 ## 1.3.1
 
@@ -2068,17 +2068,17 @@ zh: 更新通知会显示重要程度和更新内容
 
 ## 1.3.0
 
-### The `filee` command line
+### The `earconvert` command line
 
-- Setup can add the `filee` command to PATH. `filee convert` converts files, wildcards (`*.heic`) and folders with
-  `--to <format>` or one of your presets; `filee watch` converts files that land in a folder; `filee formats` and
-  `filee presets` list what's available.
+- Setup can add the `earconvert` command to PATH. `earconvert convert` converts files, wildcards (`*.heic`) and folders with
+  `--to <format>` or one of your presets; `earconvert watch` converts files that land in a folder; `earconvert formats` and
+  `earconvert presets` list what's available.
 - `--json` prints the result for scripts. Exit codes: 0 all converted, 1 some failed, 2 wrong arguments or a missing
-  file, 3 nothing to convert. Guide: https://filee.sh/cli/
+  file, 3 nothing to convert. Guide: https://earconvert.sh/cli/
 
 ### Watch folders
 
-- A new **Watch folders** page: files that land in a folder you choose are converted while Filee runs, once
+- A new **Watch folders** page: files that land in a folder you choose are converted while EarConvert runs, once
   downloads and copies are complete. Keep the originals, or move them to an `originals` folder so the folder works
   like an inbox.
 
@@ -2088,5 +2088,5 @@ zh: 更新通知会显示重要程度和更新内容
 
 ### Fixes
 
-- Ctrl+drag stopped working after the Photos app had been opened, until Filee was restarted. The donut now stays on
+- Ctrl+drag stopped working after the Photos app had been opened, until EarConvert was restarted. The donut now stays on
   top of other windows.

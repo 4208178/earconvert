@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://filee.sh"><img src="../../docs/media/banner-en.jpg" alt="ফাইলি: টেনে এনে ছেড়ে দিন, রূপান্তর শেষ।" width="100%"></a>
+  <a href="https://earconvert.sh"><img src="../../docs/media/banner-en.jpg" alt="ফাইলি: টেনে এনে ছেড়ে দিন, রূপান্তর শেষ।" width="100%"></a>
 </p>
 
 <p align="center">
@@ -8,18 +8,18 @@
 </p>
 
 <p align="center">
-  <a href="https://filee.sh"><b>ওয়েবসাইট</b></a> ·
-  <a href="https://github.com/KnifeLemon/Filee/releases/latest"><b>ডাউনলোড</b></a> ·
-  <a href="https://www.linkedin.com/company/filee-sh/"><b>LinkedIn</b></a> ·
+  <a href="https://earconvert.sh"><b>ওয়েবসাইট</b></a> ·
+  <a href="https://github.com/KnifeLemon/EarConvert/releases/latest"><b>ডাউনলোড</b></a> ·
+  <a href="https://www.linkedin.com/company/earconvert-sh/"><b>LinkedIn</b></a> ·
   <a href="#ইনস্টল">ইনস্টল</a> ·
   <a href="#কমান্ড-লাইন">কমান্ড লাইন</a> ·
   <a href="#ডেভেলপমেন্ট">ডেভেলপমেন্ট</a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/KnifeLemon/Filee/actions/workflows/ci.yml"><img src="https://github.com/KnifeLemon/Filee/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/KnifeLemon/Filee/releases/latest"><img src="https://img.shields.io/github/v/release/KnifeLemon/Filee?color=7F77DD&label=release" alt="সর্বশেষ রিলিজ"></a>
-  <a href="https://github.com/KnifeLemon/Filee/releases"><img src="https://img.shields.io/github/downloads/KnifeLemon/Filee/total?color=1D9E75" alt="ডাউনলোড"></a>
+  <a href="https://github.com/KnifeLemon/EarConvert/actions/workflows/ci.yml"><img src="https://github.com/KnifeLemon/EarConvert/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/KnifeLemon/EarConvert/releases/latest"><img src="https://img.shields.io/github/v/release/KnifeLemon/EarConvert?color=7F77DD&label=release" alt="সর্বশেষ রিলিজ"></a>
+  <a href="https://github.com/KnifeLemon/EarConvert/releases"><img src="https://img.shields.io/github/downloads/KnifeLemon/EarConvert/total?color=1D9E75" alt="ডাউনলোড"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-3C3489" alt="Windows 10 | 11">
   <img src="https://img.shields.io/badge/Linux-x64%20%7C%20ARM64-3C3489" alt="Linux x64 | ARM64">
   <img src="https://img.shields.io/badge/macOS-preview-534AB7" alt="macOS প্রিভিউ">
@@ -27,9 +27,9 @@
 </p>
 
 <p align="center">
-  <a href="https://trendshift.io/repositories/276987"><img src="https://trendshift.io/api/badge/trendshift/repositories/276987/weekly?language=C%23&v=2" alt="Filee: #1 C# repository of the week on Trendshift" width="250" height="55"></a>
-  <a href="https://trendshift.io/repositories/276987"><img src="https://trendshift.io/api/badge/trendshift/repositories/276987/daily?language=C%23&v=2" alt="Filee: #1 C# repository of the day on Trendshift" width="250" height="55"></a>
-  <a href="https://hellogithub.com/repository/KnifeLemon/Filee" target="_blank"><img src="https://abroad.hellogithub.com/v1/widgets/recommend.svg?rid=0847caedd5bd4077a70b90f83afdf83c&claim_uid=jAlIvVMhn0kcEsU" alt="Featured｜HelloGitHub" width="250" height="54" /></a>
+  <a href="https://trendshift.io/repositories/276987"><img src="https://trendshift.io/api/badge/trendshift/repositories/276987/weekly?language=C%23&v=2" alt="EarConvert: #1 C# repository of the week on Trendshift" width="250" height="55"></a>
+  <a href="https://trendshift.io/repositories/276987"><img src="https://trendshift.io/api/badge/trendshift/repositories/276987/daily?language=C%23&v=2" alt="EarConvert: #1 C# repository of the day on Trendshift" width="250" height="55"></a>
+  <a href="https://hellogithub.com/repository/KnifeLemon/EarConvert" target="_blank"><img src="https://abroad.hellogithub.com/v1/widgets/recommend.svg?rid=0847caedd5bd4077a70b90f83afdf83c&claim_uid=jAlIvVMhn0kcEsU" alt="Featured｜HelloGitHub" width="250" height="54" /></a>
 </p>
 
 <p align="center">
@@ -68,7 +68,7 @@
     <td width="33%" valign="top">
       <b>আপনার কম্পিউটারে নিরাপদ</b><br>
       কোনো কিছুই ইন্টারনেটে আপলোড করা হয় না।
-      Filee অফলাইনে কাজ করে এবং ফলাফল মূল ফাইলের পাশেই সংরক্ষণ করে।
+      EarConvert অফলাইনে কাজ করে এবং ফলাফল মূল ফাইলের পাশেই সংরক্ষণ করে।
     </td>
   </tr>
 </table>
@@ -76,51 +76,51 @@
 ## কার্যপদ্ধতি দেখুন
 
 <p align="center">
-  <a href="https://filee.sh"><img src="../../docs/media/demo-en.webp" alt="Ctrl চেপে trip.jpg টেনে আনা হচ্ছে: কার্সারে ফরম্যাটের একটি ডোনাট খোলে, ফাইলটি PNG-র ওপর ছেড়ে দেওয়া হয়, একটি প্রোগ্রেস রিং সম্পন্ন হয় এবং trip.png প্রদর্শিত হয়" width="820"></a><br>
-  <sub>২৭ সেকেন্ডের ভিডিওটি দেখুন এবং <a href="https://filee.sh">filee.sh</a>-এ ইন্টারঅ্যাক্টিভ ডেমোটি চালিয়ে দেখুন</sub>
+  <a href="https://earconvert.sh"><img src="../../docs/media/demo-en.webp" alt="Ctrl চেপে trip.jpg টেনে আনা হচ্ছে: কার্সারে ফরম্যাটের একটি ডোনাট খোলে, ফাইলটি PNG-র ওপর ছেড়ে দেওয়া হয়, একটি প্রোগ্রেস রিং সম্পন্ন হয় এবং trip.png প্রদর্শিত হয়" width="820"></a><br>
+  <sub>২৭ সেকেন্ডের ভিডিওটি দেখুন এবং <a href="https://earconvert.sh">earconvert.sh</a>-এ ইন্টারঅ্যাক্টিভ ডেমোটি চালিয়ে দেখুন</sub>
 </p>
 
 ## ইনস্টল
 
-[Releases](https://github.com/KnifeLemon/Filee/releases/latest) থেকে ডাউনলোড করুন।
+[Releases](https://github.com/KnifeLemon/EarConvert/releases/latest) থেকে ডাউনলোড করুন।
 
 <a href="https://apps.microsoft.com/detail/XPDCN05L89WS0C?referrer=appbadge&cid=github&mode=full"><img src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Microsoft Store" width="200"></a>
 
 অথবা WinGet দিয়ে:
 
 ```powershell
-winget install KnifeLemon.Filee
+winget install KnifeLemon.EarConvert
 ```
 
-- **Windows 10/11**: `Filee-<version>-win-Setup.exe` চালান, অথবা `win-Portable.zip` আনজিপ করে `Filee.exe` চালান।
+- **Windows 10/11**: `EarConvert-<version>-win-Setup.exe` চালান, অথবা `win-Portable.zip` আনজিপ করে `EarConvert.exe` চালান।
   - Windows on ARM পিসিতে (Settings → System → About-এ "ARM-based processor" লেখা থাকে) এর বদলে `win-arm64-Setup.exe` বা `win-arm64-Portable.zip` নিন: এটি x64 ইমুলেশনে নয়, সরাসরি নেটিভভাবে চলে।
-  - Setup হলো Filee-র নিজস্ব ইনস্টলার, Filee-র বিভিন্ন ভাষায় উপলব্ধ, এবং কম্পিউটারে অন্য কিছুর প্রয়োজন পড়ে না।
-  - এটি Explorer মেনু, সাইন-ইনের সময় স্বয়ংক্রিয় চালু, `filee` কমান্ড এবং ঐচ্ছিক ইঞ্জিনগুলো যোগ করতে পারে।
+  - Setup হলো EarConvert-র নিজস্ব ইনস্টলার, EarConvert-র বিভিন্ন ভাষায় উপলব্ধ, এবং কম্পিউটারে অন্য কিছুর প্রয়োজন পড়ে না।
+  - এটি Explorer মেনু, সাইন-ইনের সময় স্বয়ংক্রিয় চালু, `earconvert` কমান্ড এবং ঐচ্ছিক ইঞ্জিনগুলো যোগ করতে পারে।
   - সাইলেন্ট ইনস্টলেশন Inno Setup-এর সুইচগুলো সমর্থন করে (`/VERYSILENT /SUPPRESSMSGBOXES`)।
 - **macOS 13+** (প্রিভিউ): `osx-arm64` বা `osx-x64` প্যাকেজটি আনপ্যাক করুন এবং `./install.sh` চালান।
-  - অথবা `.dmg` ফাইলটি খুলে Filee-কে Applications ফোল্ডারে টেনে আনুন (`install.sh`-এর সাথে `filee` কমান্ড আসে)।
+  - অথবা `.dmg` ফাইলটি খুলে EarConvert-কে Applications ফোল্ডারে টেনে আনুন (`install.sh`-এর সাথে `earconvert` কমান্ড আসে)।
   - বিল্ডটি এখনও নোটারাইজ করা হয়নি, তাই System Settings → Privacy & Security → **Open Anyway** দিয়ে প্রথমবার চালুর অনুমতি দিন।
 - **Linux x64/ARM64** (Ubuntu 22.04+): প্যাকেজটি আনপ্যাক করুন এবং `./install.sh` চালান (রুট পারমিশন লাগে না, Python 3 প্রয়োজন)।
   - ড্র্যাগ জেসচারের জন্য X11 প্রয়োজন।
     Wayland-এ ড্রপ জোন এবং ফাইল ম্যানেজারের রাইট-ক্লিক মেনু ব্যবহার করুন।
 
-Filee এর মেনুতে নতুন রিলিজ প্রদর্শন করে এবং আপনার সেটিংস ও ইঞ্জিনগুলো অক্ষুণ্ণ রেখে নিজে আপডেট হয়।
+EarConvert এর মেনুতে নতুন রিলিজ প্রদর্শন করে এবং আপনার সেটিংস ও ইঞ্জিনগুলো অক্ষুণ্ণ রেখে নিজে আপডেট হয়।
 আপডেটের পর কয়েকটি স্লাইডের মাধ্যমে নতুন কী যুক্ত হয়েছে তা দেখানো হয়।
 
-**Windows: Filee চালু হচ্ছে না (কোনো উইন্ডো নেই, কোনো ত্রুটি নেই)?**
+**Windows: EarConvert চালু হচ্ছে না (কোনো উইন্ডো নেই, কোনো ত্রুটি নেই)?**
 এমনটি ঘটে অনেকদিন আপডেট না হওয়া Windows 10-এ, এমন পিসিতে যার প্রসেসর Hardware-enforced Stack Protection (CET) সমর্থন করে।
-Windows সেই সুরক্ষা চালু করে কিন্তু .NET-এর প্রয়োজনীয় একটি উপাদান অনুপস্থিত থাকে, ফলে Filee এবং Setup সাথে সাথে বন্ধ হয়ে যায়।
+Windows সেই সুরক্ষা চালু করে কিন্তু .NET-এর প্রয়োজনীয় একটি উপাদান অনুপস্থিত থাকে, ফলে EarConvert এবং Setup সাথে সাথে বন্ধ হয়ে যায়।
 
 - **সুপারিশ:** উপলব্ধ Windows আপডেটগুলো ইনস্টল করুন (সর্বশেষ কিউমুলেটিভ আপডেট)।
-- **যদি আপডেট করা সম্ভব না হয়:** কেবল Filee-র জন্য সুরক্ষাটি বন্ধ করলে সাধারণত কাজ করে।
+- **যদি আপডেট করা সম্ভব না হয়:** কেবল EarConvert-র জন্য সুরক্ষাটি বন্ধ করলে সাধারণত কাজ করে।
   প্রশাসক হিসেবে PowerShell-এ এটি চালান:
 
 ```powershell
-Set-ProcessMitigation -Name Filee.exe -Disable UserShadowStack
-Set-ProcessMitigation -Name filee-cli.exe -Disable UserShadowStack
+Set-ProcessMitigation -Name EarConvert.exe -Disable UserShadowStack
+Set-ProcessMitigation -Name earconvert-cli.exe -Disable UserShadowStack
 ```
 
-Setup-এর ফাইলের নামের ক্ষেত্রেও একই কাজ করুন (যেমন `Filee-<version>-win-Setup.exe`), অথবা পোর্টেবল জিপ ব্যবহার করুন, যার জন্য কেবল এই দুটি লাইনের প্রয়োজন।
+Setup-এর ফাইলের নামের ক্ষেত্রেও একই কাজ করুন (যেমন `EarConvert-<version>-win-Setup.exe`), অথবা পোর্টেবল জিপ ব্যবহার করুন, যার জন্য কেবল এই দুটি লাইনের প্রয়োজন।
 পূর্বাবস্থায় ফিরিয়ে নিতে Windows Security → App & browser control → Exploit protection settings → Program settings থেকে এন্ট্রিগুলো মুছে দিন।
 
 ## সুবিধাসমূহ
@@ -128,7 +128,7 @@ Setup-এর ফাইলের নামের ক্ষেত্রেও এ�
 - **কার্সারে ডোনাট টুলবার**: একটি কী চেপে ধরে ফাইল টেনে আনুন এবং একটি ফরম্যাটের ওপর ছেড়ে দিন।
   কেবল ফাইলের সাথে মানানসই ফরম্যাটগুলো প্রদর্শিত হয়।
 - **সরাসরি ব্রাউজার থেকে**: একইভাবে Chrome, Edge, Firefox বা Safari থেকে কোনো ছবি, ফাইলের লিঙ্ক বা ডাউনলোড টেনে আনুন।
-  - Filee এটি আপনার Downloads ফোল্ডারে সংরক্ষণ করে (অথবা কেবল রূপান্তরিত ফাইলটি রাখে) এবং রূপান্তর করে।
+  - EarConvert এটি আপনার Downloads ফোল্ডারে সংরক্ষণ করে (অথবা কেবল রূপান্তরিত ফাইলটি রাখে) এবং রূপান্তর করে।
   - আপনার ব্রাউজারের সাইন-ইন ছাড়াই লিঙ্কগুলো ডাউনলোড করা হয়।
 - **প্রতিটি ফাইলের ধরনের জন্য একটি টুলবার**, যা ড্র্যাগ অ্যান্ড ড্রপ করে সাজানো যায়, এবং এতে নিচের বিষয়গুলোর জন্য প্রিসেট রয়েছে:
   - গুণমান, আকার, DPI
@@ -145,7 +145,7 @@ Setup-এর ফাইলের নামের ক্ষেত্রেও এ�
 - **হোম স্ক্রিনে ফাইলের তালিকা**: সাধারণ সেটিংসে *ছেড়ে দেওয়া ফাইলগুলো একটি তালিকায় সংগ্রহ করুন* চালু করুন, এবং হোম স্ক্রিনে ড্রপ করা ফাইলগুলো (ব্রাউজার থেকে টেনে আনা ফাইলসহ) ডোনাট খোলার বদলে একটি তালিকায় অপেক্ষা করবে।
   কার্ড টেনে এনে বা Alt+↑ / Alt+↓ চেপে ক্রম ঠিক করুন, মুছে ফেলতে Delete চাপুন, এবং সেই ক্রম অনুযায়ী তালিকার জন্য ডোনাট খুলতে *অ্যাকশন নির্বাচন করুন* চাপুন।
   রূপান্তর শেষ হলে তালিকাটি খালি হয়ে যায়।
-- **ব্যবহারের অন্যান্য উপায়**: রাইট-ক্লিক মেনু, কীবোর্ড শর্টকাট, ড্রপ জোন এবং [`filee` কমান্ড](#কমান্ড-লাইন)।
+- **ব্যবহারের অন্যান্য উপায়**: রাইট-ক্লিক মেনু, কীবোর্ড শর্টকাট, ড্রপ জোন এবং [`earconvert` কমান্ড](#কমান্ড-লাইন)।
 - নিজস্ব অ্যাকসেন্ট রঙ এবং ডোনাট স্বচ্ছতাসহ লাইট ও ডার্ক থিম; English, Español, 日本語, 한국어, 简体中文, 繁體中文, Polski, हिन्दी, বাংলা, Русский, العربية (ডান থেকে বাম), Português (Brasil), Français, नेपाली, ไทย, Türkçe, Português (Portugal), Deutsch, Italiano, Bahasa Indonesia, Tiếng Việt, فارسی এবং Монгол ভাষায় উপলব্ধ।
 
 ## স্ক্রিনশট
@@ -189,79 +189,79 @@ Setup-এর ফাইলের নামের ক্ষেত্রেও এ�
 
 ## কমান্ড লাইন
 
-`filee` কমান্ড অ্যাপের অনুরূপ ইঞ্জিন ও প্রিসেট ব্যবহার করে (সেটআপ বা `install.sh` এটি যুক্ত করে)।
+`earconvert` কমান্ড অ্যাপের অনুরূপ ইঞ্জিন ও প্রিসেট ব্যবহার করে (সেটআপ বা `install.sh` এটি যুক্ত করে)।
 
 ```
-filee convert photo.heic --to jpg
-filee convert *.png --to webp --quality 80 -o converted
-filee watch D:\Inbox --to pdf --move-originals
+earconvert convert photo.heic --to jpg
+earconvert convert *.png --to webp --quality 80 -o converted
+earconvert watch D:\Inbox --to pdf --move-originals
 ```
 
-প্রতিটি কমান্ড এবং বিকল্প: [filee.sh/cli](https://filee.sh/cli/) বা `filee help`।
+প্রতিটি কমান্ড এবং বিকল্প: [earconvert.sh/cli](https://earconvert.sh/cli/) বা `earconvert help`।
 
 ## ডেভেলপমেন্ট
 
 Windows, macOS বা Linux-এ .NET 10 SDK দিয়ে বিল্ড করুন:
 
 ```bash
-git clone https://github.com/KnifeLemon/Filee.git
-cd Filee
+git clone https://github.com/KnifeLemon/EarConvert.git
+cd EarConvert
 pwsh build/fetch-engines.ps1 -Only rhwp,pandoc   # ঐচ্ছিক ইঞ্জিন
-dotnet run --project src/Filee.App
+dotnet run --project src/EarConvert.App
 dotnet test
 ```
 
 [আর্কিটেকচার](../../docs/ARCHITECTURE.md) · [ইঞ্জিনসমূহ](../../docs/ENGINES.md) · [কনভার্টার যোগ করা](../../docs/ADDING-A-CONVERTER.md) · [ভাষা যোগ করা](../../docs/ADDING-A-LANGUAGE.md) · [অবদান রাখা](../../CONTRIBUTING.md)
 
 পুল রিকোয়েস্ট সাদরে গৃহীত।
-Filee যদি আপনার কিছু ক্লিকের সময় বাঁচায়, তবে একটি ⭐ অন্যদের এটি খুঁজে পেতে সাহায্য করবে।
+EarConvert যদি আপনার কিছু ক্লিকের সময় বাঁচায়, তবে একটি ⭐ অন্যদের এটি খুঁজে পেতে সাহায্য করবে।
 
 ## কোড সাইনিং নীতিমালা
 
-Filee তৈরি এবং প্রকাশ করেছেন **Myeonggu Kim** ([KnifeLemon](https://github.com/KnifeLemon))।
+EarConvert তৈরি এবং প্রকাশ করেছেন **Myeonggu Kim** ([KnifeLemon](https://github.com/KnifeLemon))।
 
 - Windows রিলিজগুলো Myeonggu Kim-এর নামে ইস্যু করা একটি [Certum](https://www.certum.eu/) ওপেন সোর্স কোড সাইনিং সার্টিফিকেট দিয়ে স্বাক্ষরিত ("Open Source Developer MYEONGGU KIM")।
   - এর আগের সংস্করণগুলো, 2.0.0 পর্যন্ত, স্বাক্ষরিত নয়।
   - পর্যাপ্ত ডাউনলোড না হওয়া পর্যন্ত SmartScreen নতুন রিলিজের ক্ষেত্রে সতর্কতা প্রদর্শন করতে পারে ("More info" → "Run anyway")।
 - macOS প্যাকেজগুলো অ্যাড-হক স্বাক্ষরিত এবং নোটারাইজড নয়।
 - কেবল এই রিপোজিটরির GitHub Actions রিলিজ ওয়ার্কফ্লো দিয়ে তৈরি ফাইলগুলো স্বাক্ষরিত হয়, এবং প্রতিটি রিলিজ নিজ হাতে যাচাই ও স্বাক্ষর করা হয়।
-  - নির্মাতাদের দ্বারা স্বাক্ষরিত লাইব্রেরি এবং প্রোগ্রামগুলো (.NET, SkiaSharp, ImageMagick, Microsoft C++ রানটাইম…) তাদের নিজস্ব স্বাক্ষর বজায় রাখে; অবিকল যে অংশগুলো স্বাক্ষরহীন আসে (rhwp, 7-Zip এবং বেশিরভাগ লাইব্রেরি) সেগুলো Filee-র অংশ হিসেবে Filee-র সার্টিফিকেট দিয়ে স্বাক্ষরিত হয়।
+  - নির্মাতাদের দ্বারা স্বাক্ষরিত লাইব্রেরি এবং প্রোগ্রামগুলো (.NET, SkiaSharp, ImageMagick, Microsoft C++ রানটাইম…) তাদের নিজস্ব স্বাক্ষর বজায় রাখে; অবিকল যে অংশগুলো স্বাক্ষরহীন আসে (rhwp, 7-Zip এবং বেশিরভাগ লাইব্রেরি) সেগুলো EarConvert-র অংশ হিসেবে EarConvert-র সার্টিফিকেট দিয়ে স্বাক্ষরিত হয়।
 
 ### গোপনীয়তা নীতিমালা
 
-Filee আপনার নিজস্ব কম্পিউটারে ফাইল রূপান্তর করে এবং কখনো সেগুলো আপলোড করে না।
+EarConvert আপনার নিজস্ব কম্পিউটারে ফাইল রূপান্তর করে এবং কখনো সেগুলো আপলোড করে না।
 এটি কোনো ব্যবহারের উপাত্ত সংগ্রহ করে না এবং কোনো টেলিমেট্রি পাঠায় না।
 এটি কেবল নিচের ক্ষেত্রগুলোতেই ইন্টারনেটের সাথে যুক্ত হয়:
 
 - চালুর কিছুক্ষণ পর এবং প্রতি কয়েক ঘণ্টা অন্তর GitHub-কে (`api.github.com`) জিজ্ঞাসা করতে যে কোনো নতুন রিলিজ এসেছে কি না।
   সেটিংস → পরিচিতি ("স্বয়ংক্রিয়ভাবে আপডেটের জন্য পরীক্ষা করুন") থেকে এটি বন্ধ করতে পারেন।
-- [`engines.json`](../../src/Filee.Engines/Infrastructure/engines.json)-এ নির্দিষ্ট অফিশিয়াল অবস্থান থেকে আপনার ইনস্টল করার জন্য বেছে নেওয়া রূপান্তর ইঞ্জিনগুলো এবং [`ocr-languages.json`](../../src/Filee.Engines/Infrastructure/ocr-languages.json)-এ নির্দিষ্ট প্রিসেটের প্রয়োজনীয় টেক্সট শনাক্তকরণ (OCR) ভাষাগুলো ডাউনলোড করতে।
+- [`engines.json`](../../src/EarConvert.Engines/Infrastructure/engines.json)-এ নির্দিষ্ট অফিশিয়াল অবস্থান থেকে আপনার ইনস্টল করার জন্য বেছে নেওয়া রূপান্তর ইঞ্জিনগুলো এবং [`ocr-languages.json`](../../src/EarConvert.Engines/Infrastructure/ocr-languages.json)-এ নির্দিষ্ট প্রিসেটের প্রয়োজনীয় টেক্সট শনাক্তকরণ (OCR) ভাষাগুলো ডাউনলোড করতে।
 - আপনি যখন কোনো লিঙ্কে ক্লিক করেন, যা আপনার ওয়েব ব্রাউজার খুলে দেয়।
 
 ## স্পনসর
 
-Filee সম্পূর্ণ ফ্রি এবং সর্বদাই ফ্রি থাকবে।
-আপনি যদি সমর্থন করতে চান, তবে আপনার সুবিধাজনক যেকোনো উপায় বেছে নিন ([Fairy](https://fairy.hada.io/@filee) কোরিয়ান কার্ড এবং সহজ পেমেন্ট গ্রহণ করে)।
+EarConvert সম্পূর্ণ ফ্রি এবং সর্বদাই ফ্রি থাকবে।
+আপনি যদি সমর্থন করতে চান, তবে আপনার সুবিধাজনক যেকোনো উপায় বেছে নিন ([Fairy](https://fairy.hada.io/@earconvert) কোরিয়ান কার্ড এবং সহজ পেমেন্ট গ্রহণ করে)।
 
 **আপনার নাম বা লোগো এখানে রাখুন।**
-মাসিক সহায়তাকারীদের নাম এখানে তালিকাভুক্ত করা হয়, এবং স্পনসররা এখানে ও Filee-র ‘পরিচিতি’ পেজে তাদের লোগো প্রদর্শন করতে পারেন।
+মাসিক সহায়তাকারীদের নাম এখানে তালিকাভুক্ত করা হয়, এবং স্পনসররা এখানে ও EarConvert-র ‘পরিচিতি’ পেজে তাদের লোগো প্রদর্শন করতে পারেন।
 এককালীন সহায়তাকারীরাও তাদের নাম তালিকায় রাখার অনুরোধ করতে পারেন।
 
-<!-- sponsors: src/Filee.App/Assets/Sponsors/sponsors.json -->
+<!-- sponsors: src/EarConvert.App/Assets/Sponsors/sponsors.json -->
 
 <p align="center">
   <a href="https://github.com/sponsors/KnifeLemon"><img src="https://img.shields.io/badge/GitHub%20Sponsors-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="GitHub Sponsors"></a>
   <a href="https://patreon.com/KnifeLemon"><img src="https://img.shields.io/badge/Patreon-000000?style=for-the-badge&logo=patreon&logoColor=white" alt="Patreon"></a>
   <a href="https://ko-fi.com/knifelemon"><img src="https://img.shields.io/badge/Ko--fi-FF6433?style=for-the-badge&logo=kofi&logoColor=white" alt="Ko-fi"></a>
   <a href="https://paypal.me/knifelemon"><img src="https://img.shields.io/badge/PayPal-002991?style=for-the-badge&logo=paypal&logoColor=white" alt="PayPal"></a>
-  <a href="https://fairy.hada.io/@filee"><img src="https://img.shields.io/badge/Fairy-2E9E6B?style=for-the-badge" alt="Fairy"></a>
+  <a href="https://fairy.hada.io/@earconvert"><img src="https://img.shields.io/badge/Fairy-2E9E6B?style=for-the-badge" alt="Fairy"></a>
 </p>
 
 ## লাইসেন্স
 
-MIT, © 2026 Myeonggu Kim (KnifeLemon) এবং Filee অবদানকারীগণ।
+MIT, © 2026 Myeonggu Kim (KnifeLemon) এবং EarConvert অবদানকারীগণ।
 যুক্ত তৃতীয় পক্ষের উপাদানগুলোর নিজস্ব লাইসেন্স বহাল রয়েছে, যা [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)-এ তালিকাভুক্ত।
 
 <p align="center">
-  <a href="https://star-history.com/#KnifeLemon/Filee&Date"><img src="https://api.star-history.com/svg?repos=KnifeLemon/Filee&type=Date" alt="Star history" width="600"></a>
+  <a href="https://star-history.com/#KnifeLemon/EarConvert&Date"><img src="https://api.star-history.com/svg?repos=KnifeLemon/EarConvert&type=Date" alt="Star history" width="600"></a>
 </p>

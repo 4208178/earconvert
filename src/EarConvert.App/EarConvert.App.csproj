@@ -1,0 +1,111 @@
+<!--
+  EarConvert.App: the Avalonia desktop application (tray, donut toolbar, settings window).
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>EarConvert</AssemblyName>
+    <AssemblyTitle>EarConvert</AssemblyTitle>
+    <RootNamespace>EarConvert.App</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\Icons\earconvert.ico</ApplicationIcon>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\EarConvert.Core\EarConvert.Core.csproj" />
+    <ProjectReference Include="..\EarConvert.Engines\EarConvert.Engines.csproj" />
+    <ProjectReference Include="..\EarConvert.Platform.Windows\EarConvert.Platform.Windows.csproj" />
+    <ProjectReference Include="..\EarConvert.Platform.Linux\EarConvert.Platform.Linux.csproj" />
+    <ProjectReference Include="..\EarConvert.Platform.MacOS\EarConvert.Platform.MacOS.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Desktop" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+    <PackageReference Include="Avalonia.Controls.ColorPicker" />
+    <PackageReference Include="AvaloniaUI.DiagnosticsSupport">
+      <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
+      <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="Markdig" />
+    <PackageReference Include="SharpHook" />
+    <PackageReference Include="QRCoder" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <EarConvertNativeWayland Condition="$(RuntimeIdentifier.StartsWith('linux')) Or ('$(RuntimeIdentifier)' == '' And $([MSBuild]::IsOSPlatform('Linux')))">true</EarConvertNativeWayland>
+    <DefineConstants Condition="'$(EarConvertNativeWayland)' == 'true'">$(DefineConstants);EARCONVERT_NATIVE_WAYLAND</DefineConstants>
+  </PropertyGroup>
+
+  <!-- Linux-only Wayland packages to keep Windows and macOS binaries small -->
+  <ItemGroup Condition="'$(EarConvertNativeWayland)' == 'true'">
+    <PackageReference Include="Avalonia.Wayland" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+    <!-- Shown on the About page. -->
+    <AvaloniaResource Include="..\..\THIRD-PARTY-NOTICES.md" Link="Assets\THIRD-PARTY-NOTICES.md" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="EarConvert.App.Tests" />
+  </ItemGroup>
+
+  <!-- Native debug symbols from NuGet packages (SkiaSharp, HarfBuzz: ~100 MB) are useless to users. -->
+  <Target Name="EarConvertRemoveNativeSymbols" AfterTargets="Publish" Condition="'$(Configuration)' == 'Release'">
+    <ItemGroup>
+      <_EarConvertNativePdb Include="$(PublishDir)lib*.pdb" />
+    </ItemGroup>
+    <Delete Files="@(_EarConvertNativePdb)" />
+  </Target>
+
+  <!-- Repository URL for the updater / About page, taken from Directory.Build.props. -->
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>RepositoryUrl</_Parameter1>
+      <_Parameter2>$(EarConvertRepositoryUrl)</_Parameter2>
+    </AssemblyAttribute>
+    <!-- Published builds (installer, portable zip) set -p:EarConvertRelease=true: only they register Explorer and startup
+         entries (UpdateService.IsReleaseBuild), so running from source leaves the user's system alone. -->
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute" Condition="'$(EarConvertRelease)' == 'true'">
+      <_Parameter1>EarConvertRelease</_Parameter1>
+      <_Parameter2>true</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+  <!-- How official builds check updates (Directory.Build.props): the update key and the expected publisher. Running
+       from source and the tests keep to today's checks. -->
+  <ItemGroup Condition="'$(EarConvertRelease)' == 'true'">
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute" Condition="'$(EarConvertUpdatePublicKey)' != ''">
+      <_Parameter1>EarConvertUpdatePublicKey</_Parameter1>
+      <_Parameter2>$(EarConvertUpdatePublicKey)</_Parameter2>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute" Condition="'$(EarConvertExpectedPublisher)' != ''">
+      <_Parameter1>EarConvertExpectedPublisher</_Parameter1>
+      <_Parameter2>$(EarConvertExpectedPublisher)</_Parameter2>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute" Condition="'$(EarConvertExpectedIssuer)' != ''">
+      <_Parameter1>EarConvertExpectedIssuer</_Parameter1>
+      <_Parameter2>$(EarConvertExpectedIssuer)</_Parameter2>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute" Condition="'$(EarConvertExpectedSignerKeys)' != ''">
+      <_Parameter1>EarConvertExpectedSignerKeys</_Parameter1>
+      <_Parameter2>$(EarConvertExpectedSignerKeys)</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+  <!-- A subject alone is only text: an expected publisher needs the certificate authority that issued it. -->
+  <Target Name="EarConvertCheckExpectedPublisher" BeforeTargets="CoreCompile"
+          Condition="'$(EarConvertRelease)' == 'true' And '$(EarConvertExpectedPublisher)' != '' And '$(EarConvertExpectedIssuer)' == ''">
+    <Error Text="EarConvertExpectedPublisher is set without EarConvertExpectedIssuer (Directory.Build.props)." />
+  </Target>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <EmbeddedResource Include="Resources\Connect\**" />
+  </ItemGroup>
+</Project>

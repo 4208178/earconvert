@@ -28,5 +28,7 @@ Thumbs.db
 .DS_Store
 
 # Fonts are downloaded by build/fetch-fonts.ps1
-src/Filee.App/Assets/Fonts/*.ttf
-src/Filee.App/Assets/Fonts/*.otf
+src/EarConvert.App/Assets/Fonts/*.ttf
+src/EarConvert.App/Assets/Fonts/*.otf
+
+nul

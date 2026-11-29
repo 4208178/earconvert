@@ -1,7 +1,7 @@
 # Theme example sources and notices
 
-The JSON files in this folder map these palettes to Filee's existing colour roles. They are optional
-documentation examples. The light/dark mappings and foreground adjustments are Filee-specific adaptations.
+The JSON files in this folder map these palettes to EarConvert's existing colour roles. They are optional
+documentation examples. The light/dark mappings and foreground adjustments are EarConvert-specific adaptations.
 
 | Example | Palette source (fixed revision) | License notice |
 |---|---|---|

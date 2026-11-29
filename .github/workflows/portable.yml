@@ -165,7 +165,7 @@ jobs:
         uses: actions/cache@v5
         with:
           path: build/.cache/portable-downloads
-          key: portable-engines-${{ matrix.rid }}-${{ hashFiles('src/Filee.Engines/Infrastructure/engines.json') }}
+          key: portable-engines-${{ matrix.rid }}-${{ hashFiles('src/EarConvert.Engines/Infrastructure/engines.json') }}
 
       # linux-arm64: Unhwp from linux-native (see the top), so its tests run there too.
       - name: Build and test native projects
@@ -175,7 +175,7 @@ jobs:
           if ('${{ matrix.rid }}' -eq 'linux-arm64') {
             $native = @("-p:UnhwpNativeLibrary=$(Join-Path $env:RUNNER_TEMP 'linux-native/unhwp/libunhwp.so')")
           }
-          dotnet build Filee.slnx -c Release @native
+          dotnet build EarConvert.slnx -c Release @native
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           # Magick.NET 15 has no ImageMagick library for Intel Macs: the one the package gets goes next to each build.
           if ('${{ matrix.rid }}' -eq 'osx-x64') {
@@ -183,12 +183,12 @@ jobs:
               Where-Object { $_.DirectoryName -match '[\\/]bin[\\/]Release[\\/]' } | ForEach-Object DirectoryName | Sort-Object -Unique
             ./build/fetch-magick-native.ps1 -Runtime osx-x64 -Destination $builds
           }
-          $projects = @('Filee.Core.Tests', 'Filee.Platform.Tests', 'Filee.Engines.Tests', 'Filee.Cli.Tests', 'Filee.App.Tests')
+          $projects = @('EarConvert.Core.Tests', 'EarConvert.Platform.Tests', 'EarConvert.Engines.Tests', 'EarConvert.Cli.Tests', 'EarConvert.App.Tests')
           foreach ($project in $projects) {
             $testArguments = @('test', "tests/$project/$project.csproj", '--no-build', '-c', 'Release', '--logger', 'trx', '--results-directory', "TestResults/${{ matrix.rid }}",
-              '--filter', 'FullyQualifiedName!=Filee.App.Tests.ExplorerMenuTests.Every_native_import_exists_in_the_dll_it_names&FullyQualifiedName!=Filee.App.Tests.ExplorerMenuTests.Reading_the_registered_package_never_throws')
+              '--filter', 'FullyQualifiedName!=EarConvert.App.Tests.ExplorerMenuTests.Every_native_import_exists_in_the_dll_it_names&FullyQualifiedName!=EarConvert.App.Tests.ExplorerMenuTests.Reading_the_registered_package_never_throws')
             # As on Windows, capture the running UI test and a dump if it stalls. A job timeout alone loses both.
-            if ($project -eq 'Filee.App.Tests') {
+            if ($project -eq 'EarConvert.App.Tests') {
               $testArguments += @('--blame-crash', '--blame-hang-timeout', '5m', '--logger', 'console;verbosity=normal')
             }
             if ($IsLinux) {
@@ -219,19 +219,19 @@ jobs:
       - name: Check glibc requirements
         if: runner.os == 'Linux'
         shell: bash
-        run: python3 build/check-elf-glibc.py --max 2.35 "$FILEE_SMOKE_PACKAGE"
+        run: python3 build/check-elf-glibc.py --max 2.35 "$EARCONVERT_SMOKE_PACKAGE"
 
       - name: Launch native desktop app
         shell: bash
         run: python3 build/smoke-launch-app.py
 
-      - name: Collect Filee logs
+      - name: Collect EarConvert logs
         if: always()
         shell: bash
         run: |
-          mkdir -p "$RUNNER_TEMP/filee-screens"
-          for logs in "$HOME/Library/Application Support/Filee/logs" "$HOME/.config/Filee/logs"; do
-            if [ -d "$logs" ]; then cp -R "$logs" "$RUNNER_TEMP/filee-screens/"; fi
+          mkdir -p "$RUNNER_TEMP/earconvert-screens"
+          for logs in "$HOME/Library/Application Support/EarConvert/logs" "$HOME/.config/EarConvert/logs"; do
+            if [ -d "$logs" ]; then cp -R "$logs" "$RUNNER_TEMP/earconvert-screens/"; fi
           done
 
       - name: Upload packages
@@ -251,9 +251,9 @@ jobs:
           name: unix-test-results-${{ matrix.rid }}
           path: |
             TestResults/${{ matrix.rid }}/
-            tests/Filee.App.Tests/bin/Release/net10.0/screenshots/
-            ${{ runner.temp }}/filee-startup.log
-            ${{ runner.temp }}/filee-screens/
+            tests/EarConvert.App.Tests/bin/Release/net10.0/screenshots/
+            ${{ runner.temp }}/earconvert-startup.log
+            ${{ runner.temp }}/earconvert-screens/
           if-no-files-found: ignore
 
   # The packages built above, unpacked and started on the oldest supported Ubuntu, with only the runtime libraries a
@@ -297,18 +297,18 @@ jobs:
 
       - name: Check glibc requirements
         shell: bash
-        run: python3 build/check-elf-glibc.py --max 2.35 "$FILEE_SMOKE_PACKAGE"
+        run: python3 build/check-elf-glibc.py --max 2.35 "$EARCONVERT_SMOKE_PACKAGE"
 
       - name: Launch native desktop app
         shell: bash
         run: python3 build/smoke-launch-app.py
 
-      - name: Collect Filee logs
+      - name: Collect EarConvert logs
         if: always()
         shell: bash
         run: |
-          mkdir -p "$RUNNER_TEMP/filee-screens"
-          if [ -d "$HOME/.config/Filee/logs" ]; then cp -R "$HOME/.config/Filee/logs" "$RUNNER_TEMP/filee-screens/"; fi
+          mkdir -p "$RUNNER_TEMP/earconvert-screens"
+          if [ -d "$HOME/.config/EarConvert/logs" ]; then cp -R "$HOME/.config/EarConvert/logs" "$RUNNER_TEMP/earconvert-screens/"; fi
 
       - name: Upload diagnostics
         if: always()
@@ -316,6 +316,6 @@ jobs:
         with:
           name: ubuntu-22-04-results-${{ matrix.rid }}
           path: |
-            ${{ runner.temp }}/filee-startup.log
-            ${{ runner.temp }}/filee-screens/
+            ${{ runner.temp }}/earconvert-startup.log
+            ${{ runner.temp }}/earconvert-screens/
           if-no-files-found: ignore

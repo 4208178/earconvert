@@ -30,7 +30,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: Filee version
+      label: EarConvert version
       description: Settings → About
       placeholder: "2.5.0"
     validations:
@@ -52,8 +52,8 @@ body:
     attributes:
       label: Log
       description: |
-        The last lines of the newest `filee-<date>.log`.
-        Windows: `%APPDATA%\Filee\logs`
-        macOS: `~/Library/Application Support/Filee/logs`
-        Linux: `~/.config/Filee/logs`
+        The last lines of the newest `earconvert-<date>.log`.
+        Windows: `%APPDATA%\EarConvert\logs`
+        macOS: `~/Library/Application Support/EarConvert/logs`
+        Linux: `~/.config/EarConvert/logs`
       render: text

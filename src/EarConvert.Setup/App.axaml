@@ -1,0 +1,19 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="EarConvert.Setup.App"
+             Name="EarConvert Setup"
+             RequestedThemeVariant="Default">
+  <!-- Light or dark follows Windows (RequestedThemeVariant="Default"), like EarConvert's "System" theme. -->
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://EarConvert.Setup/Views/StateViews.axaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </Application.Resources>
+  <Application.Styles>
+    <FluentTheme />
+    <StyleInclude Source="avares://EarConvert.Setup/Styles/Soft.axaml" />
+    <StyleInclude Source="avares://EarConvert.Setup/Styles/Setup.axaml" />
+  </Application.Styles>
+</Application>

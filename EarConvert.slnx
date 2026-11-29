@@ -1,0 +1,26 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EarConvert.Core/EarConvert.Core.csproj" />
+    <Project Path="src/EarConvert.Engines/EarConvert.Engines.csproj" />
+    <Project Path="src/EarConvert.Platform.Windows/EarConvert.Platform.Windows.csproj" />
+    <Project Path="src/EarConvert.Platform.Linux/EarConvert.Platform.Linux.csproj" />
+    <Project Path="src/EarConvert.Platform.MacOS/EarConvert.Platform.MacOS.csproj" />
+    <Project Path="src/EarConvert.App/EarConvert.App.csproj" />
+    <Project Path="src/EarConvert.Cli/EarConvert.Cli.csproj" />
+    <Project Path="src/EarConvert.Setup/EarConvert.Setup.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EarConvert.Core.Tests/EarConvert.Core.Tests.csproj" />
+    <Project Path="tests/EarConvert.Engines.Tests/EarConvert.Engines.Tests.csproj" />
+    <Project Path="tests/EarConvert.App.Tests/EarConvert.App.Tests.csproj" />
+    <Project Path="tests/EarConvert.Cli.Tests/EarConvert.Cli.Tests.csproj" />
+    <Project Path="tests/EarConvert.Platform.Tests/EarConvert.Platform.Tests.csproj" />
+    <Project Path="tests/EarConvert.Setup.Tests/EarConvert.Setup.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="global.json" />
+    <File Path=".editorconfig" />
+  </Folder>
+</Solution>

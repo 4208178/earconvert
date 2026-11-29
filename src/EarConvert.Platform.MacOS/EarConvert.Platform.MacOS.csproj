@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>EarConvert.Platform.MacOS</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\EarConvert.Core\EarConvert.Core.csproj" />
+    <InternalsVisibleTo Include="EarConvert.Platform.Tests" />
+  </ItemGroup>
+</Project>

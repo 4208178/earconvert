@@ -1,11 +1,11 @@
-# What Filee shows by default
+# What EarConvert shows by default
 
-Filee recognizes about 270 formats and ships many tools. These rules decide which of them a user sees by default,
-so the everyday conversions stay easy to find as more arrive. They come from [#806](https://github.com/KnifeLemon/Filee/issues/806),
-[#832](https://github.com/KnifeLemon/Filee/issues/832), [#844](https://github.com/KnifeLemon/Filee/issues/844) and
-[discussion #862](https://github.com/KnifeLemon/Filee/discussions/862).
+EarConvert recognizes about 270 formats and ships many tools. These rules decide which of them a user sees by default,
+so the everyday conversions stay easy to find as more arrive. They come from [#806](https://github.com/KnifeLemon/EarConvert/issues/806),
+[#832](https://github.com/KnifeLemon/EarConvert/issues/832), [#844](https://github.com/KnifeLemon/EarConvert/issues/844) and
+[discussion #862](https://github.com/KnifeLemon/EarConvert/discussions/862).
 
-> **Status:** the fields and grades are in the code (`src/Filee.Core/Formats/FormatFields.cs`, tested by
+> **Status:** the fields and grades are in the code (`src/EarConvert.Core/Formats/FormatFields.cs`, tested by
 > `FormatFieldsTests`). The field switches (Settings → Fields) and the new default donuts are on screen.
 
 ## Formats
@@ -16,7 +16,7 @@ so the everyday conversions stay easy to find as more arrive. They come from [#8
   belongs to the field named after its category (`image`, `video`, `cad`, …); an `Overlaps` row replaces that, for
   example `dxf` → cad + vector, `srt` → subtitle + video + audio.
 - **The grade** says how widely files in the format are made today: everyday, general, specialist or legacy. The
-  criteria and tie-breaks are in [#844](https://github.com/KnifeLemon/Filee/issues/844). A grade hides nothing by
+  criteria and tie-breaks are in [#844](https://github.com/KnifeLemon/EarConvert/issues/844). A grade hides nothing by
   itself; rule 5 uses it.
 - `FormatFieldsTests` fails while a format has no grade, so no format comes in unclassified.
 
@@ -52,7 +52,7 @@ A hidden format is left out of:
 - the slots that convert into it, on any donut (`to-<format>`);
 - the preset editor's target list and the other settings lists (toolbar editor palette, preset library).
 
-Nothing else changes: Filee still recognizes the file, the presets themselves stay, and the CLI converts to every
+Nothing else changes: EarConvert still recognizes the file, the presets themselves stay, and the CLI converts to every
 format.
 
 ### 4. A dropped file's own fields stay visible on its donut
@@ -71,7 +71,7 @@ This exception is for the donut's slots only. The settings lists keep following 
 | an everyday or general output | as before |
 | a specialist or legacy output | it belongs **only** to fields that can be turned off and are off by default; if it has no such field, the field is defined first |
 
-This rule is not applied to formats Filee already had. Because Developer is on by default, a new output format that
+This rule is not applied to formats EarConvert already had. Because Developer is on by default, a new output format that
 only developers make can't come in for now; that is looked at again when such a request comes.
 
 ## Donuts

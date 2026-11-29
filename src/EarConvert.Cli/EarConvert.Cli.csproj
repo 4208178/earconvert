@@ -1,0 +1,33 @@
+<!--
+  EarConvert.Cli: the "earconvert" command line. Converts files and watches folders without the tray app, with the same
+  engines, presets and settings. Published next to EarConvert.exe as earconvert-cli.exe (one runtime for both); the installer
+  puts a "earconvert" shim on PATH (cli\earconvert.cmd).
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>earconvert-cli</AssemblyName>
+    <RootNamespace>EarConvert.Cli</RootNamespace>
+    <ApplicationIcon>..\EarConvert.App\Assets\Icons\earconvert.ico</ApplicationIcon>
+    <!-- The Recycle Bin is IFileOperation, a COM interface (EarConvert.Platform.Windows). -->
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\EarConvert.Core\EarConvert.Core.csproj" />
+    <ProjectReference Include="..\EarConvert.Engines\EarConvert.Engines.csproj" />
+    <!-- "Replace the original" moves originals to the Recycle Bin / Trash (MoveToTrash), as the app does. -->
+    <ProjectReference Include="..\EarConvert.Platform.Windows\EarConvert.Platform.Windows.csproj" />
+    <ProjectReference Include="..\EarConvert.Platform.Linux\EarConvert.Platform.Linux.csproj" />
+    <ProjectReference Include="..\EarConvert.Platform.MacOS\EarConvert.Platform.MacOS.csproj" />
+  </ItemGroup>
+
+  <!-- Error messages and built-in preset names, in English (the app's translation file). -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\EarConvert.App\Assets\i18n\en.json" LogicalName="EarConvert.Cli.en.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="EarConvert.Cli.Tests" />
+  </ItemGroup>
+</Project>
